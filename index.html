@@ -876,6 +876,7 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 <div class="stat"><small>Total Orders</small><strong id="statOrders">0</strong></div>
 <div class="stat"><small>Pending Orders</small><strong id="statNew">0</strong></div>
 <div class="stat"><small>Delivered Orders</small><strong id="statDelivered">0</strong></div>
+<div class="stat"><small>Visiteurs uniques</small><strong id="statVisitors">0</strong></div>
 <div class="stat"><small>Bénéfice</small><strong id="statProfit">0 DH</strong></div>
 </div>
 
@@ -2236,6 +2237,18 @@ document.getElementById("orderStatusFilter")?.addEventListener("change",filterAd
 // ======================================
 // ADMIN DASHBOARD
 // ======================================
+async function loadVisitorCount() {
+  const el = document.getElementById("statVisitors");
+  if (!el) return;
+  const { count, error } = await db.from("site_visitors").select("visitor_id", { count: "exact", head: true });
+  if (error) {
+    console.error("Visitor count:", error);
+    el.textContent = "—";
+    return;
+  }
+  el.textContent = Number(count || 0).toLocaleString("fr-FR");
+}
+
 async function loadDashboard() {
 if (dashboardLoading) return;
 dashboardLoading = true;
@@ -2249,7 +2262,8 @@ await Promise.all([
 loadAdminOrders(),
 loadAdminProducts(),
 loadNotifications(),
-loadLoyaltyMembers()
+loadLoyaltyMembers(),
+loadVisitorCount()
 ]);
 await startOrderMonitor();
 adminMessage("Dashboard updated.","success");
@@ -2907,10 +2921,31 @@ document.getElementById("refreshDashboard").onclick = loadDashboard;
 // ======================================
 // INITIALIZE
 // ======================================
+async function registerSiteVisitor() {
+  if (["#admin", "#dashboard"].includes(location.hash)) return;
+  try {
+    let visitorId = localStorage.getItem("oy_site_visitor_id");
+    if (!visitorId) {
+      visitorId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            return (c === "x" ? r : (r & 3 | 8)).toString(16);
+          });
+      localStorage.setItem("oy_site_visitor_id", visitorId);
+    }
+    const { error } = await db.from("site_visitors").insert({ visitor_id: visitorId });
+    if (error && error.code !== "23505") console.warn("Visitor tracking:", error.message);
+  } catch (error) {
+    console.warn("Visitor tracking unavailable:", error);
+  }
+}
+
 renderCartCount();
 renderCart();
 loadProducts();
 showPage();
+registerSiteVisitor();
 
 // Refresh the public catalogue every 60 seconds, and immediately when
 // the visitor returns to this tab. Avoid replacing the catalogue while hidden.

@@ -1012,9 +1012,11 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 <h3 id="productFormTitle">Add New Product</h3>
 <form id="productForm">
 <input name="name" placeholder="Product name (French)" required>
-<input name="price" type="number" min="0" step="0.01" placeholder="Prix de vente normal (DH)" required>
-<label for="promoDiscount"><strong>BLACK FRIDAY — Remise personnalisée (%)</strong></label>
-<input id="promoDiscount" name="promo_discount" type="number" min="0" max="90" step="0.5" placeholder="Ex. 15, 20, 25… (laisser vide sans promo)">
+<label for="productPriceBefore"><strong>Prix avant remise (DH)</strong></label>
+<input id="productPriceBefore" name="price" type="number" min="0.01" step="0.01" placeholder="Ex. 100" required>
+<label for="productPriceAfter"><strong>Prix après remise (DH)</strong></label>
+<input id="productPriceAfter" name="sale_price" type="number" min="0.01" step="0.01" placeholder="Ex. 85" required>
+<div id="promoCalculation" class="ai-note" style="padding:12px;background:#f5efe3;border:1px solid #e0d3bc">Remise : — · Économie : —</div>
 <input name="purchase_cost" type="number" min="0" step="0.01" placeholder="Coût d'achat (DH)" required>
 <input name="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input name="category" placeholder="Category (French)" required>
@@ -2746,6 +2748,23 @@ button.textContent = "GENERATE WITH AI";
 }
 };
 
+function updatePromoCalculation() {
+const form = document.getElementById("productForm");
+const before = Number(form.elements.price.value);
+const after = Number(form.elements.sale_price.value);
+const output = document.getElementById("promoCalculation");
+if (!output) return;
+if (!Number.isFinite(before) || before <= 0 || !Number.isFinite(after) || after <= 0 || after > before) {
+output.textContent = "Remise : — · Économie : —";
+return;
+}
+const discount = ((before - after) / before) * 100;
+const saving = before - after;
+output.textContent = "Remise calculée : " + discount.toFixed(2) + "% · Économie : " + saving.toFixed(2) + " DH";
+}
+document.getElementById("productForm").elements.price.addEventListener("input", updatePromoCalculation);
+document.getElementById("productForm").elements.sale_price.addEventListener("input", updatePromoCalculation);
+
 // ======================================
 // PRODUCT EDITING
 // ======================================
@@ -2760,7 +2779,8 @@ editingProductIsActive = !!p.is_active;
 const form = document.getElementById("productForm");
 form.elements.name.value = p.name || "";
 form.elements.price.value = p.price ?? "";
-form.elements.promo_discount.value = p.promo_discount ?? "";
+form.elements.sale_price.value = getProductPrice(p).toFixed(2);
+updatePromoCalculation();
 form.elements.purchase_cost.value = "";
 const costResult = await db.from("product_costs").select("purchase_cost").eq("product_id",id).maybeSingle();
 if (costResult.error) { showMessage(document.getElementById("productMessage"),"Could not load purchase cost: "+costResult.error.message,"error"); return; }
@@ -2824,6 +2844,7 @@ editingProductImages = [];
 editingProductIsActive = false;
 const form = document.getElementById("productForm");
 form.reset();
+updatePromoCalculation();
 document.getElementById("productImageFile").value = "";
 clearImageSelection();
 document.getElementById("productFormTitle").textContent = "Add New Product";
@@ -2874,13 +2895,16 @@ const f = Object.fromEntries(new FormData(form).entries());
 
 const name = String(f.name || "").trim();
 const price = Number(f.price);
-const promoDiscount = String(f.promo_discount ?? "").trim() === "" ? null : Number(f.promo_discount);
+const salePrice = Number(f.sale_price);
+const promoDiscount = price > 0 && Number.isFinite(salePrice) && salePrice > 0 && salePrice <= price
+? Math.round((((price - salePrice) / price) * 100 + Number.EPSILON) * 1000000) / 1000000
+: null;
 const purchaseCost = Number(f.purchase_cost);
 const stock = Number(f.stock);
 const category = String(f.category || "").trim();
 const description = String(f.description || "").trim();
 
-if (!name || !category || !Number.isFinite(price) || price < 0 || (promoDiscount !== null && (!Number.isFinite(promoDiscount) || promoDiscount < 0 || promoDiscount > 90)) || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
+if (!name || !category || !Number.isFinite(price) || price <= 0 || !Number.isFinite(salePrice) || salePrice <= 0 || salePrice > price || promoDiscount === null || promoDiscount > 90 || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
 showMessage(msg,"Please check the product details.","error");
 return;
 }
@@ -3032,7 +3056,7 @@ const dict={
 "Search reference, customer, phone or city...":"ابحث برقم الطلب أو اسم العميل أو الهاتف أو المدينة...",
 "All statuses":"جميع الحالات","Pending":"قيد الانتظار","Confirmed":"تم التأكيد","Shipped":"تم الشحن","Delivered":"تم التسليم","Cancelled":"ملغى",
 "Reference":"رقم الطلب","Products":"المنتجات","Customer":"العميل","Phone":"الهاتف","Subtotal / Delivery / Total":"المجموع الفرعي / التوصيل / الإجمالي","Date":"التاريخ","Status":"الحالة","Update":"تحديث",
-"Add New Product":"إضافة منتج جديد","Product name (French)":"اسم المنتج (بالفرنسية)","Prix de vente (DH)":"سعر البيع (درهم)","Coût d'achat (DH)":"تكلفة الشراء (درهم)","Stock quantity":"كمية المخزون","Category (French)":"الفئة (بالفرنسية)",
+"Add New Product":"إضافة منتج جديد","Product name (French)":"اسم المنتج (بالفرنسية)","Prix avant remise (DH)":"الثمن قبل التخفيض (درهم)","Prix après remise (DH)":"الثمن بعد التخفيض (درهم)","Prix de vente (DH)":"سعر البيع (درهم)","Coût d'achat (DH)":"تكلفة الشراء (درهم)","Stock quantity":"كمية المخزون","Category (French)":"الفئة (بالفرنسية)",
 "Product Images (Maximum 5)":"صور المنتج (بحد أقصى 5)","GENERATE WITH AI":"إنشاء بالذكاء الاصطناعي","SAVE AS DRAFT":"حفظ كمسودة","CANCEL":"إلغاء","Products & Stock":"المنتجات والمخزون",
 "Your Cart":"سلة المشتريات","Subtotal":"المجموع الفرعي","Delivery fee":"رسوم التوصيل","Total":"الإجمالي","Delivery Details":"معلومات التوصيل",
 "First name":"الاسم الشخصي","Last name":"اسم العائلة","Choose your delivery location":"اختروا مكان التوصيل","Autre ville":"مدينة أخرى",
@@ -3070,7 +3094,7 @@ const frDict={
 "Search reference, customer, phone or city...":"Rechercher une référence, un client, un téléphone ou une ville...",
 "All statuses":"Tous les statuts","Pending":"En attente","Confirmed":"Confirmée","Shipped":"Expédiée","Delivered":"Livrée","Cancelled":"Annulée",
 "Reference":"Référence","Products":"Produits","Customer":"Client","Phone":"Téléphone","Subtotal / Delivery / Total":"Sous-total / Livraison / Total","Date":"Date","Status":"Statut","Update":"Mettre à jour",
-"Add New Product":"Ajouter un produit","Product name (French)":"Nom du produit (français)","Stock quantity":"Quantité en stock","Category (French)":"Catégorie (français)",
+"Add New Product":"Ajouter un produit","Product name (French)":"Nom du produit (français)","Prix avant remise (DH)":"Prix avant remise (DH)","Prix après remise (DH)":"Prix après remise (DH)","Stock quantity":"Quantité en stock","Category (French)":"Catégorie (français)",
 "Product Images (Maximum 5)":"Images du produit (maximum 5)","GENERATE WITH AI":"GÉNÉRER AVEC L'IA","SAVE AS DRAFT":"ENREGISTRER EN BROUILLON",
 "Products & Stock":"Produits et stock","Your Cart":"Votre panier","Subtotal":"Sous-total","Delivery fee":"Frais de livraison","Total":"Total","Delivery Details":"Informations de livraison",
 "First name":"Prénom","Last name":"Nom","Choose your delivery location":"Choisissez votre lieu de livraison","Autre ville":"Autre ville",

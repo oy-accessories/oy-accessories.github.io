@@ -160,7 +160,7 @@ border-radius:0;min-width:0
 input[type="file"]{padding:10px;background:#fff}
 textarea{min-height:75px;resize:vertical}
 .hidden{display:none!important}
-.page{min-height:75vh;padding:45px 7%}
+.order-confirmation{max-width:900px;margin:0 auto;text-align:center}.order-success-icon{width:76px;height:76px;border-radius:50%;background:#1eae54;color:white;font-size:54px;line-height:76px;margin:0 auto 22px}.order-confirmation h1{font:bold clamp(25px,4vw,38px) Arial,sans-serif;margin:18px 0 10px}.order-success-subtitle{color:#555;margin-bottom:20px}.order-reference{display:inline-block;background:#f4e6d1;padding:13px 22px;border-radius:30px;margin:8px auto;font-size:16px}.order-date{margin:12px 0 22px;color:#555}.receipt-card{background:white;border:1px solid #eee;border-radius:18px;padding:28px;text-align:left;box-shadow:0 8px 30px #0000000d}.receipt-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--gold);padding-bottom:16px;font-size:14px}.receipt-heading strong{font: bold 26px Georgia,serif}.receipt-heading span{text-align:right;color:#555}.receipt-addresses{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 0;line-height:1.7;color:#333}.receipt-table-head,.receipt-item{display:grid;grid-template-columns:1fr 90px 110px;gap:10px;align-items:center;padding:12px 10px}.receipt-table-head{background:#f5ead9;border-radius:8px}.receipt-item{border-bottom:1px solid #eee;font-size:14px}.receipt-item-qty,.receipt-item-price{text-align:right}.receipt-totals{max-width:360px;margin:18px 0 0 auto}.receipt-totals div{display:flex;justify-content:space-between;gap:15px;padding:7px 0}.receipt-grand-total{border-top:1px solid var(--gold);font-size:19px;margin-top:6px;padding-top:13px!important}.receipt-thanks{text-align:center;border-top:1px solid var(--gold);padding-top:18px;margin-top:20px;line-height:1.8;font-weight:bold}.receipt-next-step{background:#f5e5ce;border-radius:14px;padding:18px;margin:22px 0;line-height:1.7}.receipt-home{margin:4px auto}.receipt-track-hint{font-size:12px;color:#777;margin-top:15px}@media(max-width:600px){.receipt-card{padding:15px}.receipt-addresses{grid-template-columns:1fr 1fr;gap:10px;font-size:13px}.receipt-heading strong{font-size:19px}.receipt-table-head,.receipt-item{grid-template-columns:1fr 55px 80px;font-size:12px;padding:10px 5px}.order-reference{font-size:13px;padding:12px 14px}}.page{min-height:75vh;padding:45px 7%}
 .page-title{font:normal 36px Georgia,serif;margin-bottom:25px}
 .card{background:white;padding:22px;margin-bottom:20px;min-width:0}
 .card h3{font:normal 23px Georgia,serif;margin-bottom:17px}
@@ -1014,6 +1014,8 @@ GENERATE WITH AI
 </div>
 </section>
 
+<section id="orderConfirmationPage" class="page hidden"><div id="orderConfirmationContent" class="order-confirmation"></div></section>
+
 <footer id="contact">
 <div class="footer-grid">
 <div>
@@ -1389,6 +1391,7 @@ const hash = location.hash || "#home";
 const productRoute = isProductRoute();
 document.getElementById("storePage").classList.toggle("hidden",productRoute || (hash !== "#home" && hash !== "#shop"));
 document.getElementById("productPage").classList.toggle("hidden",!productRoute);
+document.getElementById("orderConfirmationPage").classList.toggle("hidden",hash !== "#order-confirmation");
 document.getElementById("trackPage").classList.toggle("hidden",hash !== "#track");
 document.getElementById("accountPage").classList.toggle("hidden",hash !== "#account");
 document.getElementById("adminLoginPage").classList.toggle("hidden",hash !== "#admin");
@@ -1937,68 +1940,21 @@ if (e.target.id === "cartOverlay") closeCart();
 // CHECKOUT
 // ======================================
 document.getElementById("checkout").addEventListener("submit",async e => {
-e.preventDefault();
-const msg = document.getElementById("checkoutMessage");
-const button = e.target.querySelector('button[type="submit"]');
-
-if (!cart.length) {
-showMessage(msg,"Your cart is empty.","error");
-return;
-}
-
-const f = Object.fromEntries(new FormData(e.target).entries());
-const customerName = `${f.firstName} ${f.lastName}`.trim();
-const city = getSelectedCity();
-
-if (!city) {
-showMessage(msg,"Please choose your delivery location and city.","error");
-return;
-}
-
-const items = cart.map(p => ({product_id:p.id,quantity:p.qty}));
-button.disabled = true;
-button.textContent = "SAVING ORDER...";
-const waWindow = window.open("about:blank","_blank");
-
-try {
-const {data,error} = await db.rpc("place_order",{
-p_customer_name:customerName,
-p_phone:f.phone,
-p_city:city,
-p_address:f.address,
-p_notes:f.notes || "",
-p_items:items
-});
-if (error) throw error;
-if (!data || !data.reference) throw new Error("No order reference was returned.");
-
-const lines = cart.map(p => `- ${p.name} x${p.qty}: ${money(p.price*p.qty)}`).join("\n");
-const orderText =
-`NEW ORDER - OY ACCESSORIES\nReference: ${data.reference}\n`+
-`Customer: ${customerName}\nPhone: ${f.phone}\nCity: ${city}\n`+
-`Address: ${f.address}\nProducts:\n${lines}\n`+
-`Subtotal: ${money(data.subtotal)}\nDelivery fee: ${money(data.delivery_fee)}\n`+
-`Total: ${money(data.total)}\nPayment: Cash on Delivery\nNotes: ${f.notes || "None"}`;
-
-const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText)}`;
-msg.innerHTML = `Order saved successfully!<br><strong>Your tracking number: ${esc(data.reference)}</strong><br>Save this number to track your order.`;
-
-if (waWindow) waWindow.location.href = waUrl;
-else window.location.href = waUrl;
-
-cart = [];
-saveCart();
-e.target.reset();
-updateDeliveryLocation();
-
-} catch(err) {
-if (waWindow) waWindow.close();
-console.error(err);
-showMessage(msg,"We couldn't save your order. "+(err.message || ""),"error");
-} finally {
-button.disabled = false;
-button.textContent = "CONFIRM ORDER";
-}
+e.preventDefault(); const msg=document.getElementById("checkoutMessage"); const button=e.target.querySelector('button[type="submit"]');
+if(!cart.length){showMessage(msg,"Your cart is empty.","error");return;}
+const f=Object.fromEntries(new FormData(e.target).entries()); const customerName=`${f.firstName} ${f.lastName}`.trim(); const city=getSelectedCity();
+if(!city){showMessage(msg,"Please choose your delivery location and city.","error");return;}
+const cartSnapshot=cart.map(p=>({...p})); const items=cartSnapshot.map(p=>({product_id:p.id,quantity:p.qty}));
+button.disabled=true;button.textContent="SAVING ORDER...";
+try{
+const {data,error}=await db.rpc("place_order",{p_customer_name:customerName,p_phone:f.phone,p_city:city,p_address:f.address,p_notes:f.notes||"",p_items:items});
+if(error)throw error;if(!data||!data.reference)throw new Error("No order reference was returned.");
+const rows=cartSnapshot.map(p=>'<div class="receipt-item"><div>'+esc(p.name)+'</div><div class="receipt-item-qty">x'+(Number(p.qty)||1)+'</div><div class="receipt-item-price">'+money(Number(p.price||0)*Number(p.qty||1))+'</div></div>').join("");
+const d=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+document.getElementById("orderConfirmationContent").innerHTML=`<div class="order-success-icon">✓</div><h1>Votre commande a été bien effectuée !</h1><p class="order-success-subtitle">Merci pour votre confiance chez OY Accessories.</p><div class="order-reference">Référence de commande : <strong>${esc(data.reference)}</strong></div><p class="order-date">Date : ${d}</p><div class="receipt-card"><div class="receipt-heading"><strong>OY ACCESSORIES</strong><span>${esc(data.reference)}<br>${d}</span></div><div class="receipt-addresses"><div><strong>Livré à</strong><br>${esc(customerName)}<br>${esc(city)}<br>${esc(f.address)}<br>${esc(f.phone)}</div><div><strong>Paiement à la livraison</strong><br><strong>Statut</strong><br>En attente de confirmation</div></div><div class="receipt-table-head"><strong>Articles</strong><strong>Quantité</strong><strong>Total</strong></div>${rows}<div class="receipt-totals"><div><span>Sous-total</span><strong>${money(data.subtotal)}</strong></div><div><span>Livraison</span><strong>${Number(data.delivery_fee||0)===0?"Gratuite":money(data.delivery_fee)}</strong></div><div class="receipt-grand-total"><span>Total à payer</span><strong>${money(data.total)}</strong></div></div><p class="receipt-thanks">Merci pour votre achat !<br>OY Accessories 🤍</p></div><div class="receipt-next-step"><strong>Votre commande est en cours de traitement.</strong><br>Vous recevrez bientôt une confirmation de notre part.</div><a class="gold-btn receipt-home" href="#home">RETOUR À LA BOUTIQUE</a><p class="receipt-track-hint">Gardez votre référence pour suivre votre commande dans TRACK ORDER.</p>`;
+cart=[];saveCart();e.target.reset();updateDeliveryLocation();closeCart();location.hash="#order-confirmation";
+}catch(err){console.error(err);showMessage(msg,"Impossible d’enregistrer votre commande. "+(err.message||""),"error");}
+finally{button.disabled=false;button.textContent="CONFIRM ORDER";}
 });
 
 // ======================================

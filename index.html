@@ -724,6 +724,18 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 .login-brand-logo{width:132px;height:132px;margin:0 auto 14px}
 .dashboard-brand-logo{width:100px;height:100px;margin-bottom:8px}
 @media(max-width:600px){.header-brand-logo{width:54px;height:54px}.footer-brand-logo{width:125px;height:125px}}
+
+/* ADMIN DASHBOARD DEPARTMENTS */
+.admin-department-nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 25px;padding:12px;background:rgba(24,22,17,.96);border:1px solid #c6a66b;position:relative;z-index:1}
+.admin-department-btn{background:transparent;color:#eee4d1;border:1px solid #74613f;padding:12px 15px;font-size:12px;letter-spacing:.35px;transition:background .2s,color .2s,border-color .2s}
+.admin-department-btn:hover,.admin-department-btn.active{background:#c6a66b;color:#171510;border-color:#c6a66b}
+.admin-department[hidden]{display:none!important}
+.admin-department{margin:0 0 24px}
+.admin-department-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:0 2px 12px;border-bottom:1px solid rgba(166,132,75,.45)}
+.admin-department-heading>span{color:#9b7945;font:normal 14px Georgia,serif}
+.admin-department-heading h2{font:normal 27px Georgia,serif;color:#211e17}
+.admin-department-heading p{color:#786e5c;font-size:12px}
+@media(max-width:650px){.admin-department-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}.admin-department-btn{padding:12px 8px;font-size:11px}.admin-department-heading h2{font-size:23px}.admin-department-heading p{width:100%}}
 </style>
 </head>
 
@@ -882,6 +894,16 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 
 <div id="adminMessage" class="message" role="status"></div>
 
+<nav class="admin-department-nav" aria-label="Dashboard departments">
+<button type="button" class="admin-department-btn active" data-admin-department="overview">Vue d'ensemble</button>
+<button type="button" class="admin-department-btn" data-admin-department="orders">Commandes et clients</button>
+<button type="button" class="admin-department-btn" data-admin-department="invoices">Factures</button>
+<button type="button" class="admin-department-btn" data-admin-department="products">Produits et stock</button>
+<button type="button" class="admin-department-btn" data-admin-department="loyalty">Programme fidélité</button>
+<button type="button" class="admin-department-btn" data-admin-department="notifications">Notifications</button>
+</nav>
+<section class="admin-department" data-admin-panel="notifications" hidden>
+<div class="admin-department-heading"><span>06</span><h2>Notifications</h2><p>Alertes et notifications de commandes</p></div>
 <div class="card notification-card">
   <div class="notification-header">
     <h3>Notifications</h3>
@@ -896,6 +918,10 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
   </div>
 </div>
 
+</section>
+</section>
+<section class="admin-department" data-admin-panel="overview">
+<div class="admin-department-heading"><span>01</span><h2>Vue d'ensemble</h2><p>Indicateurs clés et performances mensuelles</p></div>
 <div class="stats">
 <div class="stat"><small>Total Orders</small><strong id="statOrders">0</strong></div>
 <div class="stat"><small>Pending Orders</small><strong id="statNew">0</strong></div>
@@ -955,6 +981,10 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 </p>
 </div>
 
+</section>
+</section>
+<section class="admin-department" data-admin-panel="invoices" hidden>
+<div class="admin-department-heading"><span>03</span><h2>Factures</h2><p>Préparer et imprimer les factures clients</p></div>
 <div class="card" id="customerInvoicesCard">
 <h3>FACTURES CLIENTS</h3>
 <p class="ai-note">Sélectionnez une commande enregistrée pour préparer et imprimer la facture du client.</p>
@@ -967,6 +997,10 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 <p id="invoiceAdminMessage" class="message" role="status"></p>
 </div>
 
+</section>
+</section>
+<section class="admin-department" data-admin-panel="orders" hidden>
+<div class="admin-department-heading"><span>02</span><h2>Commandes et clients</h2><p>Suivi des commandes et informations clients</p></div>
 <div class="card">
 <h3>Orders & Customers</h3>
 <div class="orders-toolbar">
@@ -996,6 +1030,10 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 </div>
 </div>
 
+</section>
+</section>
+<section class="admin-department" data-admin-panel="loyalty" hidden>
+<div class="admin-department-heading"><span>05</span><h2>Programme fidélité</h2><p>Comptes clients, points et récompenses</p></div>
 <div class="card" id="loyaltyAdminCard">
 <h3>Programme Fidélité — Comptes clients</h3>
 <p class="ai-note" style="margin:-5px 0 15px">10 points pour une commande confirmée de moins de 70 DH · 20 points à partir de 70 DH · Cadeau à 150 points.</p>
@@ -1007,6 +1045,10 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 </div>
 </div>
 
+</section>
+</section>
+<section class="admin-department" data-admin-panel="products" hidden>
+<div class="admin-department-heading"><span>04</span><h2>Produits et stock</h2><p>Ajouter des produits et gérer les stocks</p></div>
 <div class="admin-grid">
 <div class="card">
 <h3 id="productFormTitle">Add New Product</h3>
@@ -1053,6 +1095,7 @@ GENERATE WITH AI
 <div id="adminProducts">Loading products...</div>
 </div>
 </div>
+</section>
 </section>
 
 <section id="orderConfirmationPage" class="page hidden"><div id="orderConfirmationContent" class="order-confirmation"></div></section>
@@ -2975,6 +3018,24 @@ button.textContent = isEditing ? "UPDATE PRODUCT" : "SAVE AS DRAFT";
 });
 
 document.getElementById("refreshDashboard").onclick = loadDashboard;
+
+
+// Dashboard department navigation: panels remain in the DOM to preserve
+// existing forms, tables, and event listeners.
+(function initAdminDepartments(){
+ const buttons=Array.from(document.querySelectorAll("[data-admin-department]"));
+ const panels=Array.from(document.querySelectorAll("[data-admin-panel]"));
+ if(!buttons.length||!panels.length)return;
+ function showDepartment(name){
+  panels.forEach(panel=>{panel.hidden=panel.dataset.adminPanel!==name;});
+  buttons.forEach(button=>{const active=button.dataset.adminDepartment===name;button.classList.toggle("active",active);button.setAttribute("aria-pressed",active?"true":"false");});
+  try{sessionStorage.setItem("oy-admin-department",name);}catch(e){}
+ }
+ buttons.forEach(button=>button.addEventListener("click",()=>showDepartment(button.dataset.adminDepartment)));
+ let initial="overview";
+ try{const saved=sessionStorage.getItem("oy-admin-department");if(saved&&panels.some(panel=>panel.dataset.adminPanel===saved))initial=saved;}catch(e){}
+ showDepartment(initial);
+})();
 
 // ======================================
 // INITIALIZE

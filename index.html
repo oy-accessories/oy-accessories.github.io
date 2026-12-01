@@ -1349,6 +1349,105 @@ footer a:hover{color:#e5c17d}
 }
 
 
+
+/* RESPONSIVE OY HOLIDAY LAYOUT — tuned for phones, tablets, laptops and wide screens */
+@media (min-width:761px) and (max-width:999px){
+ .store-trustbar{gap:12px;padding:8px 14px;font-size:10px;flex-wrap:wrap}
+ .trust-social{display:none}
+ header.oy-store-header{min-height:76px;padding:8px 18px;gap:14px;flex-wrap:wrap}
+ .header-brand-logo{width:105px;height:58px}
+ header.oy-store-header nav{flex:1 1 620px;min-width:0;justify-content:center;gap:8px 16px;flex-wrap:wrap}
+ header.oy-store-header nav a,header.oy-store-header nav .outline-btn{font-size:11px;padding:8px 9px}
+ header.oy-store-header nav a svg,header.oy-store-header nav button svg{width:17px;height:17px}
+ #storePage .christmas-banner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:none;gap:16px;min-height:430px;padding:30px clamp(20px,3vw,38px)}
+ #storePage .christmas-copy{grid-area:auto;align-items:center;text-align:center}
+ #storePage .christmas-kicker{font-size:10px;letter-spacing:3px;gap:9px}
+ #storePage .christmas-copy h1{font-size:clamp(39px,5vw,55px);line-height:1.04}
+ #storePage .christmas-copy p{font-size:15px;line-height:1.55}
+ #storePage .christmas-cta{font-size:14px;padding:11px 20px}
+ #storePage .christmas-countdown{gap:6px;flex-wrap:wrap;justify-content:center}
+ #storePage .christmas-time{min-width:65px;padding:9px 5px}
+ #storePage .christmas-time strong{font-size:23px}
+ #storePage .christmas-time small{font-size:9px}
+ #storePage .christmas-art{grid-area:auto;max-width:430px;justify-self:center;align-self:center}
+ #storePage .christmas-art svg{max-height:360px}
+ #shop.section{padding:22px 20px 38px}
+ #categories.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #categories .chip{height:135px;min-height:135px}
+ #categories .chip .category-photo{height:85px}
+}
+@media (max-width:760px){
+ .store-trustbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px;font-size:9px;line-height:1.4}
+ .store-trustbar i,.trust-social{display:none!important}
+ header.oy-store-header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;padding:10px 10px 12px}
+ .header-brand-logo{width:94px;height:55px}
+ header.oy-store-header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px;padding:0;justify-content:stretch}
+ header.oy-store-header nav .nav-divider{display:none!important}
+ header.oy-store-header nav a,header.oy-store-header nav .outline-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:37px;padding:7px 4px;border:1px solid #9e793e;border-radius:22px;background:#0c0b08;color:#f4dfb3;font:600 9px/1.2 Arial,sans-serif;letter-spacing:0;text-align:center;white-space:normal}
+ header.oy-store-header nav a.nav-home{background:linear-gradient(110deg,#f6d58d,#d8aa58);color:#17120a;border:1px solid #d6ad63;padding:7px 4px}
+ header.oy-store-header nav a svg,header.oy-store-header nav button svg{display:none!important}
+ header.oy-store-header nav .nav-chevron{font-size:13px}
+ header.oy-store-header nav .nav-language{font-size:12px}
+ #storePage .christmas-banner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:0;min-height:0;padding:27px 15px 22px;text-align:center}
+ #storePage .christmas-copy{grid-area:auto;display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;text-align:center}
+ #storePage .christmas-kicker{display:block;font-size:9px;letter-spacing:2px;margin:0 0 8px}
+ #storePage .christmas-kicker:before,#storePage .christmas-kicker:after{display:none}
+ #storePage .christmas-copy h1{font-size:clamp(34px,8.5vw,48px);line-height:1.08;letter-spacing:0;margin:4px 0 10px}
+ #storePage .christmas-copy h1:before{left:-5px;top:-17px;font-size:25px}
+ #storePage .christmas-copy p{max-width:440px;font-size:13px;line-height:1.55;margin:0 auto 12px;padding:0 5px}
+ #storePage .christmas-cta{margin:4px 0 12px;padding:11px 19px;font-size:13px}
+ #storePage .christmas-countdown{width:100%;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;margin:4px auto 0}
+ #storePage .christmas-time{flex:1 1 0;min-width:0;max-width:86px;padding:9px 3px;border-radius:8px}
+ #storePage .christmas-time strong{font-size:clamp(19px,5vw,24px)}
+ #storePage .christmas-time small{font-size:clamp(7px,1.8vw,9px);letter-spacing:.3px}
+ #storePage .christmas-art{grid-area:auto;width:min(100%,370px);max-width:370px;justify-self:center;align-self:center;margin:8px auto 0}
+ #storePage .christmas-art svg{width:100%;height:auto;max-height:none}
+ #shop.section{padding:22px 13px 35px}
+ #shop .section-head{margin:0 auto 14px}
+ #shop .section-head h2{font-size:clamp(23px,6vw,30px);gap:6px}
+ .category-title-line{max-width:45px}
+ #categories.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 24px}
+ #categories .chip{height:112px;min-height:112px;padding:0 4px 10px;border-radius:13px;font-size:13px}
+ #categories .chip .category-photo{top:5px;left:5%;width:90%;height:72px}
+ #categories .chip .category-symbol{top:12px;font-size:34px}
+ #products.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #products .product img{height:clamp(130px,42vw,190px);object-fit:cover}
+}
+@media (max-width:420px){
+ .store-trustbar{font-size:8px;letter-spacing:0;padding:7px 6px}
+ header.oy-store-header{padding:8px 8px 10px}
+ .header-brand-logo{width:82px;height:48px}
+ header.oy-store-header nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ header.oy-store-header nav a,header.oy-store-header nav .outline-btn{min-height:35px;font-size:9px}
+ #storePage .christmas-banner{padding:24px 10px 18px}
+ #storePage .christmas-copy h1{font-size:clamp(31px,9vw,39px)}
+ #storePage .christmas-countdown{gap:4px}
+ #storePage .christmas-time{padding:8px 2px}
+ #storePage .christmas-time small{font-size:7px}
+ #storePage .christmas-art{width:min(100%,320px)}
+ #categories.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #categories .chip{height:108px;min-height:108px}
+ #categories .chip .category-photo{height:70px}
+ #products.products{gap:8px}
+}
+@media (min-width:1000px) and (max-width:1199px){
+ header.oy-store-header{padding-left:24px;padding-right:24px;gap:14px}
+ .header-brand-logo{width:118px}
+ header.oy-store-header nav{gap:12px}
+ header.oy-store-header nav a{font-size:12px}
+ #storePage .christmas-banner{padding-left:34px;padding-right:34px;gap:16px}
+ #storePage .christmas-copy h1{font-size:clamp(48px,5vw,64px)}
+ #storePage .christmas-time{min-width:78px}
+ #categories.categories{gap:9px}
+ #categories .chip{font-size:16px}
+}
+@media (min-width:1600px){
+ #storePage .christmas-banner{min-height:600px;padding-left:max(8vw,125px);padding-right:max(8vw,125px)}
+ #storePage .christmas-art{max-width:740px}
+ #storePage .christmas-art svg{max-height:540px}
+ #shop.section{padding-left:5vw;padding-right:5vw}
+}
+
 </style>
 </head>
 

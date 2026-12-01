@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "oy-accessories-v1";
+const CACHE_NAME = "oy-accessories-v2";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
@@ -26,8 +26,8 @@ self.addEventListener("push", event => {
 
   const options = {
     body: payload.body || "You have a new order!",
-    icon: "/oy-hero.png",
-    badge: "/oy-hero.png",
+    icon: "/oy-admin-logo.svg",
+    badge: "/oy-admin-logo.svg",
     tag: payload.tag || "oy-new-order",
     data: {
       url: payload.url || "/#dashboard"

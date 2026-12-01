@@ -1252,6 +1252,30 @@ footer a:hover{color:#e5c17d}
  #storePage .christmas-cta{font-size:13px;padding:11px 19px}
 }
 
+
+/* Desktop Christmas hero: balanced copy and jewelry ensemble; phone layout stays as-is. */
+@media (min-width:761px){
+ #storePage .christmas-banner{
+  direction:ltr;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  align-items:center;gap:clamp(24px,4vw,64px);
+  min-height:590px;padding:58px clamp(42px,7.5vw,118px);
+  background:radial-gradient(ellipse at 76% 48%,rgba(41,103,66,.65) 0%,rgba(17,62,39,.4) 34%,transparent 68%),radial-gradient(ellipse at 18% 15%,#17452f 0%,#0d2e1e 48%,#07170f 100%);
+ }
+ #storePage .christmas-copy{justify-self:start;text-align:left;max-width:560px}
+ #storePage .christmas-kicker{font-size:12px;letter-spacing:4px;margin-bottom:20px}
+ #storePage .christmas-copy h1{font-size:clamp(48px,4.8vw,72px);line-height:1.04;margin-bottom:20px}
+ #storePage .christmas-copy p{font-size:17px;max-width:490px;line-height:1.75;margin-bottom:23px}
+ #storePage .christmas-countdown{justify-content:flex-start;gap:10px;margin:20px 0 13px;flex-wrap:nowrap}
+ #storePage .christmas-time{min-width:74px;padding:12px 9px;border-radius:6px}
+ #storePage .christmas-time strong{font-size:29px}
+ #storePage .christmas-time small{font-size:10px}
+ #storePage .christmas-signoff{font-size:10px;letter-spacing:2px;margin:13px 0 22px}
+ #storePage .christmas-cta{padding:15px 28px;font-size:15px;box-shadow:0 5px 18px #0004}
+ #storePage .christmas-art{width:100%;max-width:590px;justify-self:end;align-self:center;filter:drop-shadow(0 18px 28px #0009)}
+ #storePage .christmas-art svg{width:100%;height:auto}
+}
+
 </style>
 </head>
 
@@ -1298,7 +1322,7 @@ footer a:hover{color:#e5c17d}
       </defs>
       <g fill="#e8c77f" opacity=".8"><path d="M90 52l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M420 65l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="160" cy="110" r="3"/><circle cx="375" cy="32" r="3"/><circle cx="470" cy="170" r="4"/></g>
       <g opacity=".35" fill="#d7b36e" filter="url(#giftShadow)"><ellipse cx="285" cy="350" rx="195" ry="22"/></g>
-      <g transform="translate(36 185)">
+      <g transform="translate(-105 48) scale(.72)"><g transform="translate(36 185)">
         <rect x="0" y="62" width="190" height="115" rx="8" fill="url(#giftGold)"/>
         <rect x="0" y="48" width="190" height="28" rx="5" fill="#f1d7a2"/>
         <rect x="83" y="48" width="25" height="129" fill="#31523b"/>
@@ -1316,8 +1340,32 @@ footer a:hover{color:#e5c17d}
         <rect x="0" y="22" width="145" height="24" rx="4" fill="#e7c88e"/>
         <rect x="63" y="22" width="20" height="103" fill="#173c2a"/>
         <path d="M73 22C35 -9 30 -19 48 -19c17 0 24 21 25 41 3-20 16-41 33-41 19 0 13 14-33 41z" fill="#173c2a" stroke="#e3c17e" stroke-width="3"/>
+      </g></g>
+
+      <g transform="translate(265 28)">
+        <ellipse cx="125" cy="340" rx="120" ry="17" fill="#020805" opacity=".42"/>
+        <path d="M75 334 C73 286 67 249 53 208 C44 181 42 144 62 113 C77 90 97 78 126 77 C155 78 175 90 190 113 C210 144 208 181 199 208 C185 249 179 286 177 334Z" fill="#080a08" stroke="#8e6c3e" stroke-width="2"/>
+        <path d="M78 128 C82 188 96 237 126 270 C156 237 170 188 174 128" fill="none" stroke="url(#giftGold)" stroke-width="4"/>
+        <path d="M78 128 C89 204 104 249 126 270 C148 249 163 204 174 128" fill="none" stroke="#f0d18d" stroke-width="1.5" opacity=".7"/>
+        <circle cx="126" cy="270" r="7" fill="url(#giftGold)" stroke="#f6dfaa" stroke-width="1.5"/>
+        <path d="M126 277 l-12 14 12 17 12-17Z" fill="url(#giftGold)" stroke="#f7dfad" stroke-width="1.5"/>
+        <path d="M32 300 C49 272 83 266 105 284 C125 301 145 301 165 284 C187 266 221 272 238 300" fill="none" stroke="url(#giftGold)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M32 300 C49 272 83 266 105 284 C125 301 145 301 165 284 C187 266 221 272 238 300" fill="none" stroke="#f4d99d" stroke-width="1.5" stroke-linecap="round"/>
+        <g transform="translate(183 285) rotate(-12)">
+          <rect x="-18" y="-25" width="36" height="50" rx="9" fill="#bd914d"/>
+          <rect x="-13" y="-20" width="26" height="40" rx="6" fill="#10110d" stroke="#f2d69a" stroke-width="2"/>
+          <circle r="8" fill="none" stroke="#e7c77f" stroke-width="2"/>
+        </g>
+        <g transform="translate(65 322)">
+          <ellipse cx="0" cy="0" rx="20" ry="8" fill="none" stroke="url(#giftGold)" stroke-width="7"/>
+          <ellipse cx="0" cy="-1" rx="20" ry="8" fill="none" stroke="#f5dca5" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(105 326)">
+          <path d="M-12 0 C-12-15 12-15 12 0" fill="none" stroke="url(#giftGold)" stroke-width="6"/>
+          <path d="M-5-13 L0-23 L5-13 L0-8Z" fill="#f4d58e" stroke="#fff0c8" stroke-width="1"/>
+        </g>
       </g>
-    </svg>
+</svg>
   </div>
 </section>
 

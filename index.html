@@ -58,20 +58,23 @@ body{font-family:Arial,sans-serif;background:var(--ivory);color:var(--black)}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-.black-friday-banner{background:linear-gradient(115deg,#11110f,#292319 58%,#11110f);color:#f7f4ed;text-align:center;padding:24px 16px;border-top:1px solid #c6a66b;border-bottom:1px solid #c6a66b}
-.black-friday-kicker{color:#c6a66b;font-size:11px;letter-spacing:4px;font-weight:bold}
-.black-friday-banner h2{font:normal clamp(27px,4vw,42px) Georgia,serif;letter-spacing:2px;margin:8px 0}
-.black-friday-banner p{color:#e7dfd0;font-size:13px;line-height:1.6}
-.bf-countdown{display:flex;justify-content:center;gap:9px;margin:15px auto 0;flex-wrap:wrap}
-.bf-time{min-width:64px;padding:9px 12px;background:#211f1a;border:1px solid #9e804d}
-.bf-time strong{display:block;color:#e4c58c;font:normal 25px Georgia,serif}
-.bf-time small{font-size:9px;letter-spacing:1px;color:#d8d0c2}
-.bf-ended{color:#e4c58c!important;font-weight:bold;letter-spacing:1px}
+.christmas-banner{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#28523b 0%,#123426 48%,#0b2119 100%);color:#fff8e9;text-align:center;padding:27px 16px 24px;border-top:2px solid #c6a66b;border-bottom:2px solid #c6a66b}
+.christmas-banner:before,.christmas-banner:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;top:12px;color:#e7d6ad;opacity:.45;font-size:17px;letter-spacing:10px;pointer-events:none}
+.christmas-banner:before{left:12px}.christmas-banner:after{right:12px}
+.christmas-kicker{color:#e2c58d;font-size:10px;letter-spacing:3px;font-weight:bold}
+.christmas-banner h2{font:normal clamp(29px,5vw,44px) Georgia,serif;letter-spacing:2px;margin:10px 0;color:#f8e8c7}
+.christmas-banner p{color:#eee6d6;font-size:13px;line-height:1.7}
+.christmas-countdown{display:flex;justify-content:center;gap:9px;margin:16px auto 0;flex-wrap:wrap}
+.christmas-time{min-width:64px;padding:9px 12px;background:#0c261d;border:1px solid #b99a62;border-radius:3px}
+.christmas-time strong{display:block;color:#f0d69e;font:normal 25px Georgia,serif}
+.christmas-time small{font-size:9px;letter-spacing:1px;color:#e5ddcf}
+.bf-ended{color:#f0d69e!important;font-weight:bold;letter-spacing:1px}
+.christmas-signoff{margin-top:15px;color:#d9c28f;font-size:9px;letter-spacing:2px}
 .product-promo-badge{display:inline-block;background:#a52f26;color:white;padding:5px 8px;font-size:10px;letter-spacing:1px;font-weight:bold;margin:8px 0 0}
 .price-old{color:#888;text-decoration:line-through;font-size:13px;font-weight:normal;margin-right:8px}
 .price-sale{color:#a52f26;font-weight:bold}
 .price-saving{display:block;color:#8a6a35;font-size:11px;margin-top:4px}
-@media(max-width:600px){.black-friday-banner{padding:20px 10px}.bf-time{min-width:56px;padding:8px}.bf-time strong{font-size:21px}}
+@media(max-width:600px){.christmas-banner{padding:22px 10px}.bf-time{min-width:56px;padding:8px}.bf-time strong{font-size:21px}}
 .shipping-banner{
 background:var(--gold);color:var(--black);text-align:center;padding:11px 15px;
 font-size:13px;letter-spacing:1px;font-weight:bold;line-height:1.5
@@ -753,15 +756,17 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 </nav>
 </header>
 
-<section class="black-friday-banner" id="blackFridayBanner" aria-label="Black Friday OY Accessories">
-  <div class="black-friday-kicker">OY ACCESSORIES · LIMITED TIME</div><h2>BLACK FRIDAY</h2>
-  <p>Des offres exclusives sur une sélection de pièces. Des prix spéciaux, produit par produit.</p>
-  <div class="bf-countdown" id="blackFridayCountdown" aria-live="off">
-    <div class="bf-time"><strong id="bfDays">00</strong><small>JOURS</small></div>
-    <div class="bf-time"><strong id="bfHours">00</strong><small>HEURES</small></div>
-    <div class="bf-time"><strong id="bfMinutes">00</strong><small>MINUTES</small></div>
-    <div class="bf-time"><strong id="bfSeconds">00</strong><small>SECONDES</small></div>
+<section class="christmas-banner" id="christmasBanner" aria-label="Offre de Noël OY Accessories">
+  <div class="christmas-kicker">✦ OY ACCESSORIES · ÉDITION FESTIVE ✦</div>
+  <h2>MAGIE DE NOËL</h2>
+  <p>La saison des cadeaux approche… Célébrez les fêtes avec une touche d’élégance.</p>
+  <div class="christmas-countdown" id="christmasCountdown" aria-live="off">
+    <div class="christmas-time"><strong id="bfDays">00</strong><small>JOURS</small></div>
+    <div class="christmas-time"><strong id="bfHours">00</strong><small>HEURES</small></div>
+    <div class="christmas-time"><strong id="bfMinutes">00</strong><small>MINUTES</small></div>
+    <div class="christmas-time"><strong id="bfSeconds">00</strong><small>SECONDES</small></div>
   </div>
+  <div class="christmas-signoff">JOYEUSES FÊTES · TIMELESS DETAILS · MODERN ELEGANCE</div>
 </section>
 <main id="storePage">
 <section class="hero" id="home">
@@ -1291,11 +1296,11 @@ let detailImages = [];
 let detailImageIndex = 0;
 
 const money = n => `${Number(n || 0).toFixed(2)} DH`;
-const BLACK_FRIDAY_END = new Date("2026-12-03T22:59:00Z");
-function blackFridayActive(){return Date.now()<BLACK_FRIDAY_END.getTime();}
+const CHRISTMAS_END = new Date("2026-12-25T23:59:59+01:00");
+function christmasActive(){return Date.now()<BLACK_FRIDAY_END.getTime();}
 function getProductPrice(p){const base=Number(p?.price)||0,d=Number(p?.promo_discount)||0;return blackFridayActive()&&d>0?Math.round((base*(1-d/100)+Number.EPSILON)*100)/100:base;}
-function productPriceMarkup(p){const base=Number(p.price)||0,sale=getProductPrice(p),d=Number(p.promo_discount)||0;if(!blackFridayActive()||d<=0||sale>=base)return `<div class="price">${money(base)}</div>`;return `<div class="price"><span class="price-old">${money(base)}</span><span class="price-sale">${money(sale)}</span><span class="product-promo-badge">-${d}% BLACK FRIDAY</span><small class="price-saving">Vous économisez ${money(base-sale)}</small></div>`;}
-function updateBlackFridayCountdown(){const el=document.getElementById("blackFridayCountdown");if(!el)return;const t=BLACK_FRIDAY_END.getTime()-Date.now();if(t<=0){el.innerHTML='<p class="bf-ended">OFFRE TERMINÉE · MERCI POUR VOTRE CONFIANCE</p>';return;}const d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);document.getElementById("bfDays").textContent=String(d).padStart(2,"0");document.getElementById("bfHours").textContent=String(h).padStart(2,"0");document.getElementById("bfMinutes").textContent=String(m).padStart(2,"0");document.getElementById("bfSeconds").textContent=String(s).padStart(2,"0");}
+function productPriceMarkup(p){const base=Number(p.price)||0,sale=getProductPrice(p),d=Number(p.promo_discount)||0;if(!blackFridayActive()||d<=0||sale>=base)return `<div class="price">${money(base)}</div>`;return `<div class="price"><span class="price-old">${money(base)}</span><span class="price-sale">${money(sale)}</span><span class="product-promo-badge">-${d}% OFFRE DE NOËL</span><small class="price-saving">Vous économisez ${money(base-sale)}</small></div>`;}
+function updateChristmasCountdown(){const el=document.getElementById("blackFridayCountdown");if(!el)return;const t=BLACK_FRIDAY_END.getTime()-Date.now();if(t<=0){el.innerHTML='<p class="bf-ended">JOYEUX NOËL · MERCI POUR VOTRE CONFIANCE</p>';return;}const d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);document.getElementById("bfDays").textContent=String(d).padStart(2,"0");document.getElementById("bfHours").textContent=String(h).padStart(2,"0");document.getElementById("bfMinutes").textContent=String(m).padStart(2,"0");document.getElementById("bfSeconds").textContent=String(s).padStart(2,"0");}
 
 
 const fallbackImage =

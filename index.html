@@ -1276,6 +1276,10 @@ footer a:hover{color:#e5c17d}
  #storePage .christmas-art svg{width:100%;height:auto}
 }
 
+@media (max-width:760px){
+ #storePage .christmas-art svg > g[transform="translate(-105 48) scale(.72)"]{transform:none}
+ #storePage .christmas-art .desktop-jewelry{display:none}
+}
 </style>
 </head>
 
@@ -1342,7 +1346,7 @@ footer a:hover{color:#e5c17d}
         <path d="M73 22C35 -9 30 -19 48 -19c17 0 24 21 25 41 3-20 16-41 33-41 19 0 13 14-33 41z" fill="#173c2a" stroke="#e3c17e" stroke-width="3"/>
       </g></g>
 
-      <g transform="translate(265 28)">
+      <g class="desktop-jewelry" transform="translate(265 28)">
         <ellipse cx="125" cy="340" rx="120" ry="17" fill="#020805" opacity=".42"/>
         <path d="M75 334 C73 286 67 249 53 208 C44 181 42 144 62 113 C77 90 97 78 126 77 C155 78 175 90 190 113 C210 144 208 181 199 208 C185 249 179 286 177 334Z" fill="#080a08" stroke="#8e6c3e" stroke-width="2"/>
         <path d="M78 128 C82 188 96 237 126 270 C156 237 170 188 174 128" fill="none" stroke="url(#giftGold)" stroke-width="4"/>

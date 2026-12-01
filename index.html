@@ -1638,6 +1638,8 @@ return (location.hash || "").startsWith("#product/");
 function showPage() {
 const hash = location.hash || "#home";
 const productRoute = isProductRoute();
+// Keep the customer storefront header out of admin login and dashboard.
+document.querySelector("body > header").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 // Keep the festive banner on the public storefront, never in the admin area.
 document.getElementById("christmasBanner").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 document.getElementById("storePage").classList.toggle("hidden",productRoute || (hash !== "#home" && hash !== "#shop"));

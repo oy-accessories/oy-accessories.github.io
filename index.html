@@ -1521,15 +1521,48 @@ footer a:hover{color:#e5c17d}
  #whatsappLink{right:8px!important;bottom:10px!important;padding:10px 12px!important;font-size:11px!important}
 }
 
+
+/* FINAL MOBILE TRUSTBAR FIX: fixed-size inline icons prevent oversized SVGs on iOS */
+@media screen and (max-width:760px){
+ #storeTrustbar{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;width:100%!important;
+  min-height:0!important;height:auto!important;padding:8px 10px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+ }
+ #storeTrustbar .trust-item{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;gap:7px!important;white-space:normal!important;
+  text-align:center!important;font-size:9px!important;line-height:1.35!important;
+ }
+ #storeTrustbar .trust-item svg,
+ #storeTrustbar svg[viewBox="0 0 24 24"]{
+  width:20px!important;height:20px!important;min-width:20px!important;
+  max-width:20px!important;min-height:20px!important;max-height:20px!important;
+  flex:0 0 20px!important;display:block!important;overflow:hidden!important;
+ }
+ #storeTrustbar i,#storeTrustbar .trust-social{display:none!important}
+ header.oy-store-header{width:100%!important;box-sizing:border-box!important}
+ header.oy-store-header .header-brand-logo{max-width:88px!important;max-height:52px!important;object-fit:contain!important}
+ header.oy-store-header nav{width:100%!important;max-width:520px!important;box-sizing:border-box!important}
+}
+@media screen and (max-width:420px){
+ #storeTrustbar{padding:7px 8px!important;gap:4px!important}
+ #storeTrustbar .trust-item{font-size:8px!important;line-height:1.3!important;gap:6px!important}
+ #storeTrustbar .trust-item svg,
+ #storeTrustbar svg[viewBox="0 0 24 24"]{width:17px!important;height:17px!important;min-width:17px!important;max-width:17px!important;min-height:17px!important;max-height:17px!important;flex-basis:17px!important}
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="store-trustbar" id="storeTrustbar">
- <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span>
+ <span class="trust-item"><svg width="24" height="24" style="width:24px;height:24px;min-width:24px;max-width:24px;flex:0 0 24px;display:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span>
  <i></i>
- <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Livraison gratuite dès 300 DH d'achat · Livraison 24–48h · Échange facile</span>
+ <span class="trust-item"><svg width="24" height="24" style="width:24px;height:24px;min-width:24px;max-width:24px;flex:0 0 24px;display:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Livraison gratuite dès 300 DH d'achat · Livraison 24–48h · Échange facile</span>
  <span class="trust-social" aria-label="Réseaux sociaux"><a href="https://www.instagram.com/casalux_03/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><span aria-hidden="true">♪</span><span aria-hidden="true">▶</span></span>
 </div>
 

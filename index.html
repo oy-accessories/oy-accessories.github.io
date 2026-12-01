@@ -1169,24 +1169,149 @@ footer a:hover{color:#e5c17d}
  .product img{height:250px}
 }
 
+
+/* FINAL OY LUXURY HOMEPAGE LAYOUT */
+body{background:#f8f0e2;color:#17130d}
+.store-trustbar{min-height:42px;background:#090908;color:#f0d7a2;border-bottom:1px solid #a77e3d;letter-spacing:.35px}
+.store-header{
+ min-height:88px;padding:10px clamp(18px,5vw,78px);
+ background:linear-gradient(105deg,#050505,#15120c 52%,#050505);
+ border-bottom:1px solid #bd9657;box-shadow:0 5px 20px #0002;
+}
+.store-header .header-brand-logo{width:150px;height:78px;object-fit:contain;border:0;border-radius:0}
+.store-header nav{gap:clamp(10px,2vw,28px)}
+.store-header nav a{font-size:12px;letter-spacing:.8px}
+.store-header nav .nav-home{background:linear-gradient(110deg,#f5d99d,#c79b54);color:#17120b;border-radius:30px;padding:13px 23px}
+.store-header nav .outline-btn{border-radius:26px;padding:12px 17px}
+#storePage .hero{
+ min-height:460px;padding:64px clamp(24px,9vw,145px);
+ background-image:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.68) 37%,rgba(0,0,0,.12) 78%),url("oy-hero.png");
+ background-position:center;background-size:cover;border:0;border-bottom:2px solid #c99d58;
+ display:flex;align-items:center
+}
+#storePage .hero-content{max-width:600px}
+#storePage .hero small{color:#e8c77f;font-size:13px;letter-spacing:7px}
+#storePage .hero h1{color:#f6dfb0;font:normal clamp(44px,6vw,78px)/1.08 Georgia,serif;margin:20px 0}
+#storePage .hero p{color:#f5ead9;font-size:16px;max-width:470px;line-height:1.7}
+#storePage .hero .gold-btn{border:1px solid #f1d18c;border-radius:30px;background:transparent;color:#f6d99c;padding:14px 27px;font-size:15px;letter-spacing:0}
+#storePage .hero .gold-btn:hover{background:#e3bd73;color:#17120b}
+#shop{padding:18px clamp(16px,3.5vw,56px) 55px;background:linear-gradient(180deg,#f9f0df,#f5ead6)}
+#categories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;margin:0 0 20px}
+#categories .chip{
+ min-height:132px;padding:15px 8px 13px;border:1px solid #dba34f;border-radius:19px;
+ background:linear-gradient(145deg,#fffaf0,#f3e5cf);color:#21190f;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ box-shadow:0 3px 12px #8b602015;transition:transform .2s,box-shadow .2s,background .2s
+}
+#categories .category-icon{height:65px;display:flex;align-items:center;color:#b98236;font:normal 48px Georgia,serif}
+#categories .category-label{font:normal 17px Georgia,serif;white-space:normal;text-align:center}
+#categories .chip.active,#categories .chip:hover{background:linear-gradient(145deg,#1b1710,#332719);color:#f4d69b;transform:translateY(-3px);box-shadow:0 7px 18px #6c4b1d25}
+#categories .chip.active .category-icon,#categories .chip:hover .category-icon{color:#f0ca7c}
+#christmasBanner{
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.9fr);
+ grid-template-areas:"kicker timer" "heading timer" "copy timer" "signoff timer";
+ align-items:center;text-align:left;gap:6px 24px;
+ margin:0 -3.5vw 35px;padding:25px clamp(20px,5vw,70px);
+ min-height:185px;border:0;border-top:1px solid #b88a47;border-bottom:1px solid #b88a47;
+ background:linear-gradient(90deg,rgba(6,6,5,.12),rgba(8,7,5,.92) 38%),url("oy-hero.png") left 42%/cover no-repeat,#0b0906;
+}
+#christmasBanner:before,#christmasBanner:after{display:none}
+#christmasBanner .christmas-kicker{grid-area:kicker;font-size:10px;letter-spacing:4px}
+#christmasBanner h2{grid-area:heading;font-size:clamp(28px,3vw,42px);margin:0;color:#f3d99f}
+#christmasBanner p{grid-area:copy;margin:0;color:#f5e9d5;font:italic 15px Georgia,serif}
+#christmasBanner .christmas-countdown{grid-area:timer;justify-content:flex-end;gap:8px;margin:0}
+#christmasBanner .christmas-time{min-width:65px;padding:10px 8px;background:#100d08;border:1px solid #c59a56;border-radius:5px;text-align:center}
+#christmasBanner .christmas-time strong{font-size:26px}
+#christmasBanner .christmas-time small{font-size:9px}
+#christmasBanner .christmas-signoff{grid-area:signoff;margin:0;font-size:9px;letter-spacing:2px}
+#shop .section-head{position:relative;text-align:left;margin:24px 0 22px;padding:0 0 12px 40px}
+#shop .section-head:before{content:"";position:absolute;left:0;top:18px;width:28px;height:2px;background:#c8974d}
+#shop .section-head small{display:none}
+#shop .section-head h2{font:normal 31px Georgia,serif;color:#17130d;margin:0}
+#shop .all-products-link{position:absolute;right:0;top:7px;font-size:13px;color:#21190f}
+#shop .all-products-link span{color:#bd8738;font-size:19px;margin-left:8px}
+#shop .products{gap:18px}
+#shop .product{overflow:hidden;border:1px solid #e5d5ba;border-radius:12px;background:#fffaf2;box-shadow:0 5px 17px #5b42150c}
+#shop .product img{height:255px;background:#f0e6d7}
+#shop .product-info h3{font:normal 19px Georgia,serif;color:#21190f}
+#shop .product-info button{border-radius:22px;background:#15120d;color:#f3d69c;border:1px solid #ba8b48}
+#shop .product-info button:hover:not(:disabled){background:#c69a55;color:#15120d}
+@media(max-width:900px){
+ .store-header{padding:10px 18px}
+ .store-header .header-brand-logo{width:105px;height:65px}
+ .store-header nav{gap:8px 12px}
+ .store-header nav a{font-size:10px}
+ #categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #christmasBanner{margin-left:-3.5vw;margin-right:-3.5vw}
+}
+@media(max-width:650px){
+ .store-trustbar{font-size:9px;gap:6px;padding:8px;line-height:1.3}
+ .store-header{padding:9px 10px;gap:8px}
+ .store-header .header-brand-logo{width:83px;height:48px}
+ .store-header nav{justify-content:center;gap:8px 10px}
+ .store-header nav a{font-size:9px;letter-spacing:.15px}
+ .store-header nav .nav-home{padding:8px 12px}
+ .store-header nav .outline-btn{font-size:9px;padding:8px 10px}
+ #storePage .hero{min-height:390px;padding:42px 22px;background-position:58% center}
+ #storePage .hero h1{font-size:clamp(39px,10vw,54px)}
+ #storePage .hero p{font-size:13px;max-width:290px}
+ #storePage .hero .gold-btn{font-size:13px;padding:12px 20px}
+ #shop{padding:14px 10px 40px}
+ #categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #categories .chip{min-height:105px;border-radius:14px}
+ #categories .category-icon{height:48px;font-size:36px}
+ #categories .category-label{font-size:14px}
+ #christmasBanner{
+  grid-template-columns:1fr;grid-template-areas:"kicker" "heading" "copy" "timer" "signoff";
+  gap:8px;text-align:center;margin:0 -10px 24px;padding:22px 12px;
+  background-position:30% center
+ }
+ #christmasBanner .christmas-countdown{justify-content:center;gap:5px;margin-top:5px}
+ #christmasBanner .christmas-time{min-width:59px;padding:8px 5px}
+ #christmasBanner .christmas-time strong{font-size:22px}
+ #christmasBanner .christmas-time small{font-size:8px}
+ #christmasBanner .christmas-signoff{font-size:8px;letter-spacing:1px}
+ #shop .section-head{padding-left:23px;margin:20px 0 15px}
+ #shop .section-head:before{width:15px}
+ #shop .section-head h2{font-size:26px}
+ #shop .all-products-link{font-size:10px;top:7px}
+ #shop .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #shop .product img{height:180px}
+ #shop .product-info{padding:10px}
+ #shop .product-info h3{font-size:15px}
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="store-trustbar" id="storeTrustbar"><span>✦ 100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span><i></i><span>♧ Livraison gratuite dès 300 DH · 24–48h · Échange facile</span></div>
-<header>
-<a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
-<nav>
-<a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#track">TRACK ORDER</a>
-<a href="#account">MON COMPTE</a>
-<button class="outline-btn" id="openCart">CART (<span id="cartCount">0</span>)</button>
+<header class="store-header">
+<a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-admin-logo.svg" alt="OY Accessories"></a>
+<nav aria-label="Navigation principale">
+<a class="nav-home" href="#home">⌂ <span>ACCUEIL</span></a>
+<a href="#shop">BOUTIQUE⌄</a>
+<a href="#track">SUIVRE MA COMMANDE</a>
+<a href="#account">♙ MON COMPTE</a>
+<button class="outline-btn" id="openCart">♧ PANIER (<span id="cartCount">0</span>)</button>
 <button class="outline-btn language-toggle" type="button">العربية</button>
 </nav>
 </header>
 
+
+<main id="storePage">
+<section class="hero" id="home">
+<div class="hero-content">
+<small>OY ACCESSORIES</small>
+<h1>Timeless Details.<br>Modern Elegance.</h1>
+<p>Des accessoires soigneusement sélectionnés pour sublimer votre style au quotidien.</p>
+<a class="gold-btn" href="#shop">Découvrir la boutique <span aria-hidden="true">›</span></a>
+</div>
+</section>
+
+<section class="section" id="shop">
+<div class="categories" id="categories"></div>
 <section class="christmas-banner" id="christmasBanner" aria-label="Offre de Noël OY Accessories">
   <div class="christmas-kicker">✦ OY ACCESSORIES · ÉDITION FESTIVE ✦</div>
   <h2>MAGIE DE NOËL</h2>
@@ -1199,22 +1324,11 @@ footer a:hover{color:#e5c17d}
   </div>
   <div class="christmas-signoff">JOYEUSES FÊTES · TIMELESS DETAILS · MODERN ELEGANCE</div>
 </section>
-<main id="storePage">
-<section class="hero" id="home">
-<div class="hero-content">
-<small>OY ACCESSORIES COLLECTION</small>
-<h1>Timeless Details.<br>Modern Elegance.</h1>
-<p>Discover carefully selected accessories designed to complete your everyday style.</p>
-<a class="gold-btn" href="#shop" style="margin-top:25px">DISCOVER COLLECTION</a>
-</div>
-</section>
-
-<section class="section" id="shop">
 <div class="section-head">
-<small>THE COLLECTION</small>
-<h2>Discover Our Products</h2>
+<small>LA SÉLECTION OY</small>
+<h2>Nos Produits</h2>
+<a class="all-products-link" href="#shop">Voir tous les produits <span>→</span></a>
 </div>
-<div class="categories" id="categories"></div>
 <div class="products" id="products">
 <div class="loading">Loading products...</div>
 </div>
@@ -2111,12 +2225,14 @@ if (isProductRoute()) renderProductPageFromRoute();
 function renderCategories() {
 const categories = ["All",...new Set(products.map(p => p.category).filter(Boolean))];
 if (!categories.includes(activeCategory)) activeCategory = "All";
-
-document.getElementById("categories").innerHTML = categories.map(c => `
-<button class="chip ${c === activeCategory ? "active" : ""}" data-category="${esc(c)}">${esc(c)}</button>
-`).join("");
-
-document.querySelectorAll("[data-category]").forEach(button => {
+const categoryLabels = {"All":"Tous","Bracelets":"Bracelets","Bagues":"Bagues","Bijoux":"Bijoux","Boucles d'oreilles":"Boucles d’oreilles","Montres":"Montres","Coffret":"Coffret"};
+const categoryIcons = {"All":"▦","Bracelets":"♧","Bagues":"◯","Bijoux":"◇","Boucles d'oreilles":"✥","Montres":"◷","Coffret":"▣"};
+document.getElementById("categories").innerHTML = categories.map(c => {
+const label = categoryLabels[c] || c;
+const icon = categoryIcons[c] || "✧";
+return `<button class="chip ${c === activeCategory ? "active" : ""}" data-category="${esc(c)}"><span class="category-icon" aria-hidden="true">${icon}</span><span class="category-label">${esc(label)}</span></button>`;
+}).join("");
+document.querySelectorAll("#categories [data-category]").forEach(button => {
 button.onclick = () => {
 activeCategory = button.dataset.category;
 renderCategories();

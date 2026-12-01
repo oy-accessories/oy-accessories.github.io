@@ -1036,11 +1036,145 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
  #dashboardPage .monthly-card,#dashboardPage .card{padding:14px!important}
 }
 
+
+/* OY ACCESSORIES — LUXURY STOREFRONT REFRESH */
+:root{--gold:#c5a064;--black:#10100e;--ivory:#f7f2e8}
+body{background:#f7f2e8;color:#171612}
+.store-trustbar{
+ display:flex;align-items:center;justify-content:center;gap:28px;
+ min-height:43px;padding:9px 18px;background:#0c0c0b;color:#e7d2a4;
+ border-bottom:1px solid #9f7a40;font-size:11px;letter-spacing:.55px;text-align:center
+}
+.store-trustbar i{height:19px;width:1px;background:#987540;display:block}
+header{
+ position:relative;z-index:5;min-height:94px;padding:12px clamp(18px,5vw,76px);
+ background:linear-gradient(110deg,#090908,#171510 55%,#090908);
+ border-bottom:1px solid #a8864c;box-shadow:0 5px 22px #0002;
+ display:flex;align-items:center;justify-content:space-between;gap:24px
+}
+.brand-logo-link{display:flex;align-items:center;flex:0 0 auto}
+.header-brand-logo{width:145px;height:75px;object-fit:contain}
+header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.1vw,32px)}
+header nav a{font-size:12px;letter-spacing:1.1px;color:#f8f3e9;white-space:nowrap;transition:color .2s}
+header nav a:hover{color:#e5c17d}
+header nav .outline-btn{
+ border:1px solid #c5a064;border-radius:28px;padding:12px 18px;
+ color:#e7ca91;background:transparent;white-space:nowrap
+}
+header nav .outline-btn:hover{background:#c5a064;color:#15130f}
+.christmas-banner{
+ padding:21px 16px 18px;border-top:0;border-bottom:1px solid #b9975b;
+ background:radial-gradient(ellipse at 50% 0%,#294a38 0%,#142b20 50%,#0c1711 100%)
+}
+.hero{
+ min-height:510px;padding:70px clamp(24px,10vw,150px);
+ background-image:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.56) 42%,rgba(0,0,0,.08) 100%),url("oy-hero.png");
+ background-position:center;background-size:cover;
+ border-bottom:1px solid #c5a064;position:relative
+}
+.hero-content{max-width:560px}
+.hero small{font-size:11px;letter-spacing:4px;color:#e4c17c}
+.hero h1{font:normal clamp(42px,5.5vw,72px)/1.08 Georgia,serif;color:#f7e6c4;margin:20px 0}
+.hero p{font-size:15px;line-height:1.85;color:#f2eee6;max-width:450px}
+.hero .gold-btn{
+ border:1px solid #e0bc77;border-radius:30px;padding:14px 28px;
+ background:linear-gradient(110deg,#e4c17d,#b78c49);color:#17130c;
+ transition:transform .2s,box-shadow .2s
+}
+.hero .gold-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #c5a06444}
+.section{padding:64px clamp(18px,5vw,76px)}
+#shop{background:#f7f2e8}
+.section-head{margin-bottom:30px}
+.section-head small{font-size:10px;letter-spacing:3px;color:#98713a}
+.section-head h2{font:normal clamp(28px,3vw,39px) Georgia,serif;color:#211d16}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:13px;margin:0 0 34px}
+.chip{
+ position:relative;min-height:94px;display:flex;align-items:flex-end;justify-content:center;
+ padding:18px 12px;border:1px solid #d8c7a5;border-radius:13px;
+ background:linear-gradient(145deg,#fffdf8,#eee5d5);color:#272116;
+ font:normal 16px Georgia,serif;box-shadow:0 4px 13px #46351b0b;
+ transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.chip:before{position:absolute;top:13px;left:50%;transform:translateX(-50%);font:normal 24px Georgia,serif;color:#a77d3e}
+.chip[data-category="All"]:before{content:"✥"}
+.chip[data-category="Bracelets"]:before{content:"◇"}
+.chip[data-category="Bagues"]:before{content:"◯"}
+.chip[data-category="Bijoux"]:before{content:"✧"}
+.chip[data-category="Boucles d'oreilles"]:before{content:"❖"}
+.chip[data-category="Montres"]:before{content:"◷"}
+.chip[data-category="Coffret"]:before{content:"▣"}
+.chip.active,.chip:hover{
+ background:linear-gradient(145deg,#171510,#292319);color:#f1d49c;
+ border-color:#c5a064;box-shadow:0 7px 18px #17120b20;transform:translateY(-2px)
+}
+.chip.active:before,.chip:hover:before{color:#e4c17d}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{
+ overflow:hidden;border:1px solid #e5dac7;border-radius:12px;
+ background:#fffdf8;box-shadow:0 5px 18px #3b2c160b;
+ transition:transform .22s,box-shadow .22s
+}
+.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #3b2c1618}
+.product img{height:260px;background:#eee7da;object-fit:cover}
+.product-info{padding:17px}
+.product-info small{color:#98713a;letter-spacing:1px}
+.product-info h3{font:normal 19px Georgia,serif;color:#262116;min-height:44px}
+.product-info button{
+ border:1px solid #b58a4b;border-radius:25px;
+ background:linear-gradient(110deg,#171510,#302719);color:#f2d69d;
+ transition:background .2s,color .2s
+}
+.product-info button:hover:not(:disabled){background:#c5a064;color:#17130c}
+.about{background:#eee6d8;border-top:1px solid #dfcfb2;border-bottom:1px solid #dfcfb2}
+.about .section-head h2{color:#2a2115}
+.about p{color:#62594c}
+footer{
+ background:linear-gradient(120deg,#090908,#19160f 60%,#090908);
+ border-top:2px solid #b18a4c;padding:48px clamp(20px,6vw,85px)
+}
+.footer-grid h4{color:#e2c17f;letter-spacing:1.5px}
+.footer-grid p{color:#d0c7b7}
+footer a:hover{color:#e5c17d}
+@media(max-width:900px){
+ header{padding:12px 20px;gap:14px}
+ .header-brand-logo{width:112px}
+ header nav{gap:12px}
+ header nav a{font-size:10px;letter-spacing:.5px}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .store-trustbar{gap:7px;flex-direction:column;font-size:9px;line-height:1.35;padding:8px}
+ .store-trustbar i{display:none}
+ header{min-height:0;padding:10px 13px;display:flex;flex-direction:column;gap:9px}
+ .header-brand-logo{width:88px;height:54px}
+ header nav{width:100%;justify-content:center;gap:8px 13px;flex-wrap:wrap}
+ header nav a{font-size:9px;letter-spacing:.25px}
+ header nav .outline-btn{font-size:10px;padding:8px 11px}
+ .hero{min-height:410px;padding:50px 24px;background-position:58% center}
+ .hero-content{max-width:100%}
+ .hero h1{font-size:clamp(38px,10vw,52px)}
+ .hero p{font-size:13px;max-width:310px}
+ .section{padding:42px 15px}
+ .section-head h2{font-size:30px}
+ .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .chip{min-height:84px;font-size:14px;padding:15px 8px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product img{height:185px}
+ .product-info{padding:12px}
+ .product-info h3{font-size:16px;min-height:40px}
+ .product-info button{font-size:10px;padding:10px 6px}
+}
+@media(max-width:360px){
+ .products{grid-template-columns:1fr}
+ .product img{height:250px}
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="store-trustbar" id="storeTrustbar"><span>✦ 100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span><i></i><span>♧ Livraison gratuite dès 300 DH · 24–48h · Échange facile</span></div>
 <header>
 <a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
 <nav>
@@ -1784,6 +1918,7 @@ const hash = location.hash || "#home";
 const productRoute = isProductRoute();
 // Keep the customer storefront header out of admin login and dashboard.
 document.querySelector("body > header").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
+document.getElementById("storeTrustbar").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 // Keep the festive banner on the public storefront, never in the admin area.
 document.getElementById("christmasBanner").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 document.getElementById("storePage").classList.toggle("hidden",productRoute || (hash !== "#home" && hash !== "#shop"));

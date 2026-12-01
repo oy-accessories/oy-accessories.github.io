@@ -2,13 +2,19 @@
   "id": "/app/",
   "name": "OY Accessories",
   "short_name": "OY Accessories",
-  "description": "La boutique OY Accessories",
+  "description": "La boutique officielle OY Accessories",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f7f4ed",
   "theme_color": "#11110f",
   "icons": [
-    {"src": "../oy-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {
+      "src": "../oy-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

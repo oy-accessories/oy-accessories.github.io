@@ -48,7 +48,8 @@ let products=[],cart=JSON.parse(localStorage.getItem("oy-customer-app-cart")||"[
 const cities=[...document.querySelectorAll("#city option")].map(o=>o.value).filter(Boolean);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function images(p){let a=Array.isArray(p.image_urls)?p.image_urls.filter(Boolean):[];if(!a.length&&p.image_url)a=[p.image_url];return a.length?a:[fallback];}
-const PROMO_END=new Date("2026-12-03T22:59:00Z");\nfunction price(p){const d=Number(p.promo_discount)||0;return Date.now()<PROMO_END.getTime()&&d>0?Math.round((Number(p.price)*(1-d/100)+Number.EPSILON)*100)/100:Number(p.price)||0;}
+const PROMO_END=new Date("2026-12-03T22:59:00Z");
+function price(p){const d=Number(p.promo_discount)||0;return Date.now()<PROMO_END.getTime()&&d>0?Math.round((Number(p.price)*(1-d/100)+Number.EPSILON)*100)/100:Number(p.price)||0;}
 function priceHtml(p){const now=price(p),base=Number(p.price)||0;return now<base?'<div class="price"><span class="old">'+money(base)+'</span><span class="sale">'+money(now)+'</span></div>':'<div class="price">'+money(base)+'</div>';}
 function go(view){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));const el=document.getElementById(view+"View");if(el)el.classList.add("active");document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="cart")renderCart();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));

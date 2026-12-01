@@ -897,6 +897,145 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
   #dashboardPage .admin-department-heading p{width:100%}
 }
 
+
+/* OY ADMIN LUXURY DASHBOARD — BLACK / IVORY / CHAMPAGNE GOLD */
+#dashboardPage{
+ display:grid!important;
+ grid-template-columns:248px minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr);
+ gap:18px 26px;
+ align-items:start;
+ min-height:100vh;
+ padding:0 28px 34px 0!important;
+ margin:0!important;
+ background:#f7f5f0!important;
+ background-image:none!important;
+ color:#211f1a!important;
+}
+#dashboardPage[hidden],#dashboardPage.hidden{display:none!important}
+#dashboardPage:before{display:none!important}
+#dashboardPage .oy-admin-sidebar{
+ grid-column:1;grid-row:1/ span 30;
+ align-self:stretch;min-height:100vh;
+ display:flex;flex-direction:column;align-items:stretch;
+ padding:30px 16px 22px;
+ background:linear-gradient(165deg,#100f0d 0%,#1b1915 65%,#090908 100%);
+ border-right:1px solid #b99453;
+ color:#f7edda;
+}
+#dashboardPage .oy-admin-brand{text-align:center;padding:4px 0 25px;border-bottom:1px solid #806638}
+#dashboardPage .dashboard-brand-logo{width:132px;height:132px;margin:0 auto 14px;border:2px solid #c6a66b}
+#dashboardPage .oy-admin-brand-name{font:normal 22px Georgia,serif;color:#e4c27e}
+#dashboardPage .oy-admin-brand-subtitle{margin-top:5px;font-size:10px;letter-spacing:3px;color:#cbb98e}
+#dashboardPage .admin-department-nav{
+ display:flex!important;flex-direction:column;gap:7px;
+ margin:24px 0!important;padding:0!important;
+ background:transparent!important;border:0!important;
+ position:static!important;box-shadow:none!important;
+}
+#dashboardPage .admin-department-btn{
+ display:flex;align-items:center;gap:13px;width:100%;
+ padding:13px 12px!important;text-align:left;
+ border:1px solid transparent!important;border-radius:8px!important;
+ background:transparent!important;color:#eee5d4!important;
+ font-size:13px!important;letter-spacing:0!important;
+}
+#dashboardPage .admin-department-btn:hover,
+#dashboardPage .admin-department-btn.active{
+ background:linear-gradient(100deg,#b58c48,#795b2b)!important;
+ border-color:#e0bd78!important;color:#fff!important;
+}
+#dashboardPage .oy-nav-icon{width:23px;flex:0 0 23px;text-align:center;color:#e5c98e;font-size:20px}
+#dashboardPage .admin-department-btn.active .oy-nav-icon{color:#fff}
+#dashboardPage .oy-admin-sidebar-footer{
+ margin-top:auto;padding:18px 4px 0;border-top:1px solid #806638;
+ text-align:center;color:#d9b96f;font:normal 17px Georgia,serif;line-height:1.8
+}
+#dashboardPage .oy-admin-sidebar-footer span{font:normal 9px Arial,sans-serif;letter-spacing:2px;color:#b9a57c}
+#dashboardPage .oy-admin-topbar{
+ grid-column:2;grid-row:1;
+ display:flex!important;align-items:center;justify-content:space-between;gap:18px;
+ min-width:0;padding:26px 4px 18px!important;margin:0!important;
+ background:transparent!important;border:0!important;border-bottom:1px solid #e7e0d3!important;
+ box-shadow:none!important;color:#211f1a!important;
+}
+#dashboardPage .oy-admin-topbar:after{display:none!important}
+#dashboardPage .oy-admin-topbar .page-title{
+ margin:0 0 7px!important;color:#171612!important;
+ font:normal 29px Georgia,serif!important;letter-spacing:0!important
+}
+#dashboardPage .oy-admin-topbar .page-title span{color:#b58c48}
+#dashboardPage #adminEmail{margin:0;color:#777064!important;font-size:13px!important}
+#dashboardPage .oy-admin-actions{display:flex;gap:9px;flex-wrap:wrap}
+#dashboardPage .oy-admin-actions button{border-radius:8px!important;padding:11px 16px!important}
+#dashboardPage #adminMessage{grid-column:2;grid-row:2;margin:0!important}
+#dashboardPage > .admin-department{
+ grid-column:2;grid-row:auto;min-width:0;margin:0!important;padding:0 0 20px;
+}
+#dashboardPage .admin-department-heading{
+ display:flex;align-items:baseline;gap:10px;margin:0 0 16px!important;
+ padding:0 0 11px!important;border-bottom:1px solid #e7e0d3!important
+}
+#dashboardPage .admin-department-heading>span{color:#b58c48!important}
+#dashboardPage .admin-department-heading h2{font:normal 22px Georgia,serif!important;color:#26231d!important}
+#dashboardPage .admin-department-heading p{color:#81796b!important;font-size:12px}
+#dashboardPage .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px!important;margin:0 0 18px!important}
+#dashboardPage .stat,
+#dashboardPage .card,
+#dashboardPage .monthly-card{
+ position:relative;background:#fff!important;color:#26231d!important;
+ border:1px solid #e9e2d6!important;border-radius:13px!important;
+ box-shadow:0 5px 18px rgba(42,32,14,.045)!important;
+}
+#dashboardPage .stat{padding:20px 18px!important;overflow:hidden}
+#dashboardPage .stat:before{content:"✦";display:block;color:#b58c48;font-size:17px;margin-bottom:8px}
+#dashboardPage .stat:after{display:none!important}
+#dashboardPage .stat small{color:#7c7468!important;font-size:12px}
+#dashboardPage .stat strong{display:block;margin-top:7px;color:#191813!important;font-size:25px}
+#dashboardPage .monthly-card,#dashboardPage .card{padding:20px!important}
+#dashboardPage .monthly-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#dashboardPage .monthly-heading h3,#dashboardPage .card h3{font:600 17px Georgia,serif;color:#28251f!important}
+#dashboardPage .monthly-stat{background:#faf8f3!important;border:1px solid #eee7da!important;border-radius:9px!important}
+#dashboardPage .monthly-stat strong{color:#9b7338!important}
+#dashboardPage .gold-btn{background:linear-gradient(110deg,#c5a064,#9d773d)!important;border-color:#b38b4b!important;color:#fff!important}
+#dashboardPage .outline-btn{background:#fff!important;border:1px solid #c6a66b!important;color:#8a6732!important}
+#dashboardPage input,#dashboardPage select,#dashboardPage textarea{
+ border:1px solid #e5ded1!important;border-radius:7px!important;background:#fff!important
+}
+#dashboardPage table th{background:#f5f0e6!important;color:#72572e!important}
+#dashboardPage table td{background:#fff}
+#dashboardPage .table-wrap{border:1px solid #eee7da;border-radius:9px}
+#dashboardPage .admin-grid{gap:16px}
+@media(max-width:900px){
+ #dashboardPage{grid-template-columns:205px minmax(0,1fr);gap:14px 16px;padding-right:16px!important}
+ #dashboardPage .oy-admin-sidebar{padding:24px 12px 18px}
+ #dashboardPage .dashboard-brand-logo{width:105px;height:105px}
+}
+@media(max-width:650px){
+ #dashboardPage{display:flex!important;flex-direction:column;gap:12px;padding:0 12px 24px!important}
+ #dashboardPage .oy-admin-sidebar{min-height:0;width:calc(100% + 24px);margin:0 -12px;padding:13px 12px 10px;border-right:0;border-bottom:1px solid #b99453}
+ #dashboardPage .oy-admin-brand{display:flex;align-items:center;gap:10px;text-align:left;padding:0 4px 10px}
+ #dashboardPage .dashboard-brand-logo{width:45px;height:45px;margin:0}
+ #dashboardPage .oy-admin-brand-name{font-size:17px}
+ #dashboardPage .oy-admin-brand-subtitle{margin:0 0 0 auto;font-size:8px;letter-spacing:1.5px}
+ #dashboardPage .admin-department-nav{flex-direction:row;overflow-x:auto;gap:5px;margin:9px 0 0!important;padding-bottom:3px!important}
+ #dashboardPage .admin-department-btn{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 11px!important;font-size:11px!important}
+ #dashboardPage .oy-nav-icon{width:auto;flex-basis:auto;font-size:15px}
+ #dashboardPage .oy-admin-sidebar-footer{display:none}
+ #dashboardPage .oy-admin-topbar{width:100%;padding:9px 0 13px!important;align-items:flex-start}
+ #dashboardPage .oy-admin-topbar .page-title{font-size:22px!important}
+ #dashboardPage #adminEmail{font-size:11px!important}
+ #dashboardPage .oy-admin-actions{gap:5px}
+ #dashboardPage .oy-admin-actions button{padding:8px 9px!important;font-size:10px}
+ #dashboardPage #adminMessage,#dashboardPage > .admin-department{width:100%}
+ #dashboardPage .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboardPage .stat{padding:14px!important}
+ #dashboardPage .stat strong{font-size:21px}
+ #dashboardPage .admin-department-heading{flex-wrap:wrap}
+ #dashboardPage .admin-department-heading p{width:100%}
+ #dashboardPage .monthly-card,#dashboardPage .card{padding:14px!important}
+}
+
 </style>
 </head>
 
@@ -1043,28 +1182,33 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 </section>
 
 <section id="dashboardPage" class="page hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
-<div>
-<img class="brand-logo dashboard-brand-logo" src="/oy-logo.svg" alt="OY Accessories">
-<h1 class="page-title" style="margin:8px 0">Admin Dashboard</h1>
-<p id="adminEmail" style="color:#777;font-size:13px"></p>
+<aside class="oy-admin-sidebar">
+  <div class="oy-admin-brand">
+    <img class="brand-logo dashboard-brand-logo" src="/oy-logo.svg" alt="OY Accessories">
+    <div class="oy-admin-brand-name">OY Accessories</div>
+    <div class="oy-admin-brand-subtitle">ADMIN PANEL</div>
+  </div>
+  <nav class="admin-department-nav" aria-label="Dashboard departments">
+    <button type="button" class="admin-department-btn active" data-admin-department="overview"><span class="oy-nav-icon">⌂</span>Accueil</button>
+    <button type="button" class="admin-department-btn" data-admin-department="orders"><span class="oy-nav-icon">▣</span>Commandes et clients</button>
+    <button type="button" class="admin-department-btn" data-admin-department="products"><span class="oy-nav-icon">◇</span>Produits et stock</button>
+    <button type="button" class="admin-department-btn" data-admin-department="invoices"><span class="oy-nav-icon">▤</span>Factures</button>
+    <button type="button" class="admin-department-btn" data-admin-department="loyalty"><span class="oy-nav-icon">♧</span>Programme fidélité</button>
+    <button type="button" class="admin-department-btn" data-admin-department="notifications"><span class="oy-nav-icon">♧</span>Notifications</button>
+  </nav>
+  <div class="oy-admin-sidebar-footer">TIMELESS DETAILS<br><span>MODERN ELEGANCE</span></div>
+</aside>
+<div class="oy-admin-topbar">
+  <div>
+    <h1 class="page-title">Bonjour, Administrateur <span aria-hidden="true">✦</span></h1>
+    <p id="adminEmail">Voici un aperçu de votre boutique.</p>
+  </div>
+  <div class="oy-admin-actions">
+    <button class="outline-btn" id="refreshDashboard">Actualiser</button>
+    <button class="gold-btn" id="logoutButton">Déconnexion</button>
+  </div>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="outline-btn" id="refreshDashboard">REFRESH</button>
-<button class="dark-btn" id="logoutButton">LOG OUT</button>
-</div>
-</div>
-
 <div id="adminMessage" class="message" role="status"></div>
-
-<nav class="admin-department-nav" aria-label="Dashboard departments">
-<button type="button" class="admin-department-btn active" data-admin-department="overview">Vue d'ensemble</button>
-<button type="button" class="admin-department-btn" data-admin-department="orders">Commandes et clients</button>
-<button type="button" class="admin-department-btn" data-admin-department="invoices">Factures</button>
-<button type="button" class="admin-department-btn" data-admin-department="products">Produits et stock</button>
-<button type="button" class="admin-department-btn" data-admin-department="loyalty">Programme fidélité</button>
-<button type="button" class="admin-department-btn" data-admin-department="notifications">Notifications</button>
-</nav>
 <section class="admin-department" data-admin-panel="notifications" hidden>
 <div class="admin-department-heading"><span>06</span><h2>Notifications</h2><p>Alertes et notifications de commandes</p></div>
 <div class="card notification-card">

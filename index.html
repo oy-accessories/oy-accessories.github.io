@@ -739,6 +739,164 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 .admin-department-heading h2{font:normal 27px Georgia,serif;color:#211e17}
 .admin-department-heading p{color:#786e5c;font-size:12px}
 @media(max-width:650px){.admin-department-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}.admin-department-btn{padding:12px 8px;font-size:11px}.admin-department-heading h2{font-size:23px}.admin-department-heading p{width:100%}}
+
+/* ======================================
+   OY ADMIN — CLEAN IVORY & GOLD LAYOUT
+====================================== */
+#dashboardPage{
+  display:grid!important;
+  grid-template-columns:220px minmax(0,1fr);
+  column-gap:28px;
+  row-gap:18px;
+  align-items:start;
+  padding:28px clamp(16px,3vw,42px)!important;
+  min-height:100vh;
+  background:#f7f7f5!important;
+  background-image:none!important;
+  color:#282722;
+  overflow:visible!important;
+}
+#dashboardPage[hidden],#dashboardPage.hidden{display:none!important}
+#dashboardPage:before{display:none!important}
+#dashboardPage > div:first-child{
+  grid-column:1/-1;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px;
+  padding:12px 0 18px!important;
+  background:transparent!important;
+  color:#282722!important;
+  border:0!important;
+  border-bottom:1px solid #e8e3d8!important;
+  box-shadow:none!important;
+}
+#dashboardPage > div:first-child:after{display:none!important}
+#dashboardPage .dashboard-brand-logo{width:54px;height:54px;margin:0 0 8px}
+#dashboardPage .page-title{
+  color:#292720!important;
+  font:600 27px/1.2 Arial,sans-serif!important;
+  letter-spacing:0!important;
+}
+#adminEmail{color:#827b6d!important}
+#dashboardPage #adminMessage{grid-column:1/-1;margin:0}
+#dashboardPage .admin-department-nav{
+  grid-column:1;
+  grid-row:3 / span 12;
+  position:sticky;
+  top:18px;
+  display:flex!important;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  margin:0!important;
+  padding:10px!important;
+  background:#fff!important;
+  border:1px solid #e9e5dc!important;
+  border-radius:10px;
+  box-shadow:0 3px 14px #28220f08!important;
+}
+#dashboardPage .admin-department-btn{
+  width:100%;
+  text-align:left;
+  padding:12px 13px!important;
+  color:#5f5a50!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:7px!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
+}
+#dashboardPage .admin-department-btn:hover,
+#dashboardPage .admin-department-btn.active{
+  color:#765a27!important;
+  background:#f7f1e5!important;
+  border-color:#e8d8b8!important;
+}
+#dashboardPage > .admin-department{
+  grid-column:2;
+  min-width:0;
+  margin:0!important;
+  padding:0 0 18px;
+}
+#dashboardPage .admin-department-heading{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin:0 0 18px!important;
+  padding:0 0 12px!important;
+  border-bottom:1px solid #e9e5dc!important;
+}
+#dashboardPage .admin-department-heading>span{
+  color:#b18a4a!important;
+  font-size:12px;
+}
+#dashboardPage .admin-department-heading h2{
+  color:#292720!important;
+  font:600 21px Arial,sans-serif!important;
+}
+#dashboardPage .admin-department-heading p{
+  color:#898274!important;
+  font-size:11px;
+}
+#dashboardPage .stats{gap:12px!important;margin:0 0 18px!important}
+#dashboardPage .stat,
+#dashboardPage .monthly-card,
+#dashboardPage .card{
+  color:#302e28!important;
+  background:#fff!important;
+  border:1px solid #e9e5dc!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 14px #28220f08!important;
+}
+#dashboardPage .stat{
+  padding:18px!important;
+  position:relative;
+  overflow:hidden;
+}
+#dashboardPage .stat:after{display:none!important}
+#dashboardPage .stat small{color:#817b70!important}
+#dashboardPage .stat strong{color:#292720!important}
+#dashboardPage .monthly-stat{background:#faf9f6!important;border:1px solid #eee9df!important;border-radius:8px}
+#dashboardPage .monthly-stat strong{color:#765a27!important}
+#dashboardPage h3,#dashboardPage h4{color:#343129}
+#dashboardPage .gold-btn{background:#b18a4a!important;border-color:#b18a4a!important;color:#fff!important}
+#dashboardPage .gold-btn:hover{background:#96713a!important}
+#dashboardPage .outline-btn{border-color:#c8ad7c!important;color:#806331!important;background:#fff!important}
+#dashboardPage input,#dashboardPage select,#dashboardPage textarea{
+  border:1px solid #e4dfd4!important;
+  border-radius:7px!important;
+  background:#fff!important;
+}
+#dashboardPage .table-wrap{border:1px solid #eee9df;border-radius:8px}
+#dashboardPage table th{background:#f7f4ed!important;color:#6d572f!important}
+#dashboardPage table td{background:#fff}
+#dashboardPage .admin-grid{gap:16px}
+@media(max-width:850px){
+  #dashboardPage{grid-template-columns:175px minmax(0,1fr);column-gap:14px;padding:20px 14px!important}
+  #dashboardPage .admin-department-nav{padding:7px!important}
+  #dashboardPage .admin-department-btn{padding:11px 9px!important;font-size:11px!important}
+}
+@media(max-width:650px){
+  #dashboardPage{display:flex!important;flex-direction:column;gap:13px;padding:16px 12px!important}
+  #dashboardPage > div:first-child{width:100%;align-items:center!important}
+  #dashboardPage .dashboard-brand-logo{width:42px;height:42px}
+  #dashboardPage .page-title{font-size:22px!important}
+  #dashboardPage .admin-department-nav{
+    position:static;
+    width:100%;
+    flex-direction:row;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    gap:6px;
+    padding:7px!important;
+  }
+  #dashboardPage .admin-department-btn{width:auto;flex:0 0 auto;white-space:nowrap}
+  #dashboardPage > .admin-department{width:100%}
+  #dashboardPage .admin-department-heading{flex-wrap:wrap}
+  #dashboardPage .admin-department-heading p{width:100%}
+}
+
 </style>
 </head>
 

@@ -1280,42 +1280,115 @@ footer a:hover{color:#e5c17d}
  #storePage .christmas-art svg > g[transform="translate(-105 48) scale(.72)"]{transform:none}
  #storePage .christmas-art .desktop-jewelry{display:none}
 }
+
+/* OY HOLIDAY STOREFRONT — close visual match to the supplied reference */
+@media(min-width:1000px){
+ .store-trustbar{position:relative;justify-content:flex-start;min-height:42px;padding:7px clamp(34px,5vw,84px);gap:28px;font:600 12px Georgia,serif;letter-spacing:.35px}
+ .trust-item{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+ .trust-item svg{width:24px;height:24px;flex:0 0 24px}
+ .store-trustbar i{height:27px;margin-left:5px}
+ .trust-social{margin-left:auto;display:flex;align-items:center;gap:22px;font:normal 24px Arial,sans-serif}
+ .trust-social a,.trust-social span{color:#f3dba8;transition:color .2s,transform .2s}
+ .trust-social a:hover,.trust-social span:hover{color:#fff;transform:translateY(-2px)}
+ header.oy-store-header{min-height:87px;padding:8px clamp(34px,5vw,84px);gap:20px;background:#050505;border-bottom:2px solid #b58a43;box-shadow:0 5px 18px #0005}
+ .header-brand-logo{width:145px;height:70px;border:0;border-radius:0;object-fit:contain}
+ header.oy-store-header nav{gap:clamp(15px,2vw,34px);flex-wrap:nowrap}
+ header.oy-store-header nav a{display:inline-flex;align-items:center;gap:11px;font:normal 15px Georgia,serif;letter-spacing:0;color:#f6f0e5;transition:color .22s,transform .22s}
+ header.oy-store-header nav a:hover{color:#e7c27b;transform:translateY(-1px)}
+ header.oy-store-header nav a.nav-home{padding:13px 25px;border-radius:30px;background:linear-gradient(110deg,#f6d58d,#d8aa58);color:#17120a;font-weight:bold}
+ header.oy-store-header nav a svg,header.oy-store-header nav button svg{width:22px;height:22px;flex:0 0 22px}
+ .nav-chevron{font:normal 22px Arial,sans-serif;margin-left:1px}
+ .nav-divider{height:37px;width:1px;background:#92713f}
+ header.oy-store-header nav .outline-btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:0;padding:9px 12px;color:#f6f0e5;background:transparent;font:normal 15px Georgia,serif;letter-spacing:0}
+ header.oy-store-header nav .outline-btn:hover{background:transparent;color:#e6c17c}
+ header.oy-store-header nav .nav-language{border:1px solid #c69b4d;border-radius:28px;padding:10px 18px;color:#f0d08e}
+ #storePage .christmas-banner{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);grid-template-areas:"kicker art" "heading art" "copy art" "cta art" "timer art";gap:7px 30px;align-items:center;min-height:515px;padding:32px clamp(45px,7.5vw,125px) 24px;background:radial-gradient(ellipse at 74% 48%,#1b5838 0%,#103821 38%,#06160e 100%);border-top:0;border-bottom:2px solid #bd934a}
+ #storePage .christmas-kicker{grid-area:kicker;display:flex;align-items:center;gap:20px;max-width:620px;margin:0 0 2px;color:#edc979;font: bold 15px Georgia,serif;letter-spacing:6px;text-align:center}
+ #storePage .christmas-kicker:before,#storePage .christmas-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d7ad60)}
+ #storePage .christmas-kicker:after{background:linear-gradient(90deg,#d7ad60,transparent)}
+ #storePage .christmas-copy h1{grid-area:heading;position:relative;color:#f4c66d;font:normal clamp(56px,5.7vw,94px)/1 Georgia,serif;letter-spacing:1px;margin:5px 0 8px;text-shadow:0 3px 12px #0008}
+ #storePage .christmas-copy h1:before{content:"🎅";position:absolute;left:-25px;top:-24px;font:normal 43px Arial,sans-serif;transform:rotate(-15deg)}
+ #storePage .christmas-copy p{grid-area:copy;max-width:570px;color:#f5e4c0;font:italic 21px/1.55 Georgia,serif;text-align:center;margin:0 0 10px}
+ #storePage .christmas-cta{grid-area:cta;justify-self:center;margin:4px 0 9px;padding:13px 28px;border:2px solid #e7bd69;border-radius:30px;background:#07150f;color:#f7dda4;font: bold 17px Georgia,serif;box-shadow:0 0 0 3px #d2a95620,inset 0 0 14px #d4a44b12;transition:transform .22s,background .22s,color .22s,box-shadow .22s}
+ #storePage .christmas-cta:hover{transform:translateY(-3px);background:linear-gradient(110deg,#f4d48f,#c18c3c);color:#151109;box-shadow:0 9px 24px #0005}
+ #storePage .christmas-countdown{grid-area:timer;justify-content:center;gap:10px;margin:4px 0 0}
+ #storePage .christmas-time{min-width:105px;padding:12px 8px;border:2px solid #c89d4d;border-radius:12px;background:rgba(3,22,13,.88);box-shadow:0 5px 18px #0003}
+ #storePage .christmas-time strong{font:bold 30px Georgia,serif;color:#f4dfb4}
+ #storePage .christmas-time small{font:bold 12px Georgia,serif;color:#f4e5c8}
+ #storePage .christmas-art{grid-area:art;width:100%;max-width:660px;justify-self:end;align-self:stretch;display:flex;align-items:center;filter:drop-shadow(0 18px 26px #0009)}
+ #storePage .christmas-art svg{width:100%;height:auto;max-height:475px}
+ #shop.section{padding:20px clamp(28px,3vw,48px) 45px;background:radial-gradient(ellipse at 50% 0%,#fff9eb,#f7edda 72%,#f3e6cf)}
+ #shop .section-head{margin:0 auto 12px}
+ #shop .section-head small{display:none}
+ #shop .section-head h2{display:flex;align-items:center;justify-content:center;gap:18px;font:normal 42px Georgia,serif;color:#17130e}
+ .category-title-line{height:2px;max-width:275px;flex:1;background:linear-gradient(90deg,transparent,#c48c37)}
+ .category-title-line:last-child{background:linear-gradient(90deg,#c48c37,transparent)}
+ #categories.categories{grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;margin:0 0 36px}
+ #categories .chip{position:relative;min-width:0;height:158px;min-height:158px;padding:0 9px 13px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #e6b45e;border-radius:20px;background:linear-gradient(145deg,#fff8e9,#f3e5cc);box-shadow:0 4px 12px #8c64221a;color:#17130d;font:normal 18px Georgia,serif;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+ #categories .chip:before{display:none}
+ #categories .chip .category-photo{position:absolute;top:8px;left:10%;width:80%;height:105px;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s}
+ #categories .chip .category-symbol{position:absolute;top:24px;left:0;width:100%;text-align:center;font:normal 47px Arial,sans-serif;color:#111}
+ #categories .chip .category-label{position:relative;z-index:1}
+ #categories .chip.active,#categories .chip:hover{background:linear-gradient(145deg,#f9e7c1,#f0d7a6);border-color:#b57b2f;box-shadow:0 10px 22px #8c642238;transform:translateY(-4px);color:#1b150b}
+ #categories .chip:hover .category-photo{transform:scale(1.08)}
+ #categories .chip.active .category-photo{transform:scale(1.04)}
+}
+@media(max-width:999px){
+ .trust-social{display:none}
+ header.oy-store-header nav a{font-size:10px}
+}
+@media(max-width:650px){
+ header.oy-store-header nav a svg,header.oy-store-header nav .nav-divider{display:none}
+ header.oy-store-header nav a.nav-home{padding:7px 12px}
+ #storePage .christmas-copy h1:before{left:0;top:-25px;font-size:30px}
+ #shop .section-head h2{font-size:27px;gap:7px}
+ #categories .chip{height:110px;min-height:110px}
+ #categories .chip .category-photo{height:67px}
+ #categories .chip .category-symbol{top:13px;font-size:35px}
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="store-trustbar" id="storeTrustbar"><span>✦ 100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span><i></i><span>♧ Livraison gratuite dès 300 DH · 24–48h · Échange facile</span></div>
+<div class="store-trustbar" id="storeTrustbar">
+ <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span>
+ <i></i>
+ <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Livraison gratuite dès 300 DH d'achat · Livraison 24–48h · Échange facile</span>
+ <span class="trust-social" aria-label="Réseaux sociaux"><a href="https://www.instagram.com/casalux_03/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><span aria-hidden="true">♪</span><span aria-hidden="true">▶</span></span>
+</div>
 
 
 
 
-<header>
+<header class="oy-store-header">
 <a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
-<nav>
-<a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#track">TRACK ORDER</a>
-<a href="#account">MON COMPTE</a>
-<button class="outline-btn" id="openCart">CART (<span id="cartCount">0</span>)</button>
-<button class="outline-btn language-toggle" type="button">العربية</button>
+<nav aria-label="Navigation principale">
+<a class="nav-home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z" fill="currentColor"/></svg>ACCUEIL</a>
+<a href="#shop" class="nav-shop">BOUTIQUE <span class="nav-chevron">⌄</span></a>
+<a href="#track" class="nav-track">SUIVRE MA COMMANDE</a>
+<a href="#account" class="nav-account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-4.5 3-7 8-7s8 2.5 8 7" fill="currentColor"/></svg>MON COMPTE</a>
+<span class="nav-divider" aria-hidden="true"></span>
+<button class="outline-btn nav-cart" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
+<button class="outline-btn language-toggle nav-language" type="button">العربية <span aria-hidden="true">◎</span></button>
 </nav>
 </header>
 <main id="storePage">
 <section class="christmas-banner" id="christmasBanner" aria-label="Offre de Noël OY Accessories">
   <span id="home" class="home-anchor" aria-hidden="true"></span>
   <div class="christmas-copy">
-    <div class="christmas-kicker">✦ OY ACCESSORIES · ÉDITION DE NOËL ✦</div>
-    <h1>La magie des cadeaux.</h1>
-    <p>Faites plaisir avec des accessoires élégants. Découvrez notre sélection spéciale pour les fêtes.</p>
+    <div class="christmas-kicker"><span>OY ACCESSORIES</span></div>
+    <h1>MAGIE DE NOËL</h1>
+    <p>Faites plaisir avec des bijoux élégants.<br>Découvrez notre sélection spéciale pour les fêtes.</p>
+    <a class="christmas-cta" href="#shop">Découvrir la collection <span>→</span></a>
     <div class="christmas-countdown" id="christmasCountdown" aria-live="off">
       <div class="christmas-time"><strong id="bfDays">00</strong><small>JOURS</small></div>
       <div class="christmas-time"><strong id="bfHours">00</strong><small>HEURES</small></div>
       <div class="christmas-time"><strong id="bfMinutes">00</strong><small>MINUTES</small></div>
       <div class="christmas-time"><strong id="bfSeconds">00</strong><small>SECONDES</small></div>
     </div>
-    <div class="christmas-signoff">OFFRE DE NOËL · TIMELESS DETAILS · MODERN ELEGANCE</div>
-    <a class="christmas-cta" href="#shop">Découvrir les cadeaux <span>→</span></a>
+
   </div>
   <div class="christmas-art" aria-hidden="true">
     <svg viewBox="0 0 520 390" role="img" xmlns="http://www.w3.org/2000/svg">
@@ -1375,8 +1448,8 @@ footer a:hover{color:#e5c17d}
 
 <section class="section" id="shop">
 <div class="section-head">
-<small>THE COLLECTION</small>
-<h2>Discover Our Products</h2>
+<small>✦ LA SÉLECTION OY ✦</small>
+<h2><span class="category-title-line"></span>❄ <span>Nos Produits</span> ❄<span class="category-title-line"></span></h2>
 </div>
 <div class="categories" id="categories"></div>
 <div class="products" id="products">
@@ -2275,17 +2348,26 @@ if (isProductRoute()) renderProductPageFromRoute();
 function renderCategories() {
 const categories = ["All",...new Set(products.map(p => p.category).filter(Boolean))];
 if (!categories.includes(activeCategory)) activeCategory = "All";
-
-document.getElementById("categories").innerHTML = categories.map(c => `
-<button class="chip ${c === activeCategory ? "active" : ""}" data-category="${esc(c)}">${esc(c)}</button>
-`).join("");
-
-document.querySelectorAll("[data-category]").forEach(button => {
-button.onclick = () => {
-activeCategory = button.dataset.category;
-renderCategories();
-renderProducts();
+const labels = {
+"All":"Tous","Bracelets":"Bracelets","Bagues":"Bagues","Bijoux":"Bijoux",
+"Jewelry":"Bijoux","Boucles d'oreilles":"Boucles d’oreilles",
+"Montres":"Montres","Watches":"Montres","Coffret":"Coffret","Gift Set":"Coffret"
 };
+const symbols = {"All":"▦","Bracelets":"◇","Bagues":"◯","Bijoux":"✧","Jewelry":"✧","Boucles d'oreilles":"❖","Montres":"◷","Watches":"◷","Coffret":"▣","Gift Set":"▣"};
+document.getElementById("categories").innerHTML = categories.map(c => {
+ const match = products.find(p => String(p.category||"").toLowerCase() === String(c).toLowerCase());
+ const image = c === "All" ? "" : (match ? productImages(match)[0] : "");
+ return `<button class="chip ${c === activeCategory ? "active" : ""}" data-category="${esc(c)}">
+   ${image ? `<img class="category-photo" src="${esc(image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="category-symbol" aria-hidden="true">${symbols[c]||"✧"}</span>`}
+   <span class="category-label">${esc(labels[c]||c)}</span>
+ </button>`;
+}).join("");
+document.querySelectorAll("[data-category]").forEach(button => {
+ button.onclick = () => {
+  activeCategory = button.dataset.category;
+  renderCategories();
+  renderProducts();
+ };
 });
 }
 

@@ -50,11 +50,11 @@
 
 <style>
 :root{
---black:#11110f;--dark:#1b1a17;--ivory:#f7f4ed;
---gold:#c6a66b;--muted:#aaa69c;--white:#fff;
+--black:#10251d;--dark:#0b1b15;--ivory:#fbf5e9;
+--gold:#d6b56f;--muted:#d4c9b5;--white:#fffdf7;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--ivory);color:var(--black)}
+body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#fbf6eb 0%,#f5ecdc 100%);color:#183126}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
@@ -94,56 +94,56 @@ font-size:13px;letter-spacing:1px;font-weight:bold;line-height:1.5
 @media(max-width:700px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
 @media(max-width:420px){.footer-grid{grid-template-columns:1fr}}
 header{
-background:var(--black);color:white;padding:20px 7%;
+background:linear-gradient(110deg,#081b14,#17412e 55%,#0a2118);color:#fff8e9;padding:20px 7%;border-bottom:2px solid #c6a45f;box-shadow:0 5px 22px #10251d22;
 display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap
 }
 .logo{font-size:24px;font-weight:bold;letter-spacing:3px}
-.logo span{color:var(--gold);font-weight:normal}
+.logo span{color:#e6c77f;font-weight:normal}
 nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 nav a{font-size:12px;letter-spacing:1px}
 nav a:hover{color:var(--gold)}
 button,.btn{border:0}
-.gold-btn{display:inline-block;background:var(--gold);color:var(--black);padding:14px 22px;font-weight:bold;letter-spacing:1px}
-.dark-btn{background:var(--black);color:white;padding:12px 18px}
+.gold-btn{display:inline-block;background:linear-gradient(110deg,#e4c77f,#b88d45);color:#173126;padding:14px 22px;font-weight:bold;letter-spacing:1px;border:1px solid #f4dfaa}
+.dark-btn{background:#17432f;color:#fff8e9;padding:12px 18px;border:1px solid #c7a45d}
 .outline-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 15px}
 .danger-btn{background:#a83c35;color:white;padding:9px 12px}
 .small-btn{padding:8px 11px;font-size:12px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .hero{
-min-height:480px;
-background:linear-gradient(90deg,#000c,#0002),url("oy-hero.png") center/cover;
+min-height:560px;
+background:linear-gradient(90deg,rgba(4,20,14,.88) 0%,rgba(4,20,14,.56) 48%,rgba(4,20,14,.12) 100%),url("oy-noel-jewelry-ensemble.jpg") center/cover;
 display:flex;align-items:center;padding:65px 9%;color:white
 }
 .hero-content{max-width:530px}
-.hero small,.section-head small{color:var(--gold);letter-spacing:4px;text-transform:uppercase}
-.hero h1{font:normal clamp(42px,6vw,70px)/1.1 Georgia,serif;margin:20px 0}
+.hero small,.section-head small{color:#e5c77f;letter-spacing:4px;text-transform:uppercase}
+.hero h1{font:normal clamp(42px,6vw,70px)/1.1 Georgia,serif;margin:20px 0;color:#fff5df;text-shadow:0 3px 20px #0008}
 .hero p{line-height:1.8;color:#eee}
-.section{padding:70px 7%}
+.section{padding:70px 7%;}
 .section-head{text-align:center;margin-bottom:35px}
-.section-head h2{font:normal 38px Georgia,serif;margin-top:12px}
+.section-head h2{font:normal 38px Georgia,serif;margin-top:12px;color:#173728}
 .categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.chip{border:1px solid #d4cec1;background:transparent;border-radius:30px;padding:10px 17px}
-.chip.active,.chip:hover{background:var(--black);color:white}
+.chip{border:1px solid #c9b98f;background:#fffaf0;border-radius:30px;padding:10px 17px;color:#234332}
+.chip.active,.chip:hover{background:#17432f;color:#fff8e9;border-color:#c7a45d}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.product{background:white;min-width:0}
+.product{background:#fffdf7;min-width:0;border:1px solid #e5d7b8;box-shadow:0 9px 24px #263b2c12;border-radius:7px;overflow:hidden}
 .product img{width:100%;height:250px;object-fit:cover;background:#eee;cursor:pointer}
 .product-info{padding:17px}
 .product-info small{color:#a48650;text-transform:uppercase;font-size:11px}
 .product-info h3{font:normal 20px Georgia,serif;margin:9px 0}
 .price{font-weight:bold;margin:12px 0}
-.product-info button{width:100%;padding:12px;background:var(--black);color:white;font-size:12px}
+.product-info button{width:100%;padding:12px;background:linear-gradient(100deg,#17432f,#0b291d);color:#fff8e9;font-size:12px;border:1px solid #c7a45d}
 .product-info button:disabled{opacity:.4}
 .empty,.loading{text-align:center;padding:35px;color:#777;grid-column:1/-1}
-.about{background:#eae5da;text-align:center}
+.about{background:radial-gradient(ellipse at top,#f8efdc,#e8ddc6);text-align:center;border-top:1px solid #d7c18f;border-bottom:1px solid #d7c18f}
 .about p{max-width:650px;margin:20px auto;line-height:1.9;color:#555}
 footer{
-background:var(--black);color:white;padding:40px 7%;
+background:linear-gradient(115deg,#081b14,#17412e 60%,#0a2118);color:#fff8e9;padding:40px 7%;border-top:2px solid #c6a45f;
 display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap
 }
 footer p{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.7}
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10}
 .panel{
-background:var(--ivory);height:100%;width:min(500px,100%);
+background:#fbf5e9;height:100%;width:min(500px,100%);
 margin-left:auto;padding:25px;overflow:auto
 }
 .panel-head{display:flex;justify-content:space-between;margin-bottom:25px}
@@ -238,6 +238,22 @@ border:0;border-radius:50%;width:35px;height:35px;font-size:23px;z-index:2
 .gallery-controls{display:flex;justify-content:space-between;gap:10px;margin:8px 0}
 .gallery-controls button{padding:9px 15px;background:var(--black);color:white}
 
+/* CHRISTMAS COLLECTION THEME — storefront only */
+.shipping-banner{background:linear-gradient(90deg,#b8914d,#e4cf9b,#b8914d);color:#10251d}
+.shipping-banner strong{color:#10251d}
+nav a{color:#fff7e7}
+nav a:hover{color:#e6c77f}
+.hero:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;right:7%;top:22%;color:#f3dfad;opacity:.8;font-size:22px;letter-spacing:13px;pointer-events:none}
+.hero{position:relative}
+.product-info h3{color:#173728}
+.product-info small{color:#96733c}
+.price{color:#173728}
+footer .logo,footer h4{color:#e3c47c}
+footer p,footer a{color:#e2d8c5}
+.promo-note{background:#f4ead5;border-left:3px solid #b9914f;color:#334536}
+.order-confirmation .receipt-card{border-color:#d7c18f}
+@media(max-width:600px){.hero{min-height:480px;background-position:58% center}.hero:after{right:5%;top:12%;font-size:16px}}
+ 
 /* ======================================
    OY LUXURY ADMIN DASHBOARD BACKGROUND
 ====================================== */

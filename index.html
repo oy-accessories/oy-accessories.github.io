@@ -2824,17 +2824,17 @@ async function loadProducts(silent = false) {
 const container = document.getElementById("products");
 if (!silent) container.innerHTML = '<div class="loading">Loading products...</div>';
 
+const controller = new AbortController();
+const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+try {
 const {data,error} = await db.from("products")
 .select("id,name,slug,description,price,promo_discount,image_url,image_urls,category,stock,is_active")
 .eq("is_active",true)
-.order("created_at",{ascending:false});
+.order("created_at",{ascending:false})
+.abortSignal(controller.signal);
 
-if (error) {
-if (!silent) container.innerHTML = '<div class="empty">Could not load products. Please try again later.</div>';
-console.error(error);
-return;
-}
-
+if (error) throw error;
 products = data || [];
 cart = cart.map(item => {
 const current = products.find(p => p.id === item.id);
@@ -2845,6 +2845,16 @@ saveCart();
 renderCategories();
 renderProducts();
 if (isProductRoute()) renderProductPageFromRoute();
+} catch (error) {
+console.error("Public catalogue loading failed:", error);
+if (!silent || !products.length) {
+container.innerHTML = '<div class="empty" style="padding:24px;text-align:center"><p id="catalogueErrorText">Impossible de charger les produits. Vérifiez votre connexion puis réessayez.</p><button type="button" id="retryCatalogue" class="gold-btn" style="margin-top:14px">RÉESSAYER</button></div>';
+const retry = document.getElementById("retryCatalogue");
+if (retry) retry.addEventListener("click", () => loadProducts(false));
+}
+} finally {
+window.clearTimeout(timeoutId);
+}
 }
 
 function renderCategories() {

@@ -1901,6 +1901,146 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 </style>
+
+<style id="oy-noel-full-redesign">
+:root{--black:#07170f;--dark:#06120d;--ivory:#fbf5e8;--gold:#d8b36a;--muted:#d7c9ad;--white:#fffaf0;--oy-green:#123b29;--oy-red:#8f2023}
+html{scroll-behavior:smooth}
+body{background:#f7efdf;color:#18251c;font-family:Georgia,"Times New Roman",serif}
+#storeTrustbar{background:#07170f!important;color:#f7e8c8!important;border-bottom:1px solid #b8914e!important}
+#storeTrustbar .trust-item{color:#f2dfb7!important}
+header.oy-store-header{position:relative;background:linear-gradient(110deg,#050b08 0%,#102b1d 55%,#050b08 100%)!important;border-bottom:2px solid #c69b50!important;box-shadow:0 10px 28px #07170f30!important}
+header.oy-store-header nav a{font-family:Georgia,serif!important;letter-spacing:.04em!important}
+header.oy-store-header nav a:not(.nav-home):hover,header.oy-store-header nav button:hover{color:#f5d58f!important}
+header.oy-store-header .outline-btn{border:1px solid #b99150!important;border-radius:999px!important;color:#f4dfb7!important;background:#0b1b13!important}
+header.oy-store-header nav a.nav-home{box-shadow:0 5px 16px #d5ad6138}
+#storePage .christmas-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:24px;min-height:590px;padding:62px clamp(24px,6vw,96px);background:radial-gradient(ellipse at 76% 48%,#28583a 0%,#123a28 36%,#071a11 78%,#040d08 100%)!important;border-bottom:3px solid #c59b54;box-shadow:inset 0 0 90px #0008}
+#storePage .christmas-banner:before{content:"✦  ❄  ✧  ❄  ✦";position:absolute;top:28px;left:5%;right:5%;text-align:center;letter-spacing:clamp(14px,4vw,60px);font-size:clamp(12px,2vw,22px);color:#e8ce91;opacity:.7;pointer-events:none}
+#storePage .christmas-banner:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background-image:radial-gradient(#f0d99b 1px,transparent 1.8px);background-size:76px 76px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+#storePage .christmas-copy{position:relative;z-index:2;max-width:620px}
+#storePage .christmas-kicker{font: bold 12px Georgia,serif;letter-spacing:5px;color:#e7c67e}
+#storePage .christmas-copy h1{font:normal clamp(43px,6.3vw,82px)/1.02 Georgia,serif;letter-spacing:.015em;color:#f6d58c;text-shadow:0 5px 22px #0009;margin:22px 0}
+#storePage .christmas-copy p{font:italic clamp(16px,2vw,21px)/1.7 Georgia,serif;color:#f8edda;margin:0 0 24px}
+#storePage .christmas-cta{display:inline-flex;align-items:center;gap:18px;padding:15px 26px;border:1.5px solid #e4bd70;border-radius:999px;background:#06150e;color:#f7dfac;font: bold 17px Georgia,serif;box-shadow:0 7px 22px #0004;transition:.25s}
+#storePage .christmas-cta:hover{background:#e4bd70;color:#09160f;transform:translateY(-2px)}
+#storePage .christmas-art{position:relative;z-index:1;width:100%;max-width:760px;justify-self:end;filter:drop-shadow(0 22px 30px #0009)}
+#storePage .christmas-art img{display:block;width:100%;height:auto;max-height:510px;object-fit:contain;border-radius:10px;mix-blend-mode:screen}
+#storePage .christmas-countdown{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 0}
+#storePage .christmas-time{min-width:76px;padding:11px 10px;border:1px solid #cba45f;border-radius:12px;background:linear-gradient(145deg,#0c281b,#06140d);box-shadow:0 6px 15px #0003;text-align:center}
+#storePage .christmas-time strong{font:normal 30px Georgia,serif;color:#f4d99e}
+#storePage .christmas-time small{font: bold 10px Arial,sans-serif;letter-spacing:1px;color:#e8d9b9}
+#shop.section{position:relative;padding:76px clamp(18px,6vw,90px);background:linear-gradient(180deg,#fbf5e8 0%,#f3e7d1 100%)}
+#shop .section-head{margin-bottom:32px}
+#shop .section-head small{font:bold 11px Arial,sans-serif;letter-spacing:4px;color:#9b753c}
+#shop .section-head h2{font:normal clamp(32px,4vw,48px) Georgia,serif;color:#15271b}
+#shop .category-title-line{display:inline-block;width:clamp(20px,5vw,75px);height:1px;vertical-align:middle;background:linear-gradient(90deg,transparent,#c49a53)}
+#shop .categories{gap:11px;margin:0 auto 32px}
+#shop .chip{border:1px solid #ddc89f;border-radius:999px;background:#fffaf0;color:#25412e;padding:11px 19px;font:600 13px Arial,sans-serif;box-shadow:0 3px 10px #39270c0b;transition:.2s}
+#shop .chip.active,#shop .chip:hover{background:linear-gradient(120deg,#173d2b,#07180f);border-color:#cba35f;color:#f8e5bc;box-shadow:0 6px 16px #10291c24}
+#products{gap:22px}
+#products .product{border:1px solid #e4d3ae;border-radius:15px;background:#fffdf7;box-shadow:0 10px 28px #33230f12;transition:transform .25s,box-shadow .25s}
+#products .product:hover{transform:translateY(-5px);box-shadow:0 18px 36px #33230f20}
+#products .product img{height:clamp(190px,22vw,280px);object-fit:cover;background:#f3eadb}
+#products .product-info{padding:17px 18px 19px}
+#products .product-info small{font: bold 10px Arial,sans-serif;letter-spacing:1.4px;color:#9a7844}
+#products .product-info h3{font:normal 19px/1.35 Georgia,serif;color:#14291d;min-height:48px}
+#products .price{font:bold 17px Arial,sans-serif;color:#173c29}
+#products .product-info button{border:1px solid #c9a15d;border-radius:999px;background:linear-gradient(110deg,#173f2c,#07170f);color:#f8e5bc;padding:13px 15px;font:bold 11px Arial,sans-serif;letter-spacing:.7px;transition:.2s}
+#products .product-info button:hover{background:linear-gradient(110deg,#e6c780,#c2954c);color:#14251a}
+#products .product-promo-badge{border-radius:4px;background:#8f2023}
+#storePage .about{position:relative;background:radial-gradient(ellipse at top,#1c4b33,#07170f 75%)!important;color:#f8ecd4;border-top:2px solid #c69c55;border-bottom:2px solid #c69c55;padding:70px 20px}
+#storePage .about .section-head small{color:#e1bd77}
+#storePage .about .section-head h2{font:normal clamp(31px,4vw,45px) Georgia,serif;color:#f4d99e}
+#storePage .about p{color:#e9dfca;max-width:720px;font:normal 17px/1.9 Georgia,serif}
+.product-page{max-width:1320px!important;padding:48px clamp(18px,6vw,90px) 76px!important;background:linear-gradient(180deg,#fbf5e8,#f2e6d1);min-height:70vh}
+.product-back{color:#87632e!important;font: bold 13px Arial,sans-serif}
+.product-detail-layout{gap:clamp(22px,4vw,55px)!important}
+.product-gallery-main{border:1px solid #e4d2aa!important;border-radius:18px!important;background:#fffaf0!important;box-shadow:0 12px 30px #24180d12}
+.product-gallery-thumbs button{border-radius:10px;overflow:hidden;background:#fffaf0!important}
+.product-detail-info{border:1px solid #e4d2aa;border-radius:18px;background:#fffaf0!important;box-shadow:0 12px 30px #24180d10}
+.product-detail-title{color:#173b29!important;font-family:Georgia,serif!important}
+.product-detail-category{color:#a17a3d!important;font-weight:bold;letter-spacing:2px}
+#trackPage,#accountPage{background:radial-gradient(ellipse at 50% 0%,#214c34 0%,#0a1b12 65%,#06110b 100%);padding:60px 18px;color:#f8ecd4}
+#trackPage .form-small,#accountPage .form-small{background:#fff9ed;border:1px solid #d8b36a;border-radius:20px;box-shadow:0 20px 55px #0004;padding:clamp(22px,4vw,38px)}
+#trackPage .page-title,#accountPage .page-title{color:#173b29;font:normal clamp(28px,4vw,38px) Georgia,serif}
+#trackPage p,#accountPage p{color:#5f5a4e!important}
+#accountPage .card{border:1px solid #ead9b8;border-radius:14px;background:#fffdf7!important}
+#trackForm input,#accountPage input,#accountPage textarea,#accountPage select,#checkout input:not([type=radio]),#checkout textarea,#checkout select{border:1px solid #ddcba8;border-radius:10px;background:#fffdf8;color:#17271c;padding:14px}
+#trackForm input:focus,#accountPage input:focus,#checkout input:focus,#checkout textarea:focus,#checkout select:focus{outline:2px solid #d8b36a;outline-offset:1px}
+#trackForm .gold-btn,#accountPage .gold-btn,.detail-panel .gold-btn{border-radius:999px;background:linear-gradient(110deg,#e8c77e,#bb8d43);color:#14251a}
+#contact{background:linear-gradient(120deg,#050d08,#123724 55%,#06140d)!important;border-top:3px solid #c39a53;padding:54px clamp(18px,6vw,90px) 35px!important;color:#f8ecd4}
+#contact .footer-brand-logo{max-width:150px}
+#contact .footer-grid h4{font:bold 12px Arial,sans-serif;letter-spacing:2px;color:#e4c27c}
+#contact .footer-grid p,#contact .footer-grid a{color:#e4dccb;font:normal 13px/1.9 Arial,sans-serif}
+#contact .footer-grid a:hover{color:#f2d28e}
+#contact .footer-icon-link{border-color:#c49a53;color:#f0d28e!important}
+#contact .footer-icon-link:hover{background:#d8b36a;color:#08170f!important}
+#cartOverlay .panel{background:linear-gradient(180deg,#fff9ed,#f3e7d1);border-left:3px solid #c69b55;box-shadow:-15px 0 45px #0004}
+#cartOverlay .panel-head h2,#checkout h2{color:#173b29!important;font-family:Georgia,serif!important}
+#cartOverlay .close{color:#173b29;border:1px solid #d8c39b;border-radius:50%;width:38px;height:38px}
+#cartOverlay .cart-line{border-bottom:1px solid #e2d1ae}
+#cartOverlay .cart-line img{border-radius:8px;background:#fff}
+#cartOverlay .delivery-option{border:1px solid #dfcda8;border-radius:12px;background:#fffdf7}
+#cartOverlay .delivery-option:has(input:checked){border:2px solid #c39a53;background:#f8efd9}
+#cartOverlay .payment-note,#cartOverlay .promo-note{border-radius:10px;background:#efe4ce;color:#4b463a}
+#cartOverlay .summary-row.final{border-top:1px solid #c9a35f;color:#173b29}
+#cartOverlay .gold-btn,#cartOverlay .dark-btn{border-radius:999px}
+#productDetailOverlay .detail-panel,.detail-overlay .detail-panel{border:1px solid #d7b36d;border-radius:18px;background:#fff9ed;box-shadow:0 20px 60px #0008}
+.detail-close{border:1px solid #d7c39e!important;color:#193323}
+#storePage .empty,#storePage .loading{color:#756b59;font:normal 16px Arial,sans-serif}
+#storePage .empty button{border-radius:999px}
+#storePage .promo-note{border-radius:10px;background:#f1e5ce;border-left:3px solid #bd9149}
+#storePage .shipping-banner{background:linear-gradient(90deg,#b58b48,#f0d99f,#b58b48)!important;color:#102317!important}
+@media(max-width:900px){
+ #storePage .christmas-banner{grid-template-columns:1fr 1fr;padding:46px 28px;min-height:500px}
+ #storePage .christmas-art{max-width:520px}
+ #products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ header.oy-store-header{padding:12px 14px!important;gap:8px!important}
+ header.oy-store-header .header-brand-logo{width:112px;height:54px}
+ header.oy-store-header nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
+ header.oy-store-header nav a,header.oy-store-header nav button{min-width:0;justify-content:center;text-align:center;font: bold 11px Arial,sans-serif!important;padding:11px 5px!important;border:1px solid #9d783e;border-radius:999px;white-space:normal}
+ header.oy-store-header nav a svg,header.oy-store-header nav button svg{width:15px;height:15px;flex:0 0 15px}
+ header.oy-store-header .nav-divider{display:none}
+ #storePage .christmas-banner{grid-template-columns:1fr;min-height:0;padding:45px 18px 28px;text-align:center;gap:12px}
+ #storePage .christmas-copy{max-width:none}
+ #storePage .christmas-copy h1{font-size:clamp(39px,10vw,56px);margin:14px 0}
+ #storePage .christmas-copy p{font-size:15px;line-height:1.7}
+ #storePage .christmas-cta{font-size:15px;padding:13px 21px}
+ #storePage .christmas-art{max-width:560px;justify-self:center;margin:0 auto}
+ #storePage .christmas-art img{max-height:300px}
+ #storePage .christmas-countdown{justify-content:center;margin:18px 0 0}
+ #storePage .christmas-time{min-width:65px;padding:8px 7px}
+ #storePage .christmas-time strong{font-size:25px}
+ #shop.section{padding:48px 14px}
+ #shop .section-head{margin-bottom:25px}
+ #shop .section-head h2{font-size:32px}
+ #shop .categories{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+ #shop .categories::-webkit-scrollbar{display:none}
+ #shop .chip{flex:0 0 auto;padding:10px 15px;font-size:12px}
+ #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #products .product{border-radius:12px}
+ #products .product img{height:clamp(150px,48vw,220px)}
+ #products .product-info{padding:12px}
+ #products .product-info h3{font-size:16px;min-height:42px}
+ #products .product-info button{font-size:10px;padding:11px 7px}
+ .product-page{padding:25px 15px 50px!important}
+ .product-detail-layout{grid-template-columns:1fr!important;gap:20px!important}
+ .product-detail-info{padding:20px!important}
+ #trackPage,#accountPage{padding:30px 14px}
+ #contact{padding:40px 18px 28px!important}
+ #contact .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+ #cartOverlay .panel{padding:18px}
+}
+@media(max-width:380px){
+ header.oy-store-header nav a,header.oy-store-header nav button{font-size:10px!important}
+ #products{gap:9px}
+ #products .product-info h3{font-size:14px}
+ #storePage .christmas-time{min-width:57px}
+ #contact .footer-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
 </head>
 
 <body>
@@ -1944,7 +2084,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   </div>
   <div class="christmas-art" aria-hidden="true">
-    <img src="/oy-noel-jewelry-ensemble.jpg" alt="" loading="eager">
+    <img src="/oy-noel-hero.svg" alt="" loading="eager">
   </div>
 </section>
 

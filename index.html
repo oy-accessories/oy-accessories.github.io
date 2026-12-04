@@ -997,8 +997,7 @@ html[dir="rtl"] .shipping-banner,html[dir="rtl"] .hero small,html[dir="rtl"] .se
 #dashboardPage .admin-department-heading h2{font:normal 22px Georgia,serif!important;color:#26231d!important}
 #dashboardPage .admin-department-heading p{color:#81796b!important;font-size:12px}
 #dashboardPage .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px!important;margin:0 0 18px!important}
-#dashboardPage .stat,
-#dashboardPage .card,
+#dashboardPage .stat,#dashboardPage .card,
 #dashboardPage .monthly-card{
  position:relative;background:#fff!important;color:#26231d!important;
  border:1px solid #e9e2d6!important;border-radius:13px!important;
@@ -1997,8 +1996,7 @@ body{background:#f8f5ed;color:#18251e;font-family:Arial,Helvetica,sans-serif}
 .christmas-cta:hover{background:#e1cea2!important;transform:translateY(-2px)}
 .christmas-cta span{font-size:17px}
 .hero-assurances{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:36px;color:#d9d0bd;font-size:10px;letter-spacing:.5px}
-.hero-assurances span{white-space:nowrap}
-.christmas-decoration{position:absolute!important;right:12%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);width:330px!important;height:330px!important;opacity:1!important;border:0!important}
+.hero-assurances span{white-space:nowrap}.christmas-decoration{position:absolute!important;right:12%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);width:330px!important;height:330px!important;opacity:1!important;border:0!important}
 .hero-orbit{position:absolute;inset:10px;border:1px solid #c8a86a99;border-radius:50%}
 .orbit-two{inset:32px;border-style:dashed;opacity:.55;transform:rotate(-18deg)}
 .hero-medallion{position:absolute;inset:65px;border:1px solid #d8bd7e;background:linear-gradient(145deg,#1c3929,#0b1712);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 70px #0006,inset 0 0 0 8px #c8a86a13}
@@ -2246,6 +2244,37 @@ html[lang=ar] .theme-noel #contact:after{content:"أعياد سعيدة ✦"}
 }
 @media(prefers-reduced-motion:reduce){.theme-noel .oy-store-header:after,.theme-noel #contact:before,.theme-noel .hero-star{animation:none}}
 </style>
+
+<style id="oy-noel-background">
+body.theme-noel{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8a86a' stroke-width='1' stroke-linecap='round' opacity='.5'%3E%3Cpath transform='translate%2830 30%29' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath transform='translate%2888 82%29' d='M0-5V5M-4.3-2.5 4.3 2.5M-4.3 2.5 4.3-2.5'/%3E%3C/g%3E%3Ccircle cx='95' cy='22' r='1.5' fill='%23c8a86a' opacity='.5'/%3E%3Ccircle cx='20' cy='95' r='1.2' fill='%23c8a86a' opacity='.5'/%3E%3C/svg%3E") 0 0/120px 120px,#f8f5ed}
+.theme-noel .section#shop{background:radial-gradient(ellipse at 50% 0%,#215238 0%,transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8a86a' stroke-width='1' stroke-linecap='round' opacity='.5'%3E%3Cpath transform='translate%2830 30%29' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath transform='translate%2888 82%29' d='M0-5V5M-4.3-2.5 4.3 2.5M-4.3 2.5 4.3-2.5'/%3E%3C/g%3E%3Ccircle cx='95' cy='22' r='1.5' fill='%23c8a86a' opacity='.5'/%3E%3Ccircle cx='20' cy='95' r='1.2' fill='%23c8a86a' opacity='.5'/%3E%3C/svg%3E") 0 0/120px 120px,linear-gradient(180deg,#123120,#0b1712)!important;border-top:1px solid #c8a86a77}
+.theme-noel #shop .section-head small{color:#dcc48c!important}
+.theme-noel #shop .section-head h2{color:#f8efd9!important}
+.theme-noel #shop .categories button,.theme-noel #shop .categories a{color:#ecdfc4!important;border-color:#c8a86a88!important}
+.theme-noel #shop .categories button.active,.theme-noel #shop .categories button:hover,.theme-noel #shop .categories a:hover{background:#c8a86a!important;color:#14291f!important;border-color:#c8a86a!important}
+.theme-noel #shop .loading,.theme-noel #shop .empty{color:#dcc48c}
+.theme-noel .oy-signature{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8a86a' stroke-width='1' stroke-linecap='round' opacity='.5'%3E%3Cpath transform='translate%2830 30%29' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath transform='translate%2888 82%29' d='M0-5V5M-4.3-2.5 4.3 2.5M-4.3 2.5 4.3-2.5'/%3E%3C/g%3E%3Ccircle cx='95' cy='22' r='1.5' fill='%23c8a86a' opacity='.5'/%3E%3Ccircle cx='20' cy='95' r='1.2' fill='%23c8a86a' opacity='.5'/%3E%3C/svg%3E") 0 0/120px 120px,#eee8da!important}
+</style>
+
+<style id="oy-noel-luxe">
+body.theme-noel{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8a86a' stroke-width='1' stroke-linecap='round' opacity='.5'%3E%3Cpath transform='translate%2830 30%29' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath transform='translate%2888 82%29' d='M0-5V5M-4.3-2.5 4.3 2.5M-4.3 2.5 4.3-2.5'/%3E%3C/g%3E%3Ccircle cx='95' cy='22' r='1.5' fill='%23c8a86a' opacity='.5'/%3E%3Ccircle cx='20' cy='95' r='1.2' fill='%23c8a86a' opacity='.5'/%3E%3C/svg%3E") 0 0/120px 120px,linear-gradient(180deg,#f6efe0,#eee3cc)}
+.theme-noel .oy-store-header{background:linear-gradient(180deg,#10251b,#0b1712)!important;border-bottom:1px solid #c8a86a99!important;box-shadow:0 10px 30px #0b171244!important}
+.theme-noel .oy-store-header .header-brand-logo{filter:brightness(0) invert(.62) sepia(1) saturate(1.2)}
+.theme-noel .oy-minimal-header .nav-cart{color:#ecdfc4!important;border-color:#c8a86a!important}
+.theme-noel #storePage .christmas-copy h1:before{content:none!important}
+.theme-noel #storePage .christmas-banner:after{content:"✦   ✧   ✦"!important}
+.theme-noel #storePage .christmas-banner:before{background-image:none!important}
+.theme-noel .oy-signature{background:radial-gradient(ellipse at 50% 100%,#215238 0%,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8a86a' stroke-width='1' stroke-linecap='round' opacity='.5'%3E%3Cpath transform='translate%2830 30%29' d='M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5'/%3E%3Cpath transform='translate%2888 82%29' d='M0-5V5M-4.3-2.5 4.3 2.5M-4.3 2.5 4.3-2.5'/%3E%3C/g%3E%3Ccircle cx='95' cy='22' r='1.5' fill='%23c8a86a' opacity='.5'/%3E%3Ccircle cx='20' cy='95' r='1.2' fill='%23c8a86a' opacity='.5'/%3E%3C/svg%3E") 0 0/120px 120px,#0f2219!important;border-top:1px solid #c8a86a66}
+.theme-noel .oy-signature .section-head small{color:#dcc48c!important}
+.theme-noel .oy-signature .section-head h2{color:#f8efd9!important}
+.theme-noel .oy-signature>p{color:#d3cab6!important}
+.theme-noel .signature-link{color:#ecdfc4!important;border-color:#c8a86a!important}
+.theme-noel .signature-mark{color:#d9b865}
+@media(max-width:800px){
+ .theme-noel .christmas-decoration,.theme-noel .hero-bottom-line{display:none!important}
+ .theme-noel .christmas-banner{padding-bottom:64px!important;min-height:0!important}
+}
+</style>
 </head>
 
 <body class="theme-noel">
@@ -2301,7 +2330,7 @@ html[lang=ar] .theme-noel #contact:after{content:"أعياد سعيدة ✦"}
 <section class="section" id="shop">
 <div class="section-head">
 <small>✦ LA SÉLECTION OY ✦</small>
-<h2><span class="category-title-line"></span>❄ <span>Nos Produits</span> ❄<span class="category-title-line"></span></h2>
+<h2><span class="category-title-line"></span>✧ <span>Nos Produits</span> ✧<span class="category-title-line"></span></h2>
 </div>
 <div class="categories" id="categories"></div>
 <div class="products" id="products">
@@ -2966,8 +2995,7 @@ document.getElementById("whatsappLink").href = `https://wa.me/${STORE_WHATSAPP_N
 // ======================================
 // DELIVERY LOCATION AND FEES
 // ======================================
-function getSelectedCity() {
-const type = document.querySelector('input[name="deliveryType"]:checked')?.value;
+function getSelectedCity() {const type = document.querySelector('input[name="deliveryType"]:checked')?.value;
 if (type === "Casablanca") return "Casablanca";
 if (type === "other") return document.getElementById("otherCity").value;
 return "";
@@ -3966,8 +3994,7 @@ if (productIds.length) {
     productImageMap = new Map((productImages || []).map(product => [product.id, product.image_url]));
   }
 }
-const orderItemsMap = new Map();
-orderItems.forEach(item => {
+const orderItemsMap = new Map();orderItems.forEach(item => {
   if (!orderItemsMap.has(item.order_id)) orderItemsMap.set(item.order_id, []);
   orderItemsMap.get(item.order_id).push(item);
 });

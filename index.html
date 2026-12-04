@@ -2061,6 +2061,32 @@ body{background:#f8f5ed;color:#18251e;font-family:Arial,Helvetica,sans-serif}
  .product img{height:165px!important}
 }
 
+
+/* Minimal header with elegant slide-in navigation */
+.oy-minimal-header{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:13px max(5vw,22px)!important;min-height:78px!important}
+.oy-minimal-header .brand-logo-link{display:flex;align-items:center}
+.oy-minimal-header .header-brand-logo{width:125px!important;max-height:none!important}
+.oy-minimal-header .header-actions{display:flex;align-items:center;gap:14px}
+.oy-minimal-header .nav-cart{display:inline-flex!important;align-items:center;gap:8px;background:transparent!important;border:1px solid #c8a86a!important;color:#17281e!important;border-radius:0!important;padding:11px 15px!important;font-size:10px!important;letter-spacing:1px}
+.oy-menu-toggle{width:44px;height:42px;border:1px solid #c8a86a;background:#14291f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.oy-menu-toggle span{display:block;width:18px;height:1.5px;background:#e5d2a4;transition:transform .2s,opacity .2s}
+.oy-menu-overlay{position:fixed;inset:0;background:#07120dc2;z-index:9998;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.oy-side-menu{position:fixed;z-index:9999;top:0;right:0;width:min(390px,88vw);height:100dvh;background:#f8f4eb;color:#17281e;padding:26px 30px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.75,.25,1);box-shadow:-20px 0 60px #0002}
+.oy-side-menu.is-open{transform:translateX(0)}
+.oy-menu-overlay.is-open{opacity:1;visibility:visible}
+body.oy-menu-open{overflow:hidden}
+.oy-side-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #d9c9a8}
+.oy-side-menu-head img{width:125px;height:auto}
+.oy-side-menu-head button{border:0;background:transparent;color:#14291f;font:normal 34px/1 Georgia,serif;cursor:pointer;padding:4px 8px}
+.oy-side-menu-label{font-size:9px;letter-spacing:3px;color:#a48650;margin:38px 0 18px}
+.oy-side-menu-links{display:flex;flex-direction:column}
+.oy-side-menu-links a{display:flex;align-items:center;gap:18px;padding:21px 0;border-bottom:1px solid #e2d8c5;text-decoration:none;color:#17281e;font:normal 17px Georgia,serif;letter-spacing:1px}
+.oy-side-menu-links a span{font:normal 9px Arial,sans-serif;color:#b18e51;letter-spacing:1px}
+.oy-side-menu-links a:hover{color:#a48650}
+.oy-side-menu-bottom{margin-top:auto;padding-top:22px;border-top:1px solid #d9c9a8;display:flex;align-items:center;justify-content:space-between;color:#9b8050;font-size:9px;letter-spacing:2px}
+.oy-side-menu-bottom .language-toggle{border:1px solid #c8a86a;background:transparent;color:#17281e;padding:9px 12px;font-size:10px}
+@media(max-width:800px){.oy-minimal-header{min-height:68px!important;padding:10px 15px!important}.oy-minimal-header .header-brand-logo{width:105px!important}.oy-minimal-header .nav-cart{font-size:9px!important;padding:9px 10px!important}.oy-menu-toggle{width:40px;height:39px}}
+
 </style>
 </head>
 
@@ -2076,18 +2102,24 @@ body{background:#f8f5ed;color:#18251e;font-family:Arial,Helvetica,sans-serif}
 
 
 
-<header class="oy-store-header">
+<header class="oy-store-header oy-minimal-header">
 <a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
-<nav aria-label="Navigation principale">
-<a class="nav-home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z" fill="currentColor"/></svg>ACCUEIL</a>
-<a href="#shop" class="nav-shop">BOUTIQUE <span class="nav-chevron">⌄</span></a>
-<a href="#track" class="nav-track">SUIVRE MA COMMANDE</a>
-<a href="#account" class="nav-account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-4.5 3-7 8-7s8 2.5 8 7" fill="currentColor"/></svg>MON COMPTE</a>
-<span class="nav-divider" aria-hidden="true"></span>
-<button class="outline-btn nav-cart" id="openCart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
-<button class="outline-btn language-toggle nav-language" type="button">العربية <span aria-hidden="true">◎</span></button>
-</nav>
+<div class="header-actions">
+<button class="outline-btn nav-cart" id="openCart" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
+<button class="oy-menu-toggle" id="oyMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="oySideMenu"><span></span><span></span><span></span></button>
+</div>
 </header>
+<div class="oy-menu-overlay" id="oyMenuOverlay"></div>
+<aside class="oy-side-menu" id="oySideMenu" aria-label="Menu principal" aria-hidden="true">
+<div class="oy-side-menu-head"><img src="/oy-logo.svg" alt="OY Accessories"><button type="button" id="oyMenuClose" aria-label="Fermer le menu">×</button></div>
+<p class="oy-side-menu-label">NAVIGATION</p>
+<nav class="oy-side-menu-links">
+<a href="#home"><span>01</span>ACCUEIL</a>
+<a href="#track"><span>02</span>SUIVRE MA COMMANDE</a>
+<a href="#account"><span>03</span>MON COMPTE</a>
+</nav>
+<div class="oy-side-menu-bottom"><span>OY ACCESSORIES</span><button class="language-toggle nav-language" type="button">العربية <span aria-hidden="true">◎</span></button></div>
+</aside>
 <main id="storePage">
 <section class="christmas-banner" id="christmasBanner" aria-label="OY Accessories — Collection de Noël">
   <span id="home" class="home-anchor" aria-hidden="true"></span>
@@ -3901,7 +3933,31 @@ function createCustomerInvoice() {
   const date = new Date(order.created_at).toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
   const subtotal = Number(order.total || 0) - Number(order.delivery_fee || 0);
   const rows = items.map(item => '<tr><td>' + esc(item.product_name || "Article") + '</td><td>' + Number(item.quantity || 0) + '</td><td>' + money(item.unit_price) + '</td><td>' + money(item.subtotal ?? (Number(item.unit_price||0)*Number(item.quantity||0))) + '</td></tr>').join("");
-  popup.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Facture ' + esc(order.reference) + ' - OY Accessories</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#222;margin:0;padding:35px;background:#fff}.invoice{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #b99a62;padding-bottom:20px}.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:2px}.muted{color:#666;font-size:13px;line-height:1.7}.tag{font-size:24px;letter-spacing:2px;color:#9b7b42}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}.details h3{font-size:12px;text-transform:uppercase;color:#9b7b42}.ref{text-align:right}.ref strong{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:25px}th{background:#f4efe6;text-align:left;color:#594a31}th,td{padding:13px 10px;border-bottom:1px solid #e8e2d8;font-size:13px}.totals{width:310px;margin:22px 0 0 auto}.totals div{display:flex;justify-content:space-between;padding:8px 0}.grand{font-size:19px;font-weight:bold;border-top:2px solid #b99a62;margin-top:8px;padding-top:14px!important}.thanks{text-align:center;border-top:1px solid #b99a62;margin-top:45px;padding-top:20px;color:#666}.actions{display:flex;justify-content:center;gap:12px;margin:25px}.actions button{padding:12px 22px;border:0;background:#171717;color:white;border-radius:6px;font-weight:bold;cursor:pointer}.actions .print{background:#b99a62;color:#fff}@media print{body{padding:0}.actions{display:none}}@media(max-width:600px){body{padding:15px}.top{flex-direction:column}.ref{text-align:left}.details{grid-template-columns:1fr}th,td{padding:8px 5px;font-size:11px}}</head><body><main class="invoice"><header class="top"><div><div class="brand">OY ACCESSORIES</div><div class="muted">Timeless Details. Modern Elegance.</div></div><div class="ref"><div class="tag">FACTURE</div><strong>' + esc(order.reference) + '</strong><div class="muted">Date : ' + date + '</div></div></header><section class="details"><div><h3>Facturé à</h3><strong>' + esc(order.customer_name || "Client") + '</strong><div class="muted">' + esc(order.phone || "") + '<br>' + esc(order.address || "") + '<br>' + esc(order.city || "") + ', Maroc</div></div><div><h3>Informations de paiement</h3><strong>Paiement à la livraison</strong><div class="muted">Statut de commande : ' + esc(order.status || "pending") + '</div></div></section><table><thead><tr><th>Article</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table><section class="totals"><div><span>Sous-total</span><strong>' + money(subtotal) + '</strong></div><div><span>Livraison</span><strong>' + (Number(order.delivery_fee||0)===0 ? "Gratuite" : money(order.delivery_fee)) + '</strong></div><div class="grand"><span>Total à payer</span><strong>' + money(order.total) + '</strong></div></section><footer class="thanks">Merci pour votre confiance !<br><strong>OY ACCESSORIES</strong></footer></main><div class="actions"><button class="print" onclick="window.print()">IMPRIMER / ENREGISTRER PDF</button><button onclick="window.close()">FERMER</button></div></body></html>');
+  popup.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Facture ' + esc(order.reference) + ' - OY Accessories</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#222;margin:0;padding:35px;background:#fff}.invoice{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #b99a62;padding-bottom:20px}.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:2px}.muted{color:#666;font-size:13px;line-height:1.7}.tag{font-size:24px;letter-spacing:2px;color:#9b7b42}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}.details h3{font-size:12px;text-transform:uppercase;color:#9b7b42}.ref{text-align:right}.ref strong{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:25px}th{background:#f4efe6;text-align:left;color:#594a31}th,td{padding:13px 10px;border-bottom:1px solid #e8e2d8;font-size:13px}.totals{width:310px;margin:22px 0 0 auto}.totals div{display:flex;justify-content:space-between;padding:8px 0}.grand{font-size:19px;font-weight:bold;border-top:2px solid #b99a62;margin-top:8px;padding-top:14px!important}.thanks{text-align:center;border-top:1px solid #b99a62;margin-top:45px;padding-top:20px;color:#666}.actions{display:flex;justify-content:center;gap:12px;margin:25px}.actions button{padding:12px 22px;border:0;background:#171717;color:white;border-radius:6px;font-weight:bold;cursor:pointer}.actions .print{background:#b99a62;color:#fff}@media print{body{padding:0}.actions{display:none}}@media(max-width:600px){body{padding:15px}.top{flex-direction:column}.ref{text-align:left}.details{grid-template-columns:1fr}th,td{padding:8px 5px;font-size:11px}}</head><body><main class="invoice"><header class="top"><div><div class="brand">OY ACCESSORIES</div><div class="muted">Timeless Details. Modern Elegance.</div></div><div class="ref"><div class="tag">FACTURE</div><strong>' + esc(order.reference) + '</strong><div class="muted">Date : ' + date + '</div></div></header><section class="details"><div><h3>Facturé à</h3><strong>' + esc(order.customer_name || "Client") + '</strong><div class="muted">' + esc(order.phone || "") + '<br>' + esc(order.address || "") + '<br>' + esc(order.city || "") + ', Maroc</div></div><div><h3>Informations de paiement</h3><strong>Paiement à la livraison</strong><div class="muted">Statut de commande : ' + esc(order.status || "pending") + '</div></div></section><table><thead><tr><th>Article</th><th>Qté</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table><section class="totals"><div><span>Sous-total</span><strong>' + money(subtotal) + '</strong></div><div><span>Livraison</span><strong>' + (Number(order.delivery_fee||0)===0 ? "Gratuite" : money(order.delivery_fee)) + '</strong></div><div class="grand"><span>Total à payer</span><strong>' + money(order.total) + '</strong></div></section><footer class="thanks">Merci pour votre confiance !<br><strong>OY ACCESSORIES</strong></footer></main><div class="actions"><button class="print" onclick="window.print()">IMPRIMER / ENREGISTRER PDF</button><button onclick="window.close()">FERMER</button></div>
+<script>
+(function(){
+ const menu=document.getElementById('oySideMenu');
+ const overlay=document.getElementById('oyMenuOverlay');
+ const toggle=document.getElementById('oyMenuToggle');
+ const close=document.getElementById('oyMenuClose');
+ if(!menu||!overlay||!toggle||!close)return;
+ function setMenu(open){
+   menu.classList.toggle('is-open',open);
+   overlay.classList.toggle('is-open',open);
+   document.body.classList.toggle('oy-menu-open',open);
+   menu.setAttribute('aria-hidden',String(!open));
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+ }
+ toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('is-open')));
+ close.addEventListener('click',()=>setMenu(false));
+ overlay.addEventListener('click',()=>setMenu(false));
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
+})();
+</script>
+
+</body></html>');
   popup.document.close();
   showMessage(message,"Facture préparée. Vous pouvez l’imprimer ou l’enregistrer en PDF.","success");
 }

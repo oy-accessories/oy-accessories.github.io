@@ -1900,6 +1900,79 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
+
+/* OY PRODUCTS GRID — MODERN BOUTIQUE */
+.products{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.products > .product{
+  display:flex;
+  flex-direction:column;
+  border:1px solid #e8dfcf;
+  border-radius:12px;
+  background:#fffdf8;
+  box-shadow:0 5px 18px rgba(24,49,38,.07);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.products > .product:hover{
+  transform:translateY(-4px);
+  border-color:#c9ad75;
+  box-shadow:0 12px 28px rgba(24,49,38,.13);
+}
+.products > .product img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  height:auto;
+  object-fit:cover;
+  background:#f2eee5;
+  transition:transform .35s ease;
+}
+.products > .product .product-info{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:stretch;
+  padding:15px;
+}
+.products > .product .product-info h3{
+  min-height:2.5em;
+  font:normal 18px/1.35 Georgia,serif;
+  margin:8px 0 5px;
+}
+.products > .product .price{
+  margin:8px 0 13px;
+  font-size:16px;
+}
+.products > .product .product-info button{
+  margin-top:auto;
+  min-height:43px;
+  border-radius:5px;
+  letter-spacing:.4px;
+  transition:filter .2s ease,transform .2s ease;
+}
+.products > .product .product-info button:hover{
+  filter:brightness(1.12);
+}
+@media(max-width:1000px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media(max-width:600px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .products > .product{border-radius:9px}
+  .products > .product .product-info{padding:10px}
+  .products > .product .product-info h3{font-size:15px;min-height:2.7em;margin:7px 0 4px}
+  .products > .product .product-info small{font-size:9px}
+  .products > .product .price{font-size:14px;margin:7px 0 10px}
+  .products > .product .product-info button{min-height:39px;padding:10px 6px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .products > .product,.products > .product img,.products > .product .product-info button{transition:none}
+  .products > .product:hover{transform:none}
+}
+
 </style>
 
 <style id="oy-noel-safe-hero-image">.christmas-art img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}</style>

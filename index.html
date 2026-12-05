@@ -2769,11 +2769,8 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 <h3 id="productFormTitle">Add New Product</h3>
 <form id="productForm">
 <input name="name" placeholder="Product name (French)" required>
-<label for="productPriceBefore"><strong>Prix avant remise (DH)</strong></label>
-<input id="productPriceBefore" name="price" type="number" min="0.01" step="0.01" placeholder="Ex. 100" required>
-<label for="productPriceAfter"><strong>Prix après remise (DH)</strong></label>
-<input id="productPriceAfter" name="sale_price" type="number" min="0.01" step="0.01" placeholder="Ex. 85" required>
-<div id="promoCalculation" class="ai-note" style="padding:12px;background:#f5efe3;border:1px solid #e0d3bc">Remise : — · Économie : —</div>
+<label for="productPrice"><strong>Prix de vente (DH)</strong></label>
+<input id="productPrice" name="price" type="number" min="0.01" step="0.01" placeholder="Ex. 100" required>
 <input name="purchase_cost" type="number" min="0" step="0.01" placeholder="Coût d'achat (DH)" required>
 <input name="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input name="category" placeholder="Category (French)" required>
@@ -4317,7 +4314,7 @@ container.innerHTML = list.map(p => `
 <div style="flex:1;min-width:120px">
 <strong>${esc(p.name)}</strong>
 <div style="font-size:12px;color:#777">
-${money(p.price)} · Promo: ${Number(p.promo_discount)||0}% · Stock: ${Number(p.stock)} · ${productImages(p).length} photo(s) ·
+${money(p.price)} · Stock: ${Number(p.stock)} · ${productImages(p).length} photo(s) ·
 ${p.is_active ? "Published" : "Draft / Hidden"}
 </div>
 <span class="stock-pill ${Number(p.stock) <= 0 ? "stock-out" : Number(p.stock) <= 3 ? "stock-low" : "stock-ok"}">${Number(p.stock) <= 0 ? "OUT OF STOCK" : Number(p.stock) <= 3 ? "LOW STOCK" : "IN STOCK"}</span>
@@ -4531,22 +4528,6 @@ button.textContent = "GENERATE WITH AI";
 }
 };
 
-function updatePromoCalculation() {
-const form = document.getElementById("productForm");
-const before = Number(form.elements.price.value);
-const after = Number(form.elements.sale_price.value);
-const output = document.getElementById("promoCalculation");
-if (!output) return;
-if (!Number.isFinite(before) || before <= 0 || !Number.isFinite(after) || after <= 0 || after > before) {
-output.textContent = "Remise : — · Économie : —";
-return;
-}
-const discount = ((before - after) / before) * 100;
-const saving = before - after;
-output.textContent = "Remise calculée : " + discount.toFixed(2) + "% · Économie : " + saving.toFixed(2) + " DH";
-}
-document.getElementById("productForm").elements.price.addEventListener("input", updatePromoCalculation);
-document.getElementById("productForm").elements.sale_price.addEventListener("input", updatePromoCalculation);
 
 // ======================================
 // PRODUCT EDITING
@@ -4562,8 +4543,6 @@ editingProductIsActive = !!p.is_active;
 const form = document.getElementById("productForm");
 form.elements.name.value = p.name || "";
 form.elements.price.value = p.price ?? "";
-form.elements.sale_price.value = getProductPrice(p).toFixed(2);
-updatePromoCalculation();
 form.elements.purchase_cost.value = "";
 const costResult = await db.from("product_costs").select("purchase_cost").eq("product_id",id).maybeSingle();
 if (costResult.error) { showMessage(document.getElementById("productMessage"),"Could not load purchase cost: "+costResult.error.message,"error"); return; }
@@ -4627,7 +4606,6 @@ editingProductImages = [];
 editingProductIsActive = false;
 const form = document.getElementById("productForm");
 form.reset();
-updatePromoCalculation();
 document.getElementById("productImageFile").value = "";
 clearImageSelection();
 document.getElementById("productFormTitle").textContent = "Add New Product";
@@ -4678,16 +4656,12 @@ const f = Object.fromEntries(new FormData(form).entries());
 
 const name = String(f.name || "").trim();
 const price = Number(f.price);
-const salePrice = Number(f.sale_price);
-const promoDiscount = price > 0 && Number.isFinite(salePrice) && salePrice > 0 && salePrice <= price
-? Math.round((((price - salePrice) / price) * 100 + Number.EPSILON) * 1000000) / 1000000
-: null;
 const purchaseCost = Number(f.purchase_cost);
 const stock = Number(f.stock);
 const category = String(f.category || "").trim();
 const description = String(f.description || "").trim();
 
-if (!name || !category || !Number.isFinite(price) || price <= 0 || !Number.isFinite(salePrice) || salePrice <= 0 || salePrice > price || promoDiscount === null || promoDiscount > 90 || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
+if (!name || !category || !Number.isFinite(price) || price <= 0 || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
 showMessage(msg,"Please check the product details.","error");
 return;
 }
@@ -4721,7 +4695,7 @@ const imageUrl = imageUrls[0];
 const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
 .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-const record = {name,slug,price,promo_discount:promoDiscount,stock,category,image_url:imageUrl,image_urls:imageUrls,description};
+const record = {name,slug,price,stock,category,image_url:imageUrl,image_urls:imageUrls,description};
 let result;
 let savedProductId = productIdBeingEdited;
 

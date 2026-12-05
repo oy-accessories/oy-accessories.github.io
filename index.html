@@ -1269,6 +1269,16 @@ footer a:hover{color:#e5c17d}
 }
 
 
+/* OY Christmas motion: gentle snowfall, gold glimmers and Santa's flight */
+#storePage .christmas-banner{overflow:hidden}
+#storePage .oy-snowfall{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.72;background-image:radial-gradient(2px 2px at 18px 34px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 74px 118px,#fff8e8 98%,transparent),radial-gradient(2px 2px at 142px 62px,#e8d19a 98%,transparent),radial-gradient(1px 1px at 205px 160px,#fff 98%,transparent);background-size:240px 210px;background-repeat:repeat;animation:oySnowFall 13s linear infinite}
+#storePage .oy-snowfall:after{content:"";position:absolute;inset:-100% 0;background-image:radial-gradient(2px 2px at 35px 55px,#e7c77e 98%,transparent),radial-gradient(1px 1px at 115px 145px,#fff 98%,transparent),radial-gradient(2px 2px at 195px 25px,#fff 98%,transparent);background-size:270px 230px;animation:oySnowFall 19s linear infinite;opacity:.65}
+#storePage .oy-santa-flight{position:absolute;z-index:4;top:8%;left:0;white-space:nowrap;font-size:clamp(22px,3vw,36px);filter:drop-shadow(0 3px 5px #0008);pointer-events:none;animation:oySantaFlight 22s linear infinite}
+@keyframes oySnowFall{from{background-position:0 -230px}to{background-position:0 460px}}
+@keyframes oySantaFlight{0%{transform:translateX(105vw) translateY(0)}45%{transform:translateX(25vw) translateY(14px)}100%{transform:translateX(-45vw) translateY(-5px)}}
+@media(max-width:760px){#storePage .oy-snowfall{opacity:.58;background-size:190px 180px}#storePage .oy-santa-flight{top:3%;font-size:22px;animation-duration:18s}}
+@media(prefers-reduced-motion:reduce){#storePage .oy-snowfall,#storePage .oy-snowfall:after,#storePage .oy-santa-flight{animation:none!important}}
+
 /* Desktop Christmas hero: balanced copy and jewelry ensemble; phone layout stays as-is. */
 @media (min-width:761px){
  #storePage .christmas-banner{
@@ -2474,6 +2484,8 @@ body.oy-cart-open{overflow:hidden!important}
 <main id="storePage">
 <section class="christmas-banner" id="christmasBanner" aria-label="OY Accessories — Collection de Noël">
   <span id="home" class="home-anchor" aria-hidden="true"></span>
+  <div class="oy-snowfall" aria-hidden="true"></div>
+  <div class="oy-santa-flight" aria-hidden="true">🦌 🛷 🎅</div>
   <div class="christmas-copy">
     <div class="christmas-kicker"><span>OY ACCESSORIES <i>✦</i> COLLECTION DE NOËL</span></div>
     <p class="christmas-eyebrow">L’ART D’OFFRIR, LE PLAISIR DE PORTER</p>

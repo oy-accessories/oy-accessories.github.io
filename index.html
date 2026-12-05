@@ -2306,6 +2306,22 @@ body.oy-cart-open{overflow:hidden!important}
   #cartOverlay .qty button{min-width:42px;min-height:42px}
 }
 </style>
+
+<style id="oy-independent-header-controls">
+/* Independent floating logo, cart and menu controls */
+.oy-independent-controls{display:contents}
+.oy-independent-logo,.oy-independent-cart,.oy-independent-menu{position:fixed!important;z-index:1200!important}
+.oy-independent-logo{top:22px;left:clamp(18px,4vw,54px);display:flex!important;align-items:center;justify-content:center;padding:7px;background:rgba(5,12,8,.78);border:1px solid rgba(211,174,104,.42);border-radius:16px;backdrop-filter:blur(12px)}
+.oy-independent-logo .header-brand-logo{width:112px;height:58px;object-fit:contain;border:0;border-radius:0}
+.oy-independent-cart{top:22px;right:clamp(18px,4vw,54px);display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px!important;border:1px solid #c69b4d!important;border-radius:28px!important;background:rgba(5,12,8,.82)!important;color:#f6e6c3!important;backdrop-filter:blur(12px);box-shadow:0 5px 22px #0003}
+.oy-independent-menu{top:84px;right:clamp(18px,4vw,54px);display:flex!important;align-items:center;justify-content:center;width:48px;height:48px;padding:12px!important;border:1px solid rgba(198,155,77,.8)!important;border-radius:50%!important;background:rgba(5,12,8,.84)!important;backdrop-filter:blur(12px)}
+@media(max-width:650px){
+ .oy-independent-logo{top:12px;left:12px;padding:5px;border-radius:12px}
+ .oy-independent-logo .header-brand-logo{width:84px;height:48px}
+ .oy-independent-cart{top:12px;right:68px;min-height:42px;padding:0 11px!important;font-size:10px!important;gap:6px}
+ .oy-independent-menu{top:10px;right:12px;width:44px;height:44px}
+}
+</style>
 </head>
 
 <body class="theme-noel">
@@ -2320,13 +2336,11 @@ body.oy-cart-open{overflow:hidden!important}
 
 
 
-<header class="oy-store-header oy-minimal-header">
-<a class="brand-logo-link" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
-<div class="header-actions">
-<button class="outline-btn nav-cart" id="openCart" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
-<button class="oy-menu-toggle" id="oyMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="oySideMenu"><span></span><span></span><span></span></button>
+<div class="oy-independent-controls" aria-label="Navigation OY Accessories">
+<a class="brand-logo-link oy-independent-logo" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
+<button class="outline-btn nav-cart oy-independent-cart" id="openCart" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
+<button class="oy-menu-toggle oy-independent-menu" id="oyMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="oySideMenu"><span></span><span></span><span></span></button>
 </div>
-</header>
 <div class="oy-menu-overlay" id="oyMenuOverlay"></div>
 <aside class="oy-side-menu" id="oySideMenu" aria-label="Menu principal" aria-hidden="true">
 <div class="oy-side-menu-head"><img src="/oy-logo.svg" alt="OY Accessories"><button type="button" id="oyMenuClose" aria-label="Fermer le menu">×</button></div>

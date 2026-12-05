@@ -1269,6 +1269,15 @@ footer a:hover{color:#e5c17d}
 }
 
 
+
+/* OY CHRISTMAS FEATURE ART — large Santa with a generous stack of gifts */
+#storePage .oy-santa-flight{display:none!important}
+#storePage .christmas-art{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;max-width:650px;justify-self:end;align-self:center;filter:drop-shadow(0 18px 26px #0008);animation:oyGiftFloat 4s ease-in-out infinite}
+#storePage .christmas-art svg{display:block;width:100%;height:auto;max-height:500px;overflow:visible}
+#storePage .christmas-copy h1:before{display:none!important}
+@keyframes oyGiftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){#storePage .christmas-art{width:min(100%,430px);max-width:430px;margin:12px auto 0;justify-self:center}#storePage .christmas-art svg{max-height:350px}}
+@media(prefers-reduced-motion:reduce){#storePage .christmas-art{animation:none}}
 /* OY Christmas motion: gentle snowfall, gold glimmers and Santa's flight */
 #storePage .christmas-banner{overflow:hidden}
 #storePage .oy-snowfall{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.72;background-image:radial-gradient(2px 2px at 18px 34px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 74px 118px,#fff8e8 98%,transparent),radial-gradient(2px 2px at 142px 62px,#e8d19a 98%,transparent),radial-gradient(1px 1px at 205px 160px,#fff 98%,transparent);background-size:240px 210px;background-repeat:repeat;animation:oySnowFall 13s linear infinite}
@@ -2485,7 +2494,6 @@ body.oy-cart-open{overflow:hidden!important}
 <section class="christmas-banner" id="christmasBanner" aria-label="OY Accessories — Collection de Noël">
   <span id="home" class="home-anchor" aria-hidden="true"></span>
   <div class="oy-snowfall" aria-hidden="true"></div>
-  <div class="oy-santa-flight" aria-hidden="true"><span>🦌</span><span>🛷</span><span>🎅</span></div>
   <div class="christmas-copy">
     <div class="christmas-kicker"><span>OY ACCESSORIES <i>✦</i> COLLECTION DE NOËL</span></div>
     <p class="christmas-eyebrow">L’ART D’OFFRIR, LE PLAISIR DE PORTER</p>
@@ -2495,11 +2503,49 @@ body.oy-cart-open{overflow:hidden!important}
     <div id="christmasCountdown" aria-hidden="true" style="display:none"><strong id="bfDays">00</strong><strong id="bfHours">00</strong><strong id="bfMinutes">00</strong><strong id="bfSeconds">00</strong></div>
     <div class="hero-assurances"><span>✧ Acier inoxydable</span><span>✧ Livraison partout au Maroc</span><span>✧ Paiement à la livraison</span></div>
   </div>
-  <div class="christmas-decoration" aria-hidden="true">
-    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-    <div class="hero-medallion"><span>OY</span><small>ACCESSORIES</small></div>
-    <i class="hero-star star-one">✦</i><i class="hero-star star-two">✧</i><i class="hero-star star-three">✦</i>
-  </div>
+  <div class="christmas-art" aria-hidden="true">
+<svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="oySantaRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef5148"/><stop offset="1" stop-color="#9f1724"/></linearGradient>
+<linearGradient id="oyGiftGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6a2"/><stop offset="1" stop-color="#bd8737"/></linearGradient>
+<linearGradient id="oyGiftGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#367d52"/><stop offset="1" stop-color="#123b29"/></linearGradient>
+<linearGradient id="oyGiftRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d94a43"/><stop offset="1" stop-color="#8f1c28"/></linearGradient>
+<radialGradient id="oyGlow"><stop stop-color="#f4d48e" stop-opacity=".42"/><stop offset="1" stop-color="#f4d48e" stop-opacity="0"/></radialGradient>
+<filter id="oySoftShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="350" cy="440" rx="220" ry="30" fill="#020b06" opacity=".45" filter="url(#oySoftShadow)"/>
+<circle cx="355" cy="235" r="220" fill="url(#oyGlow)"/>
+<g fill="#f4d994" opacity=".95"><path d="M120 105l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M520 145l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="500" cy="75" r="4"/><circle cx="160" cy="245" r="3"/><circle cx="555" cy="280" r="3"/></g>
+<!-- Oversized Santa -->
+<path d="M260 154Q275 55 365 62Q420 66 444 133Q382 119 318 170Z" fill="url(#oySantaRed)" stroke="#8f1b25" stroke-width="5"/>
+<path d="M255 151Q346 115 447 136Q467 143 458 164Q450 184 426 177Q337 151 264 180Q240 178 242 161Q244 153 255 151Z" fill="#fff4df"/>
+<circle cx="448" cy="72" r="25" fill="#fff5e6" stroke="#e5d9c6" stroke-width="4"/>
+<ellipse cx="350" cy="203" rx="89" ry="91" fill="#f2bd91"/>
+<path d="M275 213Q275 160 350 157Q423 157 429 216Q423 300 350 327Q278 299 275 213Z" fill="#fff8eb"/>
+<ellipse cx="318" cy="201" rx="8" ry="11" fill="#38271d"/><ellipse cx="382" cy="201" rx="8" ry="11" fill="#38271d"/>
+<path d="M336 226Q350 236 364 226" fill="none" stroke="#9d4e3d" stroke-width="5" stroke-linecap="round"/>
+<path d="M301 245Q350 270 400 245Q391 303 350 310Q310 294 301 245Z" fill="#fff"/>
+<path d="M318 251Q350 269 382 251" fill="none" stroke="#d9c9b8" stroke-width="3"/>
+<path d="M250 335Q270 291 318 286L350 316L383 286Q432 296 458 344L475 428H227Z" fill="url(#oySantaRed)" stroke="#8f1b25" stroke-width="6"/>
+<path d="M318 286L350 316L383 286L371 428H329Z" fill="#fff5e8"/>
+<path d="M244 339Q350 360 464 339L472 365Q350 391 236 365Z" fill="#fff4e4"/>
+<rect x="337" y="367" width="27" height="28" rx="5" fill="#e7bd67" stroke="#8b642e" stroke-width="3"/>
+<path d="M236 428H470" stroke="#fff0db" stroke-width="19" stroke-linecap="round"/>
+<path d="M264 325Q220 337 206 382L243 402Q268 373 296 365" fill="none" stroke="#c72d36" stroke-width="38" stroke-linecap="round"/>
+<path d="M205 381Q187 389 194 409Q207 426 226 410L244 395" fill="none" stroke="#fff4e5" stroke-width="22" stroke-linecap="round"/>
+<path d="M435 326Q477 345 487 389L449 407Q431 378 405 366" fill="none" stroke="#c72d36" stroke-width="38" stroke-linecap="round"/>
+<path d="M487 389Q507 399 496 418Q480 434 462 415L448 399" fill="none" stroke="#fff4e5" stroke-width="22" stroke-linecap="round"/>
+<!-- A generous stack of wrapped gifts -->
+<g stroke="#e8c77f" stroke-width="3">
+<path d="M102 333H255V442H102Z" fill="url(#oyGiftGreen)"/><path d="M165 333V442M102 368H255" fill="none" stroke="#e6bd69" stroke-width="13"/>
+<path d="M88 320Q110 285 143 320Q174 280 205 320Q184 345 146 336Q109 346 88 320Z" fill="#d9ad60"/>
+<path d="M390 347H558V450H390Z" fill="url(#oyGiftGold)"/><path d="M461 347V450M390 381H558" fill="none" stroke="#9e2630" stroke-width="13"/>
+<path d="M435 341Q408 302 446 306Q464 308 468 339Q486 299 510 311Q534 327 477 350Z" fill="#a92632"/>
+<path d="M215 388H330V462H215Z" fill="url(#oyGiftRed)"/><path d="M262 388V462M215 414H330" fill="none" stroke="#f1d38e" stroke-width="10"/>
+<path d="M245 386Q225 360 249 358Q269 358 272 386Q286 355 306 363Q325 376 280 394Z" fill="#e9c477"/>
+</g>
+<g fill="#fff1d2" opacity=".85"><circle cx="125" cy="355" r="4"/><circle cx="532" cy="414" r="4"/><circle cx="292" cy="435" r="3"/></g>
+</svg></div>
   <div class="hero-bottom-line"><span>TIMELESS DETAILS</span><span>EST. OY ACCESSORIES</span><span>MODERN ELEGANCE</span></div>
 </section>
 

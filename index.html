@@ -2308,18 +2308,45 @@ body.oy-cart-open{overflow:hidden!important}
 </style>
 
 <style id="oy-independent-header-controls">
-/* Independent floating logo, cart and menu controls */
-.oy-independent-controls{display:contents}
-.oy-independent-logo,.oy-independent-cart,.oy-independent-menu{position:fixed!important;z-index:1200!important}
-.oy-independent-logo{top:22px;left:clamp(18px,4vw,54px);display:flex!important;align-items:center;justify-content:center;padding:7px;background:rgba(5,12,8,.78);border:1px solid rgba(211,174,104,.42);border-radius:16px;backdrop-filter:blur(12px)}
-.oy-independent-logo .header-brand-logo{width:112px;height:58px;object-fit:contain;border:0;border-radius:0}
-.oy-independent-cart{top:22px;right:clamp(18px,4vw,54px);display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px!important;border:1px solid #c69b4d!important;border-radius:28px!important;background:rgba(5,12,8,.82)!important;color:#f6e6c3!important;backdrop-filter:blur(12px);box-shadow:0 5px 22px #0003}
-.oy-independent-menu{top:84px;right:clamp(18px,4vw,54px);display:flex!important;align-items:center;justify-content:center;width:48px;height:48px;padding:12px!important;border:1px solid rgba(198,155,77,.8)!important;border-radius:50%!important;background:rgba(5,12,8,.84)!important;backdrop-filter:blur(12px)}
+/* Unified sticky header: logo, cart and menu stay together while scrolling */
+.oy-sticky-header{
+ position:sticky!important;top:0;z-index:1200;width:100%;
+ min-height:82px;padding:10px clamp(18px,5vw,64px)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:18px;
+ background:rgba(7,27,19,.97)!important;
+ border-bottom:1px solid #c6a45f!important;
+ box-shadow:0 5px 22px rgba(0,0,0,.16);
+ backdrop-filter:blur(14px);
+}
+.oy-sticky-header .oy-header-logo{display:flex;align-items:center;flex:0 1 auto;min-width:0}
+.oy-sticky-header .header-brand-logo{display:block;width:118px;height:58px;object-fit:contain}
+.oy-sticky-header .oy-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto}
+.oy-sticky-header .oy-header-cart{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+ min-height:44px;padding:0 17px!important;border:1px solid #c69b4d!important;
+ border-radius:24px!important;background:transparent!important;color:#f6e6c3!important;
+ font-size:11px;letter-spacing:1px;white-space:nowrap;
+}
+.oy-sticky-header .oy-header-cart svg{width:19px;height:19px}
+.oy-sticky-header .oy-menu-toggle{
+ width:44px;height:44px;flex:0 0 44px;border:1px solid #c69b4d!important;
+ border-radius:50%!important;background:transparent!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.oy-sticky-header .oy-menu-toggle span{display:block;width:18px;height:1.5px;background:#e5d2a4}
 @media(max-width:650px){
- .oy-independent-logo{top:12px;left:12px;padding:5px;border-radius:12px}
- .oy-independent-logo .header-brand-logo{width:84px;height:48px}
- .oy-independent-cart{top:12px;right:68px;min-height:42px;padding:0 11px!important;font-size:10px!important;gap:6px}
- .oy-independent-menu{top:10px;right:12px;width:44px;height:44px}
+ .oy-sticky-header{min-height:66px;padding:7px 13px!important;gap:8px}
+ .oy-sticky-header .header-brand-logo{width:88px;height:48px}
+ .oy-sticky-header .oy-header-actions{gap:8px}
+ .oy-sticky-header .oy-header-cart{min-height:40px;padding:0 10px!important;font-size:9px;gap:5px}
+ .oy-sticky-header .oy-header-cart svg{width:17px;height:17px}
+ .oy-sticky-header .oy-menu-toggle{width:40px;height:40px;flex-basis:40px}
+}
+@media(max-width:360px){
+ .oy-sticky-header{padding-left:9px!important;padding-right:9px!important}
+ .oy-sticky-header .header-brand-logo{width:76px}
+ .oy-sticky-header .oy-header-cart{padding:0 8px!important;font-size:8px}
 }
 </style>
 
@@ -2346,11 +2373,13 @@ body.oy-cart-open{overflow:hidden!important}
 
 
 
-<div class="oy-independent-controls" aria-label="Navigation OY Accessories">
-<a class="brand-logo-link oy-independent-logo" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
-<button class="outline-btn nav-cart oy-independent-cart" id="openCart" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
-<button class="oy-menu-toggle oy-independent-menu" id="oyMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="oySideMenu"><span></span><span></span><span></span></button>
+<header class="oy-sticky-header" aria-label="En-tête OY Accessories">
+<a class="brand-logo-link oy-header-logo" href="#home" aria-label="OY Accessories"><img class="brand-logo header-brand-logo" src="/oy-logo.svg" alt="OY Accessories"></a>
+<div class="oy-header-actions">
+<button class="outline-btn nav-cart oy-header-cart" id="openCart" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PANIER (<span id="cartCount">0</span>)</button>
+<button class="oy-menu-toggle" id="oyMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="oySideMenu"><span></span><span></span><span></span></button>
 </div>
+</header>
 <div class="oy-menu-overlay" id="oyMenuOverlay"></div>
 <aside class="oy-side-menu" id="oySideMenu" aria-label="Menu principal" aria-hidden="true">
 <div class="oy-side-menu-head"><img src="/oy-logo.svg" alt="OY Accessories"><button type="button" id="oyMenuClose" aria-label="Fermer le menu">×</button></div>

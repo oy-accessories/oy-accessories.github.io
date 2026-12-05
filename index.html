@@ -3362,7 +3362,7 @@ if (!silent) container.innerHTML = '<div class="loading">Loading products...</di
 
 try {
 const {data,error} = await db.from("products")
-.select("id,name,slug,description,price,promo_discount,image_url,image_urls,category,stock,is_active")
+.select("id,name,slug,description,price,image_url,image_urls,category,stock,is_active")
 .eq("is_active",true)
 .order("created_at",{ascending:false});
 
@@ -4854,7 +4854,7 @@ const dict={
 "Search reference, customer, phone or city...":"ابحث برقم الطلب أو اسم العميل أو الهاتف أو المدينة...",
 "All statuses":"جميع الحالات","Pending":"قيد الانتظار","Confirmed":"تم التأكيد","Shipped":"تم الشحن","Delivered":"تم التسليم","Cancelled":"ملغى",
 "Reference":"رقم الطلب","Products":"المنتجات","Customer":"العميل","Phone":"الهاتف","Subtotal / Delivery / Total":"المجموع الفرعي / التوصيل / الإجمالي","Date":"التاريخ","Status":"الحالة","Update":"تحديث",
-"Add New Product":"إضافة منتج جديد","Product name (French)":"اسم المنتج (بالفرنسية)","Prix avant remise (DH)":"الثمن قبل التخفيض (درهم)","Prix après remise (DH)":"الثمن بعد التخفيض (درهم)","Prix de vente (DH)":"سعر البيع (درهم)","Coût d'achat (DH)":"تكلفة الشراء (درهم)","Stock quantity":"كمية المخزون","Category (French)":"الفئة (بالفرنسية)",
+"Add New Product":"إضافة منتج جديد","Product name (French)":"اسم المنتج (بالفرنسية)","Prix de vente (DH)":"سعر البيع (درهم)","Coût d'achat (DH)":"تكلفة الشراء (درهم)","Stock quantity":"كمية المخزون","Category (French)":"الفئة (بالفرنسية)",
 "Product Images (Maximum 5)":"صور المنتج (بحد أقصى 5)","GENERATE WITH AI":"إنشاء بالذكاء الاصطناعي","SAVE AS DRAFT":"حفظ كمسودة","CANCEL":"إلغاء","Products & Stock":"المنتجات والمخزون",
 "Your Cart":"سلة المشتريات","Subtotal":"المجموع الفرعي","Delivery fee":"رسوم التوصيل","Total":"الإجمالي","Delivery Details":"معلومات التوصيل",
 "First name":"الاسم الشخصي","Last name":"اسم العائلة","Choose your delivery location":"اختروا مكان التوصيل","Autre ville":"مدينة أخرى",
@@ -4892,7 +4892,7 @@ const frDict={
 "Search reference, customer, phone or city...":"Rechercher une référence, un client, un téléphone ou une ville...",
 "All statuses":"Tous les statuts","Pending":"En attente","Confirmed":"Confirmée","Shipped":"Expédiée","Delivered":"Livrée","Cancelled":"Annulée",
 "Reference":"Référence","Products":"Produits","Customer":"Client","Phone":"Téléphone","Subtotal / Delivery / Total":"Sous-total / Livraison / Total","Date":"Date","Status":"Statut","Update":"Mettre à jour",
-"Add New Product":"Ajouter un produit","Product name (French)":"Nom du produit (français)","Prix avant remise (DH)":"Prix avant remise (DH)","Prix après remise (DH)":"Prix après remise (DH)","Stock quantity":"Quantité en stock","Category (French)":"Catégorie (français)",
+"Add New Product":"Ajouter un produit","Product name (French)":"Nom du produit (français)","Stock quantity":"Quantité en stock","Category (French)":"Catégorie (français)",
 "Product Images (Maximum 5)":"Images du produit (maximum 5)","GENERATE WITH AI":"GÉNÉRER AVEC L'IA","SAVE AS DRAFT":"ENREGISTRER EN BROUILLON",
 "Products & Stock":"Produits et stock","Your Cart":"Votre panier","Subtotal":"Sous-total","Delivery fee":"Frais de livraison","Total":"Total","Delivery Details":"Informations de livraison",
 "First name":"Prénom","Last name":"Nom","Choose your delivery location":"Choisissez votre lieu de livraison","Autre ville":"Autre ville",

@@ -3013,8 +3013,8 @@ let detailImageIndex = 0;
 const money = n => `${Number(n || 0).toFixed(2)} DH`;
 const CHRISTMAS_END = new Date("2026-12-25T23:59:59+01:00");
 function christmasActive(){return Date.now()<CHRISTMAS_END.getTime();}
-function getProductPrice(p){const base=Number(p?.price)||0,d=Number(p?.promo_discount)||0;return christmasActive()&&d>0?Math.round((base*(1-d/100)+Number.EPSILON)*100)/100:base;}
-function productPriceMarkup(p){const base=Number(p.price)||0,sale=getProductPrice(p),d=Number(p.promo_discount)||0;if(!christmasActive()||d<=0||sale>=base)return `<div class="price">${money(base)}</div>`;return `<div class="price"><span class="price-old">${money(base)}</span><span class="price-sale">${money(sale)}</span><span class="product-promo-badge">-${d}% OFFRE DE NOËL</span><small class="price-saving">Vous économisez ${money(base-sale)}</small></div>`;}
+function getProductPrice(p){return Number(p?.price)||0;}
+function productPriceMarkup(p){return `<div class="price">${money(Number(p?.price)||0)}</div>`;}
 function updateChristmasCountdown(){const el=document.getElementById("christmasCountdown");if(!el)return;const t=CHRISTMAS_END.getTime()-Date.now();if(t<=0){el.innerHTML='<p class="bf-ended">JOYEUX NOËL · MERCI POUR VOTRE CONFIANCE</p>';return;}const d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);document.getElementById("bfDays").textContent=String(d).padStart(2,"0");document.getElementById("bfHours").textContent=String(h).padStart(2,"0");document.getElementById("bfMinutes").textContent=String(m).padStart(2,"0");document.getElementById("bfSeconds").textContent=String(s).padStart(2,"0");}
 
 

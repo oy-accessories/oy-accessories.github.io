@@ -2769,8 +2769,10 @@ Monthly sales include delivery fees and exclude cancelled orders. Figures are ca
 <h3 id="productFormTitle">Add New Product</h3>
 <form id="productForm">
 <input name="name" placeholder="Product name (French)" required>
-<label for="productPrice"><strong>Prix de vente (DH)</strong></label>
-<input id="productPrice" name="price" type="number" min="0.01" step="0.01" placeholder="Ex. 100" required>
+<label for="productOriginalPrice"><strong>Prix avant promotion (DH)</strong></label>
+<input id="productOriginalPrice" name="original_price" type="number" min="0.01" step="0.01" placeholder="Ex. 250" required>
+<label for="productPrice"><strong>Prix après promotion (DH)</strong></label>
+<input id="productPrice" name="price" type="number" min="0.01" step="0.01" placeholder="Ex. 179" required>
 <input name="purchase_cost" type="number" min="0" step="0.01" placeholder="Coût d'achat (DH)" required>
 <input name="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input name="category" placeholder="Category (French)" required>
@@ -3011,7 +3013,7 @@ const money = n => `${Number(n || 0).toFixed(2)} DH`;
 const CHRISTMAS_END = new Date("2026-12-25T23:59:59+01:00");
 function christmasActive(){return Date.now()<CHRISTMAS_END.getTime();}
 function getProductPrice(p){return Number(p?.price)||0;}
-function productPriceMarkup(p){return `<div class="price">${money(Number(p?.price)||0)}</div>`;}
+function productPriceMarkup(p){const before=Number(p?.original_price)||0;const after=Number(p?.price)||0;return `<div class="price">${before>after?`<span class="price-old">${money(before)}</span><strong class="price-sale">${money(after)}</strong><span class="product-promo-badge">PROMO</span>`:money(after)}</div>`;}
 function updateChristmasCountdown(){const el=document.getElementById("christmasCountdown");if(!el)return;const t=CHRISTMAS_END.getTime()-Date.now();if(t<=0){el.innerHTML='<p class="bf-ended">JOYEUX NOËL · MERCI POUR VOTRE CONFIANCE</p>';return;}const d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);document.getElementById("bfDays").textContent=String(d).padStart(2,"0");document.getElementById("bfHours").textContent=String(h).padStart(2,"0");document.getElementById("bfMinutes").textContent=String(m).padStart(2,"0");document.getElementById("bfSeconds").textContent=String(s).padStart(2,"0");}
 
 
@@ -3362,7 +3364,7 @@ if (!silent) container.innerHTML = '<div class="loading">Loading products...</di
 
 try {
 const {data,error} = await db.from("products")
-.select("id,name,slug,description,price,image_url,image_urls,category,stock,is_active")
+.select("id,name,slug,description,price,original_price,image_url,image_urls,category,stock,is_active")
 .eq("is_active",true)
 .order("created_at",{ascending:false});
 
@@ -3370,7 +3372,7 @@ if (error) throw error;
 products = data || [];
 cart = cart.map(item => {
 const current = products.find(p => p.id === item.id);
-return current ? {...current,price:getProductPrice(current),basePrice:Number(current.price)||0,qty:Math.min(Number(item.qty)||1,Number(current.stock)||0)} : null;
+return current ? {...current,price:getProductPrice(current),basePrice:Number(current.original_price)||0,qty:Math.min(Number(item.qty)||1,Number(current.stock)||0)} : null;
 }).filter(item => item && item.qty > 0);
 
 saveCart();
@@ -3637,7 +3639,7 @@ alert("Not enough stock available.");
 return;
 }
 if (item) item.qty += requestedQty;
-else cart.push({...product,price:getProductPrice(product),basePrice:Number(product.price)||0,qty:requestedQty});
+else cart.push({...product,price:getProductPrice(product),basePrice:Number(product.original_price)||0,qty:requestedQty});
 saveCart();
 if (showCart) openCart();
 }
@@ -4314,7 +4316,7 @@ container.innerHTML = list.map(p => `
 <div style="flex:1;min-width:120px">
 <strong>${esc(p.name)}</strong>
 <div style="font-size:12px;color:#777">
-${money(p.price)} · Stock: ${Number(p.stock)} · ${productImages(p).length} photo(s) ·
+${Number(p.original_price)>Number(p.price)?`<span class="price-old">${money(p.original_price)}</span> <strong class="price-sale">${money(p.price)}</strong>`:money(p.price)} · Stock: ${Number(p.stock)} · ${productImages(p).length} photo(s) ·
 ${p.is_active ? "Published" : "Draft / Hidden"}
 </div>
 <span class="stock-pill ${Number(p.stock) <= 0 ? "stock-out" : Number(p.stock) <= 3 ? "stock-low" : "stock-ok"}">${Number(p.stock) <= 0 ? "OUT OF STOCK" : Number(p.stock) <= 3 ? "LOW STOCK" : "IN STOCK"}</span>
@@ -4542,6 +4544,7 @@ editingProductIsActive = !!p.is_active;
 
 const form = document.getElementById("productForm");
 form.elements.name.value = p.name || "";
+form.elements.original_price.value = p.original_price ?? p.price ?? "";
 form.elements.price.value = p.price ?? "";
 form.elements.purchase_cost.value = "";
 const costResult = await db.from("product_costs").select("purchase_cost").eq("product_id",id).maybeSingle();
@@ -4656,13 +4659,14 @@ const f = Object.fromEntries(new FormData(form).entries());
 
 const name = String(f.name || "").trim();
 const price = Number(f.price);
+const originalPrice = Number(f.original_price);
 const purchaseCost = Number(f.purchase_cost);
 const stock = Number(f.stock);
 const category = String(f.category || "").trim();
 const description = String(f.description || "").trim();
 
-if (!name || !category || !Number.isFinite(price) || price <= 0 || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
-showMessage(msg,"Please check the product details.","error");
+if (!name || !category || !Number.isFinite(price) || price <= 0 || !Number.isFinite(originalPrice) || originalPrice < price || !Number.isFinite(purchaseCost) || purchaseCost < 0 || !Number.isInteger(stock) || stock < 0) {
+showMessage(msg,"Please check the product details. The before-promotion price must be equal to or higher than the final price.","error");
 return;
 }
 if (!isEditing && !files.length) {
@@ -4695,7 +4699,7 @@ const imageUrl = imageUrls[0];
 const slug = name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
 .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-const record = {name,slug,price,stock,category,image_url:imageUrl,image_urls:imageUrls,description};
+const record = {name,slug,price,original_price:originalPrice,stock,category,image_url:imageUrl,image_urls:imageUrls,description};
 let result;
 let savedProductId = productIdBeingEdited;
 

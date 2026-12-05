@@ -2322,6 +2322,16 @@ body.oy-cart-open{overflow:hidden!important}
  .oy-independent-menu{top:10px;right:12px;width:44px;height:44px}
 }
 </style>
+
+<style id="oy-menu-category-styles">
+/* Categories live inside the side menu, not in the storefront */
+#shop .categories{display:none!important}
+.oy-menu-categories{margin:24px 0 18px;padding-top:18px;border-top:1px solid rgba(198,155,77,.28)}
+.oy-menu-category-list{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.oy-menu-category{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid transparent;border-radius:10px;color:#eee5d5;text-decoration:none;font-size:13px;letter-spacing:.5px;transition:background .2s,border-color .2s,color .2s}
+.oy-menu-category:hover,.oy-menu-category.active{background:rgba(198,155,77,.13);border-color:rgba(198,155,77,.45);color:#f0ce8b}
+.oy-menu-category-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid rgba(198,155,77,.4);border-radius:50%;color:#d8b36e;font-size:14px;flex:0 0 25px}
+</style>
 </head>
 
 <body class="theme-noel">
@@ -2351,6 +2361,10 @@ body.oy-cart-open{overflow:hidden!important}
 <a href="#track"><span>03</span>SUIVRE MA COMMANDE</a>
 <a href="#account"><span>04</span>MON COMPTE</a>
 </nav>
+<div class="oy-menu-categories">
+<p class="oy-side-menu-label">CATÉGORIES</p>
+<div id="oyMenuCategories" class="oy-menu-category-list"></div>
+</div>
 <div class="oy-side-menu-bottom"><span>OY ACCESSORIES</span><button class="language-toggle nav-language" type="button">العربية <span aria-hidden="true">◎</span></button></div>
 </aside>
 <main id="storePage">
@@ -2374,7 +2388,6 @@ body.oy-cart-open{overflow:hidden!important}
 </section>
 
 <section class="section" id="shop">
-<div class="categories" id="categories"></div>
 <div class="products" id="products">
 <div class="loading">Loading products...</div>
 </div>
@@ -3277,25 +3290,24 @@ function renderCategories() {
 const categories = ["All",...new Set(products.map(p => p.category).filter(Boolean))];
 if (!categories.includes(activeCategory)) activeCategory = "All";
 const labels = {
-"All":"Tous","Bracelets":"Bracelets","Bagues":"Bagues","Bijoux":"Bijoux",
+"All":"Tous les produits","Bracelets":"Bracelets","Bagues":"Bagues","Bijoux":"Bijoux",
 "Jewelry":"Bijoux","Boucles d'oreilles":"Boucles d’oreilles",
 "Montres":"Montres","Watches":"Montres","Coffret":"Coffret","Gift Set":"Coffret"
 };
 const symbols = {"All":"▦","Bracelets":"◇","Bagues":"◯","Bijoux":"✧","Jewelry":"✧","Boucles d'oreilles":"❖","Montres":"◷","Watches":"◷","Coffret":"▣","Gift Set":"▣"};
-document.getElementById("categories").innerHTML = categories.map(c => {
- const match = products.find(p => String(p.category||"").toLowerCase() === String(c).toLowerCase());
- const image = c === "All" ? "" : (match ? productImages(match)[0] : "");
- return `<button class="chip ${c === activeCategory ? "active" : ""}" data-category="${esc(c)}">
-   ${image ? `<img class="category-photo" src="${esc(image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<span class="category-symbol" aria-hidden="true">${symbols[c]||"✧"}</span>`}
-   <span class="category-label">${esc(labels[c]||c)}</span>
- </button>`;
-}).join("");
-document.querySelectorAll("[data-category]").forEach(button => {
- button.onclick = () => {
-  activeCategory = button.dataset.category;
+const menuCategories = document.getElementById("oyMenuCategories");
+if (!menuCategories) return;
+menuCategories.innerHTML = categories.map(c => `
+ <a class="oy-menu-category ${c === activeCategory ? "active" : ""}" href="#products" data-category="${esc(c)}">
+  <span class="oy-menu-category-icon" aria-hidden="true">${symbols[c]||"✧"}</span>
+  <span>${esc(labels[c]||c)}</span>
+ </a>`).join("");
+menuCategories.querySelectorAll("[data-category]").forEach(link => {
+ link.addEventListener("click", () => {
+  activeCategory = link.dataset.category;
   renderCategories();
   renderProducts();
- };
+ });
 });
 }
 

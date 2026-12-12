@@ -4,7 +4,7 @@ const id=document.body.dataset.productId||new URLSearchParams(location.search).g
 const money=v=>new Intl.NumberFormat("fr-MA",{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(Number(v||0));
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ATTR_KEY="oy-attribution-v1";
-let language="fr",currentProduct=null;
+let language="fr",currentProduct=null,viewContentQueued=false;
 try{language=localStorage.getItem("oy-language")==="ar"?"ar":"fr"}catch{}
 (function captureLandingAttribution(){
  const q=new URLSearchParams(location.search),keys=["utm_source","utm_medium","utm_campaign","utm_content","fbclid"];
@@ -50,7 +50,7 @@ function render(p){
  const back=document.querySelector(".header>a:last-of-type");if(back)back.textContent=t("Retour à la boutique","العودة إلى المتجر");
  const back2=document.querySelector(".back");if(back2)back2.textContent=t("← Retour à la collection","العودة إلى المجموعة ←");
  const payload={content_ids:[String(p.id)],content_name:p.name,content_type:"product",value:price,currency:"MAD"};
- if(window.oySetPendingViewContent)window.oySetPendingViewContent(payload);
+ if(!viewContentQueued){if(window.oySetPendingViewContent)window.oySetPendingViewContent(payload);viewContentQueued=true;}
  document.title=p.name+" | OY Accessories";
  const description=getDescription(p),image=imgs[0]||"https://oy-accessories.github.io/oy-hero.png";
  setMeta("og:title",p.name+" | OY Accessories");setMeta("og:description",String(description).slice(0,260));setMeta("og:image",image);setMeta("og:url",location.href);

@@ -1,6 +1,13 @@
 (function(){
 const URL="https://ibmcpnlsejnyigqthpsh.supabase.co",KEY="sb_publishable_oD9x4FvatYYmxXW_Q4G9w_JgKYzSRm",WA="212660120463";
 const id=document.body.dataset.productId||new URLSearchParams(location.search).get("id"),root=document.getElementById("product-root");
+const ATTR_KEY="oy-attribution-v1";
+(function captureLandingAttribution(){
+ const q=new URLSearchParams(location.search),keys=["utm_source","utm_medium","utm_campaign","utm_content","fbclid"];
+ let saved={};try{saved=JSON.parse(localStorage.getItem(ATTR_KEY)||"{}")||{}}catch{}
+ let changed=false;keys.forEach(k=>{const v=q.get(k);if(v){saved[k]=v.slice(0,500);changed=true;}});
+ if(changed){saved.captured_at=new Date().toISOString();try{localStorage.setItem(ATTR_KEY,JSON.stringify(saved))}catch{}}
+})();
 const money=v=>new Intl.NumberFormat("fr-MA",{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(Number(v||0));
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function track(n,p){window.oyTrackMeta?.(n,p)}

@@ -1,4 +1,10 @@
 const META_PIXEL_ID = "REMPLACER_PAR_MON_ID";
+(function captureOYCampaign(){
+ const key="oy-attribution-v1",params=new URLSearchParams(location.search),keys=["utm_source","utm_medium","utm_campaign","utm_content","fbclid"];
+ let data={};try{data=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+ let changed=false;keys.forEach(k=>{const v=params.get(k);if(v){data[k]=v.slice(0,500);changed=true}});
+ if(changed){data.captured_at=new Date().toISOString();try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+})();
 (function(){
  const KEY="oy-marketing-consent-v1";let initialized=false,pendingView=null;
  const consent=()=>{try{return localStorage.getItem(KEY)==="accepted"}catch{return false}};

@@ -4214,6 +4214,74 @@ document.getElementById("reviewForm").addEventListener("submit",async e=>{
 document.getElementById("cancelReviewEdit").addEventListener("click",resetReviewForm);
 document.getElementById("reviewAdminFilter")?.addEventListener("change",loadAdminReviews);
 
+// CUSTOMER REVIEW REQUEST LINKS
+let customerReviewOrder=null, customerReviewSelectedProduct="";
+function customerReviewMessage(message,type){
+ const el=document.getElementById("customerReviewMessage");
+ if(el){el.textContent=message;el.className="message "+(type||"");}
+}
+function renderCustomerReviewForm(){
+ const host=document.getElementById("customerReviewContent");
+ if(!host||!customerReviewOrder)return;
+ const items=customerReviewOrder.items||[];
+ if(!items.length){host.innerHTML="<h1>Votre avis compte</h1><p>Aucun produit éligible n’a été trouvé dans cette commande.</p>";return;}
+ const reviewed=new Set((customerReviewOrder.reviewed_product_ids||[]).map(String));
+ const available=items.filter(x=>!reviewed.has(String(x.product_id)));
+ const selected=items.find(x=>String(x.product_id)===customerReviewSelectedProduct)||available[0]||items[0];
+ customerReviewSelectedProduct=String(selected.product_id);
+ const options=items.map(x=>'<option value="'+esc(x.product_id)+'" '+(String(x.product_id)===customerReviewSelectedProduct?"selected":"")+(reviewed.has(String(x.product_id))?" disabled":"")+'>'+esc(x.product_name)+' × '+Number(x.quantity||1)+(reviewed.has(String(x.product_id))?" — Avis déjà envoyé":"")+'</option>').join("");
+ const already=reviewed.has(customerReviewSelectedProduct);
+ host.innerHTML='<p style="letter-spacing:2px;color:#a48650;font-size:11px;font-weight:bold">OY ACCESSORIES · VOTRE EXPÉRIENCE</p><h1>Merci pour votre commande 💛</h1><p>Partagez votre avis sur le produit acheté. Votre avis sera vérifié puis soumis à validation avant publication.</p><div class="customer-review-product"><div><small>Commande</small><br><strong>'+esc(customerReviewOrder.reference)+'</strong></div><div><small>Produit</small><br><strong>'+esc(selected.product_name)+'</strong></div></div>'+(items.length>1?'<label for="customerReviewProduct"><strong>Choisissez le produit à noter</strong></label><select id="customerReviewProduct">'+options+'</select>':"")+(already?'<div class="customer-review-state success">✓ Votre avis pour ce produit a déjà été envoyé. Merci beaucoup !</div>':'<form id="customerReviewForm"><label><strong>Prénom</strong></label><input name="customer_name" maxlength="120" required value="'+esc(customerReviewOrder.first_name||"")+'" placeholder="Votre prénom"><label><strong>Ville</strong></label><input name="city" maxlength="100" required value="'+esc(customerReviewOrder.city||"")+'" placeholder="Votre ville"><label><strong>Votre note</strong></label><div class="customer-review-stars" role="group" aria-label="Note de 1 à 5">'+[1,2,3,4,5].map(n=>'<button type="button" data-customer-star="'+n+'" class="'+(n===5?"active":"")+'" aria-label="'+n+' étoiles">★</button>').join("")+'</div><input type="hidden" name="rating" value="5"><label><strong>Votre commentaire</strong></label><textarea name="comment" rows="5" maxlength="2000" required placeholder="Racontez-nous votre expérience..."></textarea><label><strong>Photo (facultative)</strong></label><input name="photo" id="customerReviewPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small class="ai-note">JPG, PNG ou WEBP · 5 Mo maximum</small><button class="gold-btn customer-review-submit" type="submit">ENVOYER MON AVIS</button></form>')+'<div id="customerReviewMessage" class="message" role="status"></div><p style="font-size:12px;margin-top:16px">Chaque avis est contrôlé avant d’être affiché sur notre boutique.</p>';
+ const select=document.getElementById("customerReviewProduct");
+ if(select)select.onchange=()=>{customerReviewSelectedProduct=select.value;renderCustomerReviewForm();};
+ host.querySelectorAll("[data-customer-star]").forEach(btn=>btn.onclick=()=>{
+  const rating=Number(btn.dataset.customerStar);
+  host.querySelector('[name="rating"]').value=String(rating);
+  host.querySelectorAll("[data-customer-star]").forEach(star=>star.classList.toggle("active",Number(star.dataset.customerStar)<=rating));
+ });
+ const form=document.getElementById("customerReviewForm");
+ if(form)form.onsubmit=async event=>{
+  event.preventDefault();
+  const button=form.querySelector('button[type="submit"]');button.disabled=true;
+  customerReviewMessage("Envoi de votre avis...");
+  try{
+   const values=Object.fromEntries(new FormData(form).entries());
+   let photoPath=null;
+   const file=document.getElementById("customerReviewPhoto").files[0];
+   if(file){
+    if(file.size>5*1024*1024)throw new Error("La photo doit faire 5 Mo maximum.");
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format accepté : JPG, PNG ou WEBP.");
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    photoPath="customer-reviews/"+crypto.randomUUID()+"."+ext;
+    const uploaded=await db.storage.from("review-photos").upload(photoPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+    if(uploaded.error)throw uploaded.error;
+   }
+   const result=await db.rpc("submit_customer_review",{
+    p_reference:customerReviewOrder.reference,p_product_id:customerReviewSelectedProduct,
+    p_customer_name:String(values.customer_name||"").trim(),p_city:String(values.city||"").trim(),
+    p_rating:Number(values.rating),p_comment:String(values.comment||"").trim(),p_photo_path:photoPath
+   });
+   if(result.error)throw result.error;
+   if(!result.data||!result.data.success)throw new Error("Impossible d’enregistrer votre avis.");
+   customerReviewOrder.reviewed_product_ids=[...(customerReviewOrder.reviewed_product_ids||[]),customerReviewSelectedProduct];
+   renderCustomerReviewForm();
+   customerReviewMessage("Merci 💛 Votre avis a bien été envoyé et sera publié après validation.","success");
+  }catch(error){customerReviewMessage(error.message||"Une erreur est survenue. Réessayez.","error");button.disabled=false;}
+ };
+}
+async function loadCustomerReviewRequest(reference){
+ const host=document.getElementById("customerReviewContent");if(!host)return;
+ customerReviewOrder=null;customerReviewSelectedProduct="";
+ host.innerHTML="<p>Vérification de votre commande...</p>";
+ try{
+  if(!reference||reference.length>80)throw new Error("Lien d’avis invalide.");
+  const result=await db.rpc("get_review_order",{p_reference:reference});
+  if(result.error)throw result.error;
+  if(!result.data||!result.data.reference)throw new Error("Commande introuvable. Vérifiez le lien reçu par WhatsApp.");
+  customerReviewOrder=result.data;renderCustomerReviewForm();
+ }catch(error){host.innerHTML='<div class="customer-review-state"><h1>Impossible de charger votre commande</h1><p>'+esc(error.message||"Réessayez plus tard.")+'</p></div>';}
+}
+
 async function checkExistingSession() {
 const {data} = await db.auth.getUser();
 if (data.user && data.user.id === ADMIN_USER_ID) location.hash = "#dashboard";
@@ -5292,7 +5360,20 @@ const dict={
 "Brouillon":"مسودة",
 "Modifier":"تعديل",
 "Dépublier":"إلغاء النشر",
-"Supprimer":"حذف"
+"Supprimer":"حذف",
+"Merci pour votre commande 💛":"شكراً على طلبكم 💛",
+"Partagez votre avis sur le produit acheté. Votre avis sera vérifié puis soumis à validation avant publication.":"شاركونا رأيكم في المنتج الذي اشتريتموه. سيتم التحقق من التقييم ومراجعته قبل نشره.",
+"Commande":"الطلب","Produit":"المنتج","Choisissez le produit à noter":"اختاروا المنتج لتقييمه",
+"Votre avis pour ce produit a déjà été envoyé. Merci beaucoup !":"لقد أرسلتم تقييمكم لهذا المنتج من قبل. شكراً جزيلاً!",
+"Prénom":"الاسم الشخصي","Votre prénom":"اسمكم الشخصي","Votre ville":"مدينتكم",
+"Votre note":"تقييمكم","Votre commentaire":"تعليقكم","Racontez-nous votre expérience...":"شاركونا تجربتكم...",
+"Photo (facultative)":"صورة (اختيارية)","ENVOYER MON AVIS":"إرسال تقييمي",
+"Chaque avis est contrôlé avant d’être affiché sur notre boutique.":"تتم مراجعة كل تقييم قبل عرضه في متجرنا.",
+"Envoi de votre avis...":"جارٍ إرسال تقييمكم...","Merci 💛 Votre avis a bien été envoyé et sera publié après validation.":"شكراً 💛 تم إرسال تقييمكم بنجاح وسيتم نشره بعد المراجعة.",
+"En attente":"قيد الانتظار","Tous les avis":"جميع التقييمات","Publiés":"المنشورة",
+"Envoyé par la cliente":"أرسلته العميلة","Ajouté par l’admin":"أضافه المسؤول",
+"Demander un avis":"طلب تقييم","Avis déjà envoyé":"تم إرسال التقييم",
+"Votre avis compte":"رأيكم يهمنا","Aucun produit éligible n’a été trouvé dans cette commande.":"لم يتم العثور على منتج مؤهل في هذا الطلب."
 };
 const frDict={
 "HOME":"ACCUEIL","SHOP":"BOUTIQUE","TRACK ORDER":"SUIVRE MA COMMANDE","CART":"PANIER",

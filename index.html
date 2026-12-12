@@ -4052,7 +4052,7 @@ function reviewCardMarkup(review) {
   const productLine = product
     ? '<div class="oy-review-product">Produit : <a href="' + esc(reviewRouteProduct(product)) + '" data-review-product="' + esc(product.id) + '">' + esc(product.name) + '</a></div>'
     : "";
-  return '<article class="oy-review-card"><div class="oy-review-customer">' + avatar + '<div><strong>' + esc(reviewPublicName(review.customer_name)) + verified + '</strong><small>📍 ' + esc(review.city || "") + '</small></div></div><div class="oy-review-stars" aria-label="' + Number(review.rating) + ' sur 5">' + reviewStars(review.rating) + '</div><p class="oy-review-comment">« ' + esc(review.comment) + ' »</p>' + (review.photo_url ? photo : "") + productLine + '</article>';
+  return '<article class="oy-review-card"><div class="oy-review-customer" data-no-translate>' + avatar + '<div><strong>' + esc(reviewPublicName(review.customer_name)) + verified + '</strong><small>📍 ' + esc(review.city || "") + '</small></div></div><div class="oy-review-stars" aria-label="' + Number(review.rating) + ' sur 5">' + reviewStars(review.rating) + '</div><p class="oy-review-comment" data-no-translate>« ' + esc(review.comment) + ' »</p>' + (review.photo_url ? photo : "") + productLine + '</article>';
 }
 function reviewStatsMarkup(reviews) {
   if (reviews.length < 3) return "";
@@ -5226,7 +5226,36 @@ const dict={
 "Edit Product":"تعديل المنتج","UPDATE PRODUCT":"تحديث المنتج","Loading...":"جارٍ التحميل...","No orders yet.":"لا توجد طلبات حالياً.",
 "Order status updated.":"تم تحديث حالة الطلب.","Dashboard updated.":"تم تحديث لوحة الإدارة.","Signing in...":"جارٍ تسجيل الدخول...",
 "Login successful.":"تم تسجيل الدخول بنجاح.","Login failed:":"فشل تسجيل الدخول:","MARK AS READ":"تحديد كمقروء",
-"Product":"المنتج","Quantity":"الكمية","Previous":"السابق","NEXT":"التالي","Save":"حفظ"
+"Product":"المنتج","Quantity":"الكمية","Previous":"السابق","NEXT":"التالي","Save":"حفظ",
+"Ils parlent de OY Accessories":"تجارب عميلاتنا مع OY Accessories",
+"Avis de nos clientes partout au Maroc":"آراء عميلاتنا من جميع أنحاء المغرب",
+" clients satisfaits":" عميلة راضية",
+"Note moyenne":"متوسط التقييم",
+"Nombre d’avis":"عدد التقييمات",
+"Notes de 4 étoiles ou plus":"تقييمات 4 نجوم أو أكثر",
+"Avis de nos clientes":"آراء عميلاتنا",
+"Des expériences partagées partout au Maroc":"تجارب حقيقية من مختلف أنحاء المغرب",
+"Glissez pour découvrir les avis →":"اسحبوا لاكتشاف آراء العميلات ←",
+"Produit : ":"المنتج: ",
+"Vérifié":"موثّق",
+"Ajouter un avis client":"إضافة تقييم عميلة",
+"Prénom et nom du client":"الاسم الشخصي والعائلي للعميلة",
+"Ville":"المدينة",
+"Note":"التقييم",
+"Commentaire authentique du client":"تعليق العميلة الحقيقي",
+"Photo du client ou du produit (facultatif)":"صورة العميلة أو المنتج (اختياري)",
+"Produit concerné (facultatif)":"المنتج المعني (اختياري)",
+"Avis général":"تقييم عام",
+"Référence d'une commande réelle (facultatif)":"رقم طلب حقيقي (اختياري)",
+"Publier immédiatement":"النشر مباشرة",
+"ENREGISTRER L'AVIS":"حفظ التقييم",
+"ANNULER":"إلغاء",
+"Avis enregistrés":"التقييمات المسجلة",
+"Publié":"منشور",
+"Brouillon":"مسودة",
+"Modifier":"تعديل",
+"Dépublier":"إلغاء النشر",
+"Supprimer":"حذف"
 };
 const frDict={
 "HOME":"ACCUEIL","SHOP":"BOUTIQUE","TRACK ORDER":"SUIVRE MA COMMANDE","CART":"PANIER",
@@ -5266,11 +5295,11 @@ const frDict={
 const keys=Object.keys(dict).sort((a,b)=>b.length-a.length), originals=new WeakMap(), attrs=new WeakMap();
 let lang="fr";
 function tr(s,which){let v=s;const active=which==="ar"?dict:frDict;for(const k of Object.keys(active).sort((a,b)=>b.length-a.length))if(v.includes(k))v=v.split(k).join(active[k]);return v.replace(/(\d+) orders/g,"$1 طلب").replace(/Stock:/g,"المخزون:").replace(/Subtotal:/g,"المجموع الفرعي:").replace(/Delivery:/g,"التوصيل:").replace(/Total:/g,"الإجمالي:").replace(/City:/g,"المدينة:").replace(/Date:/g,"التاريخ:").replace(/Reference:/g,"رقم الطلب:").replace(/Status:/g,"الحالة:");}
-function apply(root,arabic){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.trim() || n.parentElement?.closest("script,style"))continue;if(!originals.has(n))originals.set(n,n.nodeValue);const target=arabic?tr(originals.get(n),"ar"):tr(originals.get(n),"fr");if(n.nodeValue!==target)n.nodeValue=target;}
+function apply(root,arabic){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.trim() || n.parentElement?.closest("script,style"))continue;if(n.parentElement?.closest("[data-no-translate]"))continue;if(!originals.has(n))originals.set(n,n.nodeValue);const target=arabic?tr(originals.get(n),"ar"):tr(originals.get(n),"fr");if(n.nodeValue!==target)n.nodeValue=target;}
 const els=[root,...root.querySelectorAll("*")];for(const e of els){for(const a of ["placeholder","aria-label","title"]){if(!e.hasAttribute(a))continue;let o=attrs.get(e)||{};if(o[a]===undefined)o[a]=e.getAttribute(a);attrs.set(e,o);e.setAttribute(a,arabic?tr(o[a],"ar"):tr(o[a],"fr"));}}}
 function setLang(v){lang=v;const ar=v==="ar";document.documentElement.lang=ar?"ar":"fr";document.documentElement.dir=ar?"rtl":"ltr";document.querySelectorAll(".language-toggle").forEach(b=>b.textContent=ar?"Français":"العربية");try{localStorage.setItem("oy-language",v)}catch(e){}apply(document.body,ar);}
 document.querySelectorAll(".language-toggle").forEach(b=>b.addEventListener("click",()=>setLang(lang==="ar"?"fr":"ar")));
-const obs=new MutationObserver(records=>{const ar=lang==="ar";for(const r of records){if(r.type==="childList")r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n,ar);else if(n.nodeType===3 && !n.parentElement?.closest("script,style")){if(!originals.has(n))originals.set(n,n.nodeValue);const target=tr(originals.get(n),ar?"ar":"fr");if(n.nodeValue!==target)n.nodeValue=target;}});else if(r.type==="characterData"){const n=r.target;if(n.parentElement?.closest("script,style"))continue;if(!originals.has(n))originals.set(n,n.nodeValue);const target=tr(originals.get(n),ar?"ar":"fr");if(n.nodeValue!==target)n.nodeValue=target;}}});
+const obs=new MutationObserver(records=>{const ar=lang==="ar";for(const r of records){if(r.type==="childList")r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n,ar);else if(n.nodeType===3 && !n.parentElement?.closest("script,style")){if(!originals.has(n))originals.set(n,n.nodeValue);const target=tr(originals.get(n),ar?"ar":"fr");if(n.nodeValue!==target)n.nodeValue=target;}});else if(r.type==="characterData"){const n=r.target;if(n.parentElement?.closest("script,style,[data-no-translate]"))continue;if(!originals.has(n))originals.set(n,n.nodeValue);const target=tr(originals.get(n),ar?"ar":"fr");if(n.nodeValue!==target)n.nodeValue=target;}}});
 obs.observe(document.body,{subtree:true,childList:true,characterData:true});
 let saved="fr";try{saved=localStorage.getItem("oy-language")||"fr"}catch(e){}setLang(saved==="ar"?"ar":"fr");
 })();

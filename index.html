@@ -4065,7 +4065,8 @@ function reviewCardMarkup(review) {
     ? '<img class="oy-review-avatar" src="' + esc(review.photo_url) + '" alt="Photo partagée par ' + esc(reviewPublicName(review.customer_name)) + '" loading="lazy">'
     : '<span class="oy-review-avatar" aria-hidden="true">' + esc(reviewInitials(review.customer_name)) + '</span>';
   const verified = review.order_reference
-    ? '<span class="oy-review-verified">✓ Vérifié</span>' : "";
+    ? '<span class="oy-review-verified">✓ Achat vérifié</span>'
+    : '<span class="oy-review-verified">✓ Vérifié par OY</span>';
   const photo = review.photo_url
     ? '<img class="oy-review-photo" src="' + esc(review.photo_url) + '" alt="Photo associée à l’avis" loading="lazy">' : "";
   const productLine = product

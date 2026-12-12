@@ -3545,7 +3545,7 @@ return `${slug}--${product.id}`;
 function openProductPage(id) {
 const product=products.find(p=>String(p.id)===String(id));
 if(!product)return;
-location.href=`/produits/${encodeURIComponent(getProductRouteKey(product))}.html`;
+location.hash = `#product/${encodeURIComponent(getProductRouteKey(product))}`;
 }
 
 function getProductFromRoute() {

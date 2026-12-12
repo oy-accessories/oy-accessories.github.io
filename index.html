@@ -3575,7 +3575,7 @@ document.title=`${product.name} | OY Accessories`;
 const canonicalUrl=`https://oy-accessories.github.io/produits/${getProductRouteKey(product)}.html`;
 const setMeta=(property,value)=>{let el=document.querySelector(`meta[property="${property}"]`);if(!el){el=document.createElement("meta");el.setAttribute("property",property);document.head.appendChild(el);}el.content=value;};
 setMeta("og:title",product.name+" | OY Accessories");setMeta("og:description",String(product.description||"Bijou et accessoire OY Accessories").slice(0,280));setMeta("og:image",images[0]||"https://oy-accessories.github.io/oy-hero.png");setMeta("og:url",canonicalUrl);
-window.OY_LAST_VIEW_CONTENT=metaProductData(product,1);if(window.oyTrackMeta)window.oyTrackMeta("ViewContent",window.OY_LAST_VIEW_CONTENT);
+window.OY_LAST_VIEW_CONTENT=metaProductData(product,1);if(window.oySetPendingViewContent)window.oySetPendingViewContent(window.OY_LAST_VIEW_CONTENT);else if(window.oyTrackMeta)window.oyTrackMeta("ViewContent",window.OY_LAST_VIEW_CONTENT);
 const related = products.filter(p => p.id !== product.id).slice(0,4);
 const outOfStock = Number(product.stock) <= 0;
 const waText = `Bonjour OY Accessories, je souhaite commander : ${product.name} — ${money(getProductPrice(product))}. Lien : ${location.href}. Paiement à la livraison.`;

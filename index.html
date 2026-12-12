@@ -3064,7 +3064,7 @@ const AI_FUNCTION_NAME = "swift-function";
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const MAX_PRODUCT_IMAGES = 5;
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const db = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
 
 let products = [];
 let cart = [];
@@ -3448,6 +3448,7 @@ async function loadProducts(silent = false) {
 const container = document.getElementById("products");
 if (!silent) container.innerHTML = '<div class="loading" role="status">Chargement des produits…</div>';
 try {
+if(!db)throw new Error("La connexion au catalogue n’a pas pu être initialisée. Rechargez la page.");
 const request=db.from("products").select("id,name,slug,description,price,original_price,image_url,image_urls,category,stock,is_active").eq("is_active",true).order("created_at",{ascending:false});
 const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Le serveur met trop de temps à répondre. Vérifiez votre connexion.")),15000));
 const {data,error}=await Promise.race([request,timeout]);

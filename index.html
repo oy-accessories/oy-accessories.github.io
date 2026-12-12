@@ -2470,7 +2470,7 @@ body.oy-cart-open{overflow:hidden!important}
  <span class="trust-item"><svg width="24" height="24" style="width:24px;height:24px;min-width:24px;max-width:24px;flex:0 0 24px;display:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>100% AUTHENTIQUE · PAIEMENT À LA LIVRAISON</span>
  <i></i>
  <span class="trust-item"><svg width="24" height="24" style="width:24px;height:24px;min-width:24px;max-width:24px;flex:0 0 24px;display:block" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Livraison gratuite dès 300 DH d'achat · Livraison 24–48h · Échange facile</span>
- <span class="trust-social" aria-label="Réseaux sociaux"><a href="https://www.instagram.com/casalux_03/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><span aria-hidden="true">♪</span><span aria-hidden="true">▶</span></span>
+ <span class="trust-social" aria-label="Réseaux sociaux"><a id="oyInstagramTop" href="https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><span aria-hidden="true">♪</span><span aria-hidden="true">▶</span></span>
 </div>
 
 
@@ -2906,7 +2906,7 @@ Timeless Details. Modern Elegance.</p>
 <div>
 <h4>CONTACT</h4>
 <div class="footer-contact-icons" aria-label="Nous contacter">
-<a class="footer-icon-link" id="oyInstagramFooter" href="https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/" target="_blank rel="noopener noreferrer" aria-label="Instagram OY Accessories" title="Instagram">
+<a class="footer-icon-link" id="oyInstagramFooter" href="https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/" target="_blank" rel="noopener noreferrer" aria-label="Instagram OY Accessories" title="Instagram">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
 </a>
 <a class="footer-icon-link" href="tel:+212660120463" aria-label="Appeler OY Accessories" title="Appeler">
@@ -3234,7 +3234,7 @@ element.className = "message " + type;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("whatsappLink").href = `https://wa.me/${STORE_WHATSAPP_NUMBER}`;
-document.querySelectorAll("#oyInstagramFooter").forEach(link=>link.href=INSTAGRAM_URL);
+document.querySelectorAll("#oyInstagramTop,#oyInstagramFooter").forEach(link=>link.href=INSTAGRAM_URL);
 
 // ======================================
 // DELIVERY LOCATION AND FEES
@@ -3879,7 +3879,7 @@ document.getElementById("checkout").addEventListener("submit",async e=>{
   const purchasePayload={content_ids:cartSnapshot.map(p=>String(p.id)),content_type:"product",value:Number(data.total||0),currency:"MAD",num_items:cartSnapshot.reduce((sum,p)=>sum+(Number(p.qty)||1),0)};
   if(!purchaseSentRefs.has(data.reference)){
    let alreadySent=false;try{alreadySent=localStorage.getItem("oy-meta-purchase-"+data.reference)==="1"}catch{}
-   if(!alreadySent){if(window.oyTrackMeta)window.oyTrackMeta("Purchase",purchasePayload,{eventID:data.reference});purchaseSentRefs.add(data.reference);try{localStorage.setItem("oy-meta-purchase-"+data.reference,"1")}catch{}}
+   if(!alreadySent){const sent=window.oyTrackMeta?window.oyTrackMeta("Purchase",purchasePayload,{eventID:data.reference}):false;if(sent){purchaseSentRefs.add(data.reference);try{localStorage.setItem("oy-meta-purchase-"+data.reference,"1")}catch{}}}
   }
   const rows=cartSnapshot.map(p=>'<div class="receipt-item"><div>'+esc(p.name)+'</div><div class="receipt-item-qty">x'+(Number(p.qty)||1)+'</div><div class="receipt-item-price">'+money(Number(p.price||0)*Number(p.qty||1))+'</div></div>').join("");
   const d=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"}),campaign=attribution.utm_campaign||attribution.utm_source||"";

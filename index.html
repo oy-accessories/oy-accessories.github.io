@@ -2491,6 +2491,19 @@ body.oy-cart-open{overflow:hidden!important}
 .catalogue-error{border:1px solid #c88b74;border-radius:12px;background:#fff7f3}
 @media(max-width:650px){.oy-reviews{padding:30px 16px}.oy-reviews h2{font-size:26px}.oy-review-placeholders{grid-template-columns:1fr;gap:8px}.oy-review-placeholders>div{padding:13px}}
 </style>
+<style>
+.customer-review-page{max-width:760px;margin:30px auto;padding:24px;background:#fffdf7;border:1px solid #e5d7b8;box-shadow:0 12px 35px #10251d12}
+.customer-review-page h1{font:normal clamp(28px,5vw,40px) Georgia,serif;color:#173728;margin:8px 0 12px}
+.customer-review-page p{color:#5c665e;line-height:1.7}
+.customer-review-product{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;margin:12px 0;background:#f7f1e5;border:1px solid #e5d7b8}
+.customer-review-stars{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.customer-review-stars button{background:transparent;color:#b7aa91;font-size:34px;line-height:1;padding:4px;border:0}
+.customer-review-stars button.active{color:#c69a42}
+.customer-review-submit{width:100%;margin-top:8px}
+.customer-review-state{padding:14px;margin:14px 0;background:#f4eddf;border-left:3px solid #c8a86a;line-height:1.6}
+.customer-review-state.success{border-left-color:#287744;color:#287744}
+@media(max-width:600px){.customer-review-page{margin:14px;padding:18px}.customer-review-product{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 
 <body class="theme-noel">
@@ -2609,6 +2622,7 @@ body.oy-cart-open{overflow:hidden!important}
   <div id="productPageContent"><div class="loading">Chargement du produit...</div></div>
 </section>
 
+<section id="reviewRequestPage" class="page hidden"><div class="customer-review-page" id="customerReviewContent"><p>Chargement de votre commande...</p></div></section>
 <section id="trackPage" class="page hidden">
 <div class="form-small card">
 <h1 class="page-title">Track Your Order</h1>
@@ -3343,10 +3357,12 @@ document.getElementById("otherCity").addEventListener("change",renderCart);
 function isProductRoute() {
 return (location.hash || "").startsWith("#product/");
 }
+function isReviewRequestRoute(){return (location.hash||"").startsWith("#avis/");}
 
 function showPage() {
 const hash = location.hash || "#home";
 const productRoute = isProductRoute();
+const reviewRequestRoute = isReviewRequestRoute();
 // Keep the customer storefront header out of admin login and dashboard.
 document.querySelector("body > header").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 document.getElementById("storeTrustbar").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
@@ -3354,6 +3370,7 @@ document.getElementById("storeTrustbar").classList.toggle("hidden", hash === "#a
 document.getElementById("christmasBanner").classList.toggle("hidden", hash === "#admin" || hash === "#dashboard");
 document.getElementById("storePage").classList.toggle("hidden",productRoute || (hash !== "#home" && hash !== "#shop"));
 document.getElementById("productPage").classList.toggle("hidden",!productRoute);
+document.getElementById("reviewRequestPage").classList.toggle("hidden",!reviewRequestRoute);
 document.getElementById("orderConfirmationPage").classList.toggle("hidden",hash !== "#order-confirmation");
 document.getElementById("trackPage").classList.toggle("hidden",hash !== "#track");
 document.getElementById("accountPage").classList.toggle("hidden",hash !== "#account");
@@ -3364,6 +3381,7 @@ if (hash === "#admin") checkExistingSession();
 if (hash === "#dashboard") loadDashboard();
 if (hash === "#track") document.getElementById("trackResult").textContent = "";
 if (hash === "#account") loadLoyaltyAccount();
+if(reviewRequestRoute)loadCustomerReviewRequest(decodeURIComponent(hash.slice("#avis/".length)));
 if (productRoute) {
 renderProductPageFromRoute();
 } else if (hash === "#home" || hash === "#shop") {

@@ -8,3 +8,5 @@
 .rtl-product .description{text-align:right;direction:rtl}
 .rtl-product .reviews{text-align:center;direction:rtl}
 .rtl-product .back{text-align:right}
+
+@media(max-width:720px){.header{gap:8px;padding:12px;flex-wrap:wrap}.header img{width:88px}.header>a:last-of-type{font-size:12px}.lang-toggle{padding:8px 10px;font-size:12px}}

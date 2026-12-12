@@ -4430,9 +4430,9 @@ loadAdminOrders(),
 loadAdminProducts(),
 loadNotifications(),
 loadLoyaltyMembers(),
-loadVisitorCount(),
-loadAdminReviews()
+loadVisitorCount()
 ]);
+await loadAdminReviews();
 await startOrderMonitor();
 adminMessage("Dashboard updated.","success");
 } finally {

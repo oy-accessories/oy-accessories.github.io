@@ -4146,7 +4146,7 @@ async function loadAdminReviews() {
   if(!visibleReviews.length){host.innerHTML=filter==="pending"?"<p>Aucun avis en attente.</p>":"<p>Aucun avis publié.</p>";return;}
   host.innerHTML='<div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Client</th><th>Note</th><th>Produit</th><th>Statut</th><th>Source</th><th>Commande</th><th>Actions</th></tr></thead><tbody>' + visibleReviews.map(r=>{
     const product=products.find(p=>String(p.id)===String(r.product_id));
-    return '<tr><td><strong>'+esc(r.customer_name)+'</strong><br><small>'+esc(r.city||"")+'</small></td><td>'+reviewStars(r.rating)+'</td><td>'+esc(product?.name||"Avis général")+'</td><td>'+(r.is_published?'<span class="status" style="color:#287744">Publié</span>':'<span class="status">En attente</span>')+'</td><td>'+((r.source||"admin")==="customer"?"Envoyé par la cliente":"Ajouté par l’admin")+'</td><td>'+esc(r.order_reference||"—")+'</td><td><div class="product-admin-actions"><button type="button" class="outline-btn small-btn" data-review-edit="'+esc(r.id)+'">Modifier</button><button type="button" class="outline-btn small-btn" data-review-toggle="'+esc(r.id)+'">'+(r.is_published?"Dépublier":"Publier")+'</button><button type="button" class="outline-btn small-btn" data-review-delete="'+esc(r.id)+'">Supprimer</button></div></td></tr>';
+    return '<tr><td><strong>'+esc(r.customer_name)+'</strong><br><small>'+esc(r.city||"")+'</small></td><td>'+reviewStars(r.rating)+'</td><td>'+esc(product?.name||"Avis général")+'</td><td>'+(r.is_published?'<span class="status" style="color:#287744">Publié</span>':'<span class="status">En attente</span>')+'</td><td>'+((r.source||"admin")==="customer"?"Envoyé par la cliente":"Ajouté par l'admin")+'</td><td>'+esc(r.order_reference||"—")+'</td><td><div class="product-admin-actions"><button type="button" class="outline-btn small-btn" data-review-edit="'+esc(r.id)+'">Modifier</button><button type="button" class="outline-btn small-btn" data-review-toggle="'+esc(r.id)+'">'+(r.is_published?"Dépublier":"Publier")+'</button><button type="button" class="outline-btn small-btn" data-review-delete="'+esc(r.id)+'">Supprimer</button></div></td></tr>';
   }).join("")+'</tbody></table></div>';
   host.querySelectorAll("[data-review-edit]").forEach(btn=>btn.onclick=()=>{
     const r=adminReviewsCache.find(x=>String(x.id)===btn.dataset.reviewEdit);if(!r)return;
@@ -5371,7 +5371,7 @@ const dict={
 "Chaque avis est contrôlé avant d’être affiché sur notre boutique.":"تتم مراجعة كل تقييم قبل عرضه في متجرنا.",
 "Envoi de votre avis...":"جارٍ إرسال تقييمكم...","Merci 💛 Votre avis a bien été envoyé et sera publié après validation.":"شكراً 💛 تم إرسال تقييمكم بنجاح وسيتم نشره بعد المراجعة.",
 "En attente":"قيد الانتظار","Tous les avis":"جميع التقييمات","Publiés":"المنشورة",
-"Envoyé par la cliente":"أرسلته العميلة","Ajouté par l’admin":"أضافه المسؤول",
+"Envoyé par la cliente":"أرسلته العميلة","Ajouté par l'admin":"أضافه المسؤول",
 "Demander un avis":"طلب تقييم","Avis déjà envoyé":"تم إرسال التقييم",
 "Votre avis compte":"رأيكم يهمنا","Aucun produit éligible n’a été trouvé dans cette commande.":"لم يتم العثور على منتج مؤهل في هذا الطلب."
 };

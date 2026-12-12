@@ -3505,7 +3505,7 @@ document.getElementById("products").innerHTML = list.map(p => {
 const images = productImages(p);
 return `
 <article class="product">
-<img src="${esc(images[0])}" alt="${esc(p.name)}" loading="lazy"
+<img src="${esc(images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"
 data-details="${esc(p.id)}"
 onerror="this.onerror=null;this.src='${fallbackImage}'">
 <div class="product-info">
@@ -3618,7 +3618,7 @@ container.innerHTML = `
   <section class="oy-reviews product-reviews"><h2>Avis clients</h2><p>Les retours et photos de nos clients seront publiés ici avec leur accord.</p><div class="oy-review-placeholders"><div>Votre avis bientôt ici</div><div>Votre photo bientôt ici</div><div>Votre expérience bientôt ici</div></div></section>
   ${related.length ? `<div class="product-recommendations"><h2>Vous aimerez aussi</h2><div class="products">${related.map(p=>{
     const photo=productImages(p)[0];
-    return `<article class="product"><img src="${esc(photo)}" alt="${esc(p.name)}" data-related-product="${esc(p.id)}" loading="lazy"><div class="product-info"><small>${esc(p.category||"Accessoires")}</small><h3>${esc(p.name)}</h3>${productPriceMarkup(p)}<button type="button" data-related-product="${esc(p.id)}">VOIR LE PRODUIT</button></div></article>`;
+    return `<article class="product"><img src="${esc(photo)}" alt="${esc(p.name)}" data-related-product="${esc(p.id)}" loading="lazy" decoding="async"><div class="product-info"><small>${esc(p.category||"Accessoires")}</small><h3>${esc(p.name)}</h3>${productPriceMarkup(p)}<button type="button" data-related-product="${esc(p.id)}">VOIR LE PRODUIT</button></div></article>`;
   }).join("")}</div></div>` : ""}
 `;
 

@@ -43,10 +43,11 @@
   "logo": "https://oy-accessories.github.io/oy-logo.svg",
   "telephone": "+212660120463",
   "sameAs": [
-    "https://www.instagram.com/casalux_03/"
+    "https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/"
   ]
 }
 </script>
+<script src="/meta-pixel.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -2452,6 +2453,14 @@ body.oy-cart-open{overflow:hidden!important}
 .oy-menu-category{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid transparent;border-radius:10px;color:#eee5d5;text-decoration:none;font-size:13px;letter-spacing:.5px;transition:background .2s,border-color .2s,color .2s}
 .oy-menu-category:hover,.oy-menu-category.active{background:rgba(198,155,77,.13);border-color:rgba(198,155,77,.45);color:#f0ce8b}
 .oy-menu-category-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid rgba(198,155,77,.4);border-radius:50%;color:#d8b36e;font-size:14px;flex:0 0 25px}
+
+.oy-reviews{padding:42px 7%;text-align:center;background:#f8f1e5;color:#21392c}
+.oy-reviews h2{font:normal 32px Georgia,serif;margin:8px 0 12px}
+.oy-reviews>p{color:#766b58;line-height:1.7}
+.oy-review-placeholders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;margin:22px auto 0}
+.oy-review-placeholders>div{padding:22px 12px;border:1px dashed #c8a86a;border-radius:12px;color:#8b754b;background:#fffaf1;font-size:13px}
+.catalogue-error{border:1px solid #c88b74;border-radius:12px;background:#fff7f3}
+@media(max-width:650px){.oy-reviews{padding:30px 16px}.oy-reviews h2{font-size:26px}.oy-review-placeholders{grid-template-columns:1fr;gap:8px}.oy-review-placeholders>div{padding:13px}}
 </style>
 </head>
 
@@ -2565,7 +2574,7 @@ body.oy-cart-open{overflow:hidden!important}
   <a href="#shop" class="signature-link">TROUVER VOTRE PIÈCE <span>↗</span></a>
 </section>
 </main>
-
+<section class="oy-reviews" id="homeReviews"><div class="section-head"><small>VOTRE CONFIANCE NOUS INSPIRE</small><h2>Avis clients</h2></div><p>Les avis, photos et retours de nos clients seront ajoutés ici avec leur accord.</p><div class="oy-review-placeholders"><div>Votre avis bientôt ici</div><div>Votre photo bientôt ici</div><div>Votre expérience bientôt ici</div></div></section>
 <section id="productPage" class="product-page hidden" aria-live="polite">
   <a class="product-back" href="#shop">← Retour à la collection</a>
   <div id="productPageContent"><div class="loading">Chargement du produit...</div></div>
@@ -2577,7 +2586,7 @@ body.oy-cart-open{overflow:hidden!important}
 <p style="margin-bottom:18px;color:#666">Enter your order reference and the phone number used at checkout.</p>
 <form id="trackForm">
 <input name="reference" placeholder="Order reference (OY-...)" required>
-<input name="phone" placeholder="Phone number" required>
+<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Téléphone (06 ou 07…)" pattern="0[67][0-9]{8}" maxlength="10" minlength="10" required>
 <button class="gold-btn">TRACK ORDER</button>
 </form>
 <div id="trackResult" class="message" role="status"></div>
@@ -2877,7 +2886,7 @@ GENERATE WITH AI
 <div>
 <img class="brand-logo footer-brand-logo" src="/oy-logo.svg" alt="OY Accessories">
 <p>Des accessoires élégants pour sublimer votre style au quotidien.
-Timeless Details. Everyday Elegance.</p>
+Timeless Details. Modern Elegance.</p>
 </div>
 <div>
 <h4>INFORMATIONS</h4>
@@ -2897,7 +2906,7 @@ Timeless Details. Everyday Elegance.</p>
 <div>
 <h4>CONTACT</h4>
 <div class="footer-contact-icons" aria-label="Nous contacter">
-<a class="footer-icon-link" href="https://www.instagram.com/casalux_03/" target="_blank" rel="noopener noreferrer" aria-label="Instagram OY Accessories" title="Instagram">
+<a class="footer-icon-link" id="oyInstagramFooter" href="https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/" target="_blank rel="noopener noreferrer" aria-label="Instagram OY Accessories" title="Instagram">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
 </a>
 <a class="footer-icon-link" href="tel:+212660120463" aria-label="Appeler OY Accessories" title="Appeler">
@@ -2910,7 +2919,7 @@ Timeless Details. Everyday Elegance.</p>
 <p>+212 660 120 463</p>
 <p><a href="#track">Suivre ma commande</a></p>
 <p><a href="#account">Mon compte fidélité</a></p>
-<p><a href="#admin">Admin</a></p>
+
 <p>© <span id="year"></span> OY Accessories</p>
 </div>
 </div>
@@ -3030,6 +3039,24 @@ You will pay when you receive your order.
 const SUPABASE_URL = "https://ibmcpnlsejnyigqthpsh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oD9Gx4FvatYYmxXW_Q4G9w_JgKYzSRm";
 const STORE_WHATSAPP_NUMBER = "212660120463";
+const INSTAGRAM_URL = "https://www.instagram.com/REMPLACER_PAR_VOTRE_COMPTE/";
+const ATTRIBUTION_STORAGE_KEY = "oy-attribution-v1";
+let orderSubmitting = false;
+const purchaseSentRefs = new Set();
+function captureAttribution() {
+ const params=new URLSearchParams(location.search), keys=["utm_source","utm_medium","utm_campaign","utm_content","fbclid"];
+ let saved={};try{saved=JSON.parse(localStorage.getItem(ATTRIBUTION_STORAGE_KEY)||"{}")||{}}catch{}
+ let changed=false;keys.forEach(key=>{const value=params.get(key);if(value){saved[key]=value.slice(0,500);changed=true;}});
+ if(changed){saved.captured_at=new Date().toISOString();try{localStorage.setItem(ATTRIBUTION_STORAGE_KEY,JSON.stringify(saved))}catch{}}
+ return saved;
+}
+function getAttribution(){try{return JSON.parse(localStorage.getItem(ATTRIBUTION_STORAGE_KEY)||"{}")||{}}catch{return {}}}
+function metaProductData(product,quantity=1){return{content_ids:[String(product.id)],content_name:product.name||"OY Accessories product",content_type:"product",value:Number(product.price||0)*Math.max(1,Number(quantity)||1),currency:"MAD"}}
+function metaCartData(items=cart,total=null){
+ const subtotal=items.reduce((sum,p)=>sum+Number(p.price||0)*Number(p.qty||1),0),city=getSelectedCity();
+ return{content_ids:items.map(p=>String(p.id)),content_type:"product",value:total===null?subtotal+getDeliveryFee(city,subtotal):Number(total),num_items:items.reduce((sum,p)=>sum+(Number(p.qty)||1),0),currency:"MAD"};
+}
+captureAttribution();
 const ADMIN_USER_ID = "18d60409-56d0-478a-80f8-2fa70ec2305c";
 
 const STORAGE_BUCKET = "product-images";
@@ -3207,6 +3234,7 @@ element.className = "message " + type;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("whatsappLink").href = `https://wa.me/${STORE_WHATSAPP_NUMBER}`;
+document.querySelectorAll("#oyInstagramFooter").forEach(link=>link.href=INSTAGRAM_URL);
 
 // ======================================
 // DELIVERY LOCATION AND FEES
@@ -3275,7 +3303,7 @@ document.title = "OY Accessories | Timeless Details";
 }
 window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",showPage);
+window.addEventListener("hashchange",()=>{showPage();if(window.oyTrackMeta)window.oyTrackMeta("PageView");});
 
 // ======================================
 // CUSTOMER LOYALTY ACCOUNT
@@ -3418,13 +3446,11 @@ document.getElementById("loyaltyLogoutButton").addEventListener("click",async()=
 // ======================================
 async function loadProducts(silent = false) {
 const container = document.getElementById("products");
-if (!silent) container.innerHTML = '<div class="loading">Loading products...</div>';
-
+if (!silent) container.innerHTML = '<div class="loading" role="status">Chargement des produits…</div>';
 try {
-const {data,error} = await db.from("products")
-.select("id,name,slug,description,price,original_price,image_url,image_urls,category,stock,is_active")
-.eq("is_active",true)
-.order("created_at",{ascending:false});
+const request=db.from("products").select("id,name,slug,description,price,original_price,image_url,image_urls,category,stock,is_active").eq("is_active",true).order("created_at",{ascending:false});
+const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Le serveur met trop de temps à répondre. Vérifiez votre connexion.")),15000));
+const {data,error}=await Promise.race([request,timeout]);
 
 if (error) throw error;
 products = data || [];
@@ -3440,7 +3466,7 @@ if (isProductRoute()) renderProductPageFromRoute();
 } catch (error) {
 console.error("Public catalogue loading failed:", error);
 if (!silent || !products.length) {
-container.innerHTML = '<div class="empty" style="padding:24px;text-align:center"><p id="catalogueErrorText">Impossible de charger les produits. Vérifiez votre connexion puis réessayez.</p><button type="button" id="retryCatalogue" class="gold-btn" style="margin-top:14px">RÉESSAYER</button></div>';
+container.innerHTML = '<div class="empty catalogue-error" style="padding:24px;text-align:center"><p id="catalogueErrorText">Impossible de charger les produits pour le moment. Vérifiez votre connexion Internet puis réessayez.</p><p style="font-size:12px;color:#8b6d3e;margin-top:8px">' + esc(error.message || "Erreur de connexion au catalogue.") + '</p><button type="button" id="retryCatalogue" class="gold-btn" style="margin-top:14px">RÉESSAYER</button></div>';
 const retry = document.getElementById("retryCatalogue");
 if (retry) retry.addEventListener("click", () => loadProducts(false));
 }
@@ -3516,9 +3542,9 @@ return `${slug}--${product.id}`;
 }
 
 function openProductPage(id) {
-const product = products.find(p => String(p.id) === String(id));
-if (!product) return;
-location.hash = `#product/${encodeURIComponent(getProductRouteKey(product))}`;
+const product=products.find(p=>String(p.id)===String(id));
+if(!product)return;
+location.href=`/produits/${encodeURIComponent(getProductRouteKey(product))}.html`;
 }
 
 function getProductFromRoute() {
@@ -3544,17 +3570,21 @@ container.innerHTML = products.length
 : '<div class="loading">Chargement du produit...</div>';
 return;
 }
-const images = productImages(product);
-document.title = `${product.name} | OY Accessories`;
+const images=productImages(product);
+document.title=`${product.name} | OY Accessories`;
+const canonicalUrl=`https://oy-accessories.github.io/produits/${getProductRouteKey(product)}.html`;
+const setMeta=(property,value)=>{let el=document.querySelector(`meta[property="${property}"]`);if(!el){el=document.createElement("meta");el.setAttribute("property",property);document.head.appendChild(el);}el.content=value;};
+setMeta("og:title",product.name+" | OY Accessories");setMeta("og:description",String(product.description||"Bijou et accessoire OY Accessories").slice(0,280));setMeta("og:image",images[0]||"https://oy-accessories.github.io/oy-hero.png");setMeta("og:url",canonicalUrl);
+window.OY_LAST_VIEW_CONTENT=metaProductData(product,1);if(window.oyTrackMeta)window.oyTrackMeta("ViewContent",window.OY_LAST_VIEW_CONTENT);
 const related = products.filter(p => p.id !== product.id).slice(0,4);
 const outOfStock = Number(product.stock) <= 0;
 const waText = `Bonjour OY Accessories, je souhaite commander : ${product.name} — ${money(getProductPrice(product))}. Lien : ${location.href}. Paiement à la livraison.`;
 container.innerHTML = `
   <div class="product-detail-layout">
     <div class="product-gallery">
-      <img id="productPageMainImage" class="product-gallery-main" src="${esc(images[0])}" alt="${esc(product.name)}" onerror="this.onerror=null;this.src='${fallbackImage}'">
+      <img id="productPageMainImage" class="product-gallery-main" src="${esc(images[0])}" alt="${esc(product.name)}" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}'">
       <div class="product-gallery-thumbs" id="productPageThumbs">
-        ${images.map((url,index)=>`<button type="button" class="${index===0?'selected':''}" data-product-image="${index}" aria-label="Voir photo ${index+1}"><img src="${esc(url)}" alt="${esc(product.name)} photo ${index+1}"></button>`).join("")}
+        ${images.map((url,index)=>`<button type="button" class="${index===0?'selected':''}" data-product-image="${index}" aria-label="Voir photo ${index+1}"><img src="${esc(url)}" alt="${esc(product.name)} photo ${index+1}" loading="lazy" decoding="async"></button>`).join("")}
       </div>
     </div>
     <div class="product-detail-info">
@@ -3585,6 +3615,7 @@ container.innerHTML = `
       ${product.description ? `<div class="product-detail-description">${esc(product.description)}</div>` : ""}
     </div>
   </div>
+  <section class="oy-reviews product-reviews"><h2>Avis clients</h2><p>Les retours et photos de nos clients seront publiés ici avec leur accord.</p><div class="oy-review-placeholders"><div>Votre avis bientôt ici</div><div>Votre photo bientôt ici</div><div>Votre expérience bientôt ici</div></div></section>
   ${related.length ? `<div class="product-recommendations"><h2>Vous aimerez aussi</h2><div class="products">${related.map(p=>{
     const photo=productImages(p)[0];
     return `<article class="product"><img src="${esc(photo)}" alt="${esc(p.name)}" data-related-product="${esc(p.id)}" loading="lazy"><div class="product-info"><small>${esc(p.category||"Accessoires")}</small><h3>${esc(p.name)}</h3>${productPriceMarkup(p)}<button type="button" data-related-product="${esc(p.id)}">VOIR LE PRODUIT</button></div></article>`;
@@ -3699,6 +3730,7 @@ return;
 if (item) item.qty += requestedQty;
 else cart.push({...product,price:getProductPrice(product),basePrice:Number(product.original_price)||0,qty:requestedQty});
 saveCart();
+if(window.oyTrackMeta)window.oyTrackMeta("AddToCart",metaProductData(product,requestedQty));
 if (showCart) openCart();
 }
 
@@ -3808,6 +3840,7 @@ saveCart();
 }
 
 function openCart() {
+  if(cart.length&&window.oyTrackMeta)window.oyTrackMeta("InitiateCheckout",metaCartData());
   const overlay = document.getElementById("cartOverlay");
   // Keep the cart overlay directly under <body> so sticky headers or transformed
   // page sections cannot cover it on mobile Safari.
@@ -3828,22 +3861,35 @@ if (e.target.id === "cartOverlay") closeCart();
 // ======================================
 // CHECKOUT
 // ======================================
-document.getElementById("checkout").addEventListener("submit",async e => {
-e.preventDefault(); const msg=document.getElementById("checkoutMessage"); const button=e.target.querySelector('button[type="submit"]');
-if(!cart.length){showMessage(msg,"Your cart is empty.","error");return;}
-const f=Object.fromEntries(new FormData(e.target).entries()); const customerName=`${f.firstName} ${f.lastName}`.trim(); const city=getSelectedCity();
-if(!city){showMessage(msg,"Please choose your delivery location and city.","error");return;}
-const cartSnapshot=cart.map(p=>({...p})); const items=cartSnapshot.map(p=>({product_id:p.id,quantity:p.qty}));
-button.disabled=true;button.textContent="SAVING ORDER...";
-try{
-const {data,error}=await db.rpc("place_order",{p_customer_name:customerName,p_phone:f.phone,p_city:city,p_address:f.address,p_notes:f.notes||"",p_items:items});
-if(error)throw error;if(!data||!data.reference)throw new Error("No order reference was returned.");
-const rows=cartSnapshot.map(p=>'<div class="receipt-item"><div>'+esc(p.name)+'</div><div class="receipt-item-qty">x'+(Number(p.qty)||1)+'</div><div class="receipt-item-price">'+money(Number(p.price||0)*Number(p.qty||1))+'</div></div>').join("");
-const d=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
-document.getElementById("orderConfirmationContent").innerHTML=`<div class="order-success-icon">✓</div><h1>Votre commande a été bien effectuée !</h1><p class="order-success-subtitle">Merci pour votre confiance chez OY Accessories.</p><div class="order-reference">Référence de commande : <strong>${esc(data.reference)}</strong></div><p class="order-date">Date : ${d}</p><div class="receipt-card"><div class="receipt-heading"><strong>OY ACCESSORIES</strong><span>${esc(data.reference)}<br>${d}</span></div><div class="receipt-addresses"><div><strong>Livré à</strong><br>${esc(customerName)}<br>${esc(city)}<br>${esc(f.address)}<br>${esc(f.phone)}</div><div><strong>Paiement à la livraison</strong><br><strong>Statut</strong><br>En attente de confirmation</div></div><div class="receipt-table-head"><strong>Articles</strong><strong>Quantité</strong><strong>Total</strong></div>${rows}<div class="receipt-totals"><div><span>Sous-total</span><strong>${money(data.subtotal)}</strong></div><div><span>Livraison</span><strong>${Number(data.delivery_fee||0)===0?"Gratuite":money(data.delivery_fee)}</strong></div><div class="receipt-grand-total"><span>Total à payer</span><strong>${money(data.total)}</strong></div></div><p class="receipt-thanks">Merci pour votre achat !<br>OY Accessories 🤍</p></div><div class="receipt-next-step"><strong>Votre commande est en cours de traitement.</strong><br>Vous recevrez bientôt une confirmation de notre part.</div><a class="gold-btn receipt-home" href="#home">RETOUR À LA BOUTIQUE</a><p class="receipt-track-hint">Gardez votre référence pour suivre votre commande dans TRACK ORDER.</p>`;
-cart=[];saveCart();e.target.reset();updateDeliveryLocation();closeCart();location.hash="#order-confirmation";
-}catch(err){console.error(err);showMessage(msg,"Impossible d’enregistrer votre commande. "+(err.message||""),"error");}
-finally{button.disabled=false;button.textContent="CONFIRM ORDER";}
+document.getElementById("checkout").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("checkoutMessage"),button=e.target.querySelector('button[type="submit"]');
+ if(orderSubmitting)return;
+ if(!cart.length){showMessage(msg,"Your cart is empty.","error");return;}
+ const f=Object.fromEntries(new FormData(e.target).entries()),customerName=`${f.firstName} ${f.lastName}`.trim(),city=getSelectedCity();
+ if(!city){showMessage(msg,"Please choose your delivery location and city.","error");return;}
+ const phone=String(f.phone||"").replace(/\s+/g,"");
+ if(!/^0[67][0-9]{8}$/.test(phone)){showMessage(msg,"Veuillez saisir un numéro marocain valide à 10 chiffres commençant par 06 ou 07.","error");document.querySelector('#checkout [name="phone"]').focus();return;}
+ const cartSnapshot=cart.map(p=>({...p})),items=cartSnapshot.map(p=>({product_id:p.id,quantity:p.qty})),attribution=getAttribution();
+ const whatsappWindow=window.open("about:blank","_blank");
+ orderSubmitting=true;button.disabled=true;button.textContent="ENREGISTREMENT…";
+ try{
+  const {data,error}=await db.rpc("place_order",{p_customer_name:customerName,p_phone:phone,p_city:city,p_address:f.address,p_notes:f.notes||"",p_items:items,p_attribution:attribution});
+  if(error)throw error;if(!data||!data.reference)throw new Error("Aucune référence de commande reçue.");
+  const purchasePayload={content_ids:cartSnapshot.map(p=>String(p.id)),content_type:"product",value:Number(data.total||0),currency:"MAD",num_items:cartSnapshot.reduce((sum,p)=>sum+(Number(p.qty)||1),0)};
+  if(!purchaseSentRefs.has(data.reference)){
+   let alreadySent=false;try{alreadySent=localStorage.getItem("oy-meta-purchase-"+data.reference)==="1"}catch{}
+   if(!alreadySent){if(window.oyTrackMeta)window.oyTrackMeta("Purchase",purchasePayload,{eventID:data.reference});purchaseSentRefs.add(data.reference);try{localStorage.setItem("oy-meta-purchase-"+data.reference,"1")}catch{}}
+  }
+  const rows=cartSnapshot.map(p=>'<div class="receipt-item"><div>'+esc(p.name)+'</div><div class="receipt-item-qty">x'+(Number(p.qty)||1)+'</div><div class="receipt-item-price">'+money(Number(p.price||0)*Number(p.qty||1))+'</div></div>').join("");
+  const d=new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"}),campaign=attribution.utm_campaign||attribution.utm_source||"";
+  const waText=`Bonjour OY Accessories, je confirme ma commande. Réf : ${data.reference}${campaign?" · Campagne : "+campaign:""}. Client : ${customerName}. Ville : ${city}. Total : ${money(data.total)}. Paiement à la livraison.`;
+  const waUrl=`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+  document.getElementById("orderConfirmationContent").innerHTML=`<div class="order-success-icon">✓</div><h1>Votre commande a été bien effectuée !</h1><p class="order-success-subtitle">Merci pour votre confiance chez OY Accessories.</p><div class="order-reference">Référence de commande : <strong>${esc(data.reference)}</strong></div><p class="order-date">Date : ${d}</p><div class="receipt-card"><div class="receipt-heading"><strong>OY ACCESSORIES</strong><span>${esc(data.reference)}<br>${d}</span></div><div class="receipt-addresses"><div><strong>Livré à</strong><br>${esc(customerName)}<br>${esc(city)}<br>${esc(f.address)}<br>${esc(phone)}</div><div><strong>Paiement à la livraison</strong><br><strong>Statut</strong><br>En attente de confirmation</div></div><div class="receipt-table-head"><strong>Articles</strong><strong>Quantité</strong><strong>Total</strong></div>${rows}<div class="receipt-totals"><div><span>Sous-total</span><strong>${money(data.subtotal)}</strong></div><div><span>Livraison</span><strong>${Number(data.delivery_fee||0)===0?"Gratuite":money(data.delivery_fee)}</strong></div><div class="receipt-grand-total"><span>Total à payer</span><strong>${money(data.total)}</strong></div></div><p class="receipt-thanks">Merci pour votre achat !<br>OY Accessories 🤍</p></div><div class="receipt-next-step"><strong>Votre commande est en cours de traitement.</strong><br>Vous allez être redirigé vers WhatsApp pour finaliser la confirmation.</div><a class="gold-btn" style="display:inline-flex;margin:12px 0" href="${waUrl}" target="_blank" rel="noopener">OUVRIR WHATSAPP</a><a class="gold-btn receipt-home" href="#home">RETOUR À LA BOUTIQUE</a><p class="receipt-track-hint">Gardez votre référence pour suivre votre commande dans TRACK ORDER.</p>`;
+  cart=[];saveCart();e.target.reset();updateDeliveryLocation();closeCart();location.hash="#order-confirmation";
+  setTimeout(()=>{if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.location.href=waUrl;else window.location.href=waUrl;},300);
+ }catch(err){if(whatsappWindow&&!whatsappWindow.closed)whatsappWindow.close();console.error(err);showMessage(msg,"Impossible d’enregistrer votre commande. "+(err.message||""),"error");}
+ finally{orderSubmitting=false;button.disabled=false;button.textContent="CONFIRM ORDER";}
 });
 
 // ======================================
@@ -4840,7 +4886,7 @@ renderCartCount();
 renderCart();
 updateChristmasCountdown();
 setInterval(updateChristmasCountdown,1000);
-loadProducts();
+loadProducts().then(()=>{if(new URLSearchParams(location.search).get("openCart")==="1"&&cart.length){openCart();history.replaceState({},document.title,location.pathname+location.hash);}});
 showPage();
 registerSiteVisitor();
 

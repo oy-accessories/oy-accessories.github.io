@@ -10,7 +10,7 @@ endpoint.searchParams.set("select", "id,name,slug,description,price,original_pri
 endpoint.searchParams.set("is_active", "eq.true");
 endpoint.searchParams.set("order", "created_at.desc");
 const response = await fetch(endpoint, {
-  headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+  headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
 });
 if (!response.ok) throw new Error("Supabase products request failed: " + response.status + " " + await response.text());
 const products = await response.json();

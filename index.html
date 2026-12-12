@@ -2766,8 +2766,9 @@ body.oy-cart-open{overflow:hidden!important}
     <div id="reviewAdminMessage" class="message" role="status"></div>
   </div>
   <div class="card">
-    <h3>Avis enregistrés</h3>
-    <p class="ai-note" style="margin-bottom:12px">Les avis restent masqués sur le site tant qu'ils ne sont pas publiés. Aucun avis de démonstration n'est ajouté.</p>
+    <h3>Avis enregistrés <span class="status" style="margin-left:8px">En attente : <strong id="pendingReviewsCount">0</strong></span></h3>
+    <p class="ai-note" style="margin-bottom:12px">Les avis envoyés par les clientes restent masqués jusqu’à votre validation. Aucun avis de démonstration n'est ajouté.</p>
+    <select id="reviewAdminFilter" aria-label="Filtrer les avis" style="margin-bottom:12px"><option value="all">Tous les avis</option><option value="pending">En attente</option><option value="published">Publiés</option></select>
     <div id="adminReviewsList"><p>Chargement des avis...</p></div>
   </div>
 </div>
@@ -4137,10 +4138,15 @@ async function loadAdminReviews() {
   const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false});
   if(error){host.innerHTML='<p>Impossible de charger les avis : '+esc(error.message)+'</p>';return;}
   adminReviewsCache=data||[];
+  const pendingCount=adminReviewsCache.filter(r=>!r.is_published).length;
+  const pendingEl=document.getElementById("pendingReviewsCount");if(pendingEl)pendingEl.textContent=String(pendingCount);
   if(!adminReviewsCache.length){host.innerHTML="<p>Aucun avis enregistré pour le moment.</p>";return;}
-  host.innerHTML='<div class="table-wrap"><table style="min-width:680px"><thead><tr><th>Client</th><th>Note</th><th>Produit</th><th>Statut</th><th>Commande</th><th>Actions</th></tr></thead><tbody>' + adminReviewsCache.map(r=>{
+  const filter=document.getElementById("reviewAdminFilter")?.value||"all";
+  const visibleReviews=adminReviewsCache.filter(r=>filter==="all"||(filter==="pending"?!r.is_published:r.is_published));
+  if(!visibleReviews.length){host.innerHTML=filter==="pending"?"<p>Aucun avis en attente.</p>":"<p>Aucun avis publié.</p>";return;}
+  host.innerHTML='<div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Client</th><th>Note</th><th>Produit</th><th>Statut</th><th>Source</th><th>Commande</th><th>Actions</th></tr></thead><tbody>' + visibleReviews.map(r=>{
     const product=products.find(p=>String(p.id)===String(r.product_id));
-    return '<tr><td><strong>'+esc(r.customer_name)+'</strong><br><small>'+esc(r.city||"")+'</small></td><td>'+reviewStars(r.rating)+'</td><td>'+esc(product?.name||"Avis général")+'</td><td>'+(r.is_published?'<span class="status" style="color:#287744">Publié</span>':'<span class="status">Brouillon</span>')+'</td><td>'+esc(r.order_reference||"—")+'</td><td><div class="product-admin-actions"><button type="button" class="outline-btn small-btn" data-review-edit="'+esc(r.id)+'">Modifier</button><button type="button" class="outline-btn small-btn" data-review-toggle="'+esc(r.id)+'">'+(r.is_published?"Dépublier":"Publier")+'</button><button type="button" class="outline-btn small-btn" data-review-delete="'+esc(r.id)+'">Supprimer</button></div></td></tr>';
+    return '<tr><td><strong>'+esc(r.customer_name)+'</strong><br><small>'+esc(r.city||"")+'</small></td><td>'+reviewStars(r.rating)+'</td><td>'+esc(product?.name||"Avis général")+'</td><td>'+(r.is_published?'<span class="status" style="color:#287744">Publié</span>':'<span class="status">En attente</span>')+'</td><td>'+((r.source||"admin")==="customer"?"Envoyé par la cliente":"Ajouté par l’admin")+'</td><td>'+esc(r.order_reference||"—")+'</td><td><div class="product-admin-actions"><button type="button" class="outline-btn small-btn" data-review-edit="'+esc(r.id)+'">Modifier</button><button type="button" class="outline-btn small-btn" data-review-toggle="'+esc(r.id)+'">'+(r.is_published?"Dépublier":"Publier")+'</button><button type="button" class="outline-btn small-btn" data-review-delete="'+esc(r.id)+'">Supprimer</button></div></td></tr>';
   }).join("")+'</tbody></table></div>';
   host.querySelectorAll("[data-review-edit]").forEach(btn=>btn.onclick=()=>{
     const r=adminReviewsCache.find(x=>String(x.id)===btn.dataset.reviewEdit);if(!r)return;
@@ -4206,6 +4212,7 @@ document.getElementById("reviewForm").addEventListener("submit",async e=>{
   finally{button.disabled=false;}
 });
 document.getElementById("cancelReviewEdit").addEventListener("click",resetReviewForm);
+document.getElementById("reviewAdminFilter")?.addEventListener("change",loadAdminReviews);
 
 async function checkExistingSession() {
 const {data} = await db.auth.getUser();
@@ -4607,11 +4614,23 @@ return `
 <option value="cancelled" ${o.status==="cancelled"?"selected":""}>Cancelled</option>
 </select>
 <button class="dark-btn small-btn" data-update="${esc(o.id)}">Save</button>
+${o.status==="delivered"?'<button type="button" class="outline-btn small-btn" data-ask-review="'+esc(o.reference)+'" data-customer-phone="'+esc(o.phone)+'">Demander un avis</button>':""}
 </td>
 </tr>`;
 }).join("") || '<tr><td colspan="8">No orders yet.</td></tr>';
 filterAdminOrders();
 
+document.querySelectorAll("[data-ask-review]").forEach(button=>{
+button.onclick=()=>{
+ const ref=button.dataset.askReview;
+ const phone=String(button.dataset.customerPhone||"").replace(/[^0-9+]/g,"");
+ const normalized=phone.startsWith("+")?phone.slice(1):phone.startsWith("0")?"212"+phone.slice(1):phone;
+ if(!normalized){adminMessage("Numéro WhatsApp client introuvable.","error");return;}
+ const reviewUrl="https://oy-accessories.github.io/#avis/"+encodeURIComponent(ref);
+ const message="Salam 😊 m3ak OY Accessories ✨ Wsslek l bijou mzyan? Ila 3jbek, 3tina ra2yek hna (dakika wahda): "+reviewUrl+". 🎁 -10% 3la commande jaya b code MERCI10. Chokran 💛";
+ window.open("https://wa.me/"+normalized+"?text="+encodeURIComponent(message),"_blank","noopener");
+};
+});
 document.querySelectorAll("[data-update]").forEach(button => {
 button.onclick = async () => {
 const id = button.dataset.update;

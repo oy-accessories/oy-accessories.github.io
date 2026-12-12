@@ -8,7 +8,7 @@ const META_PIXEL_ID = "REMPLACER_PAR_MON_ID";
   fbq('init',META_PIXEL_ID);fbq('track','PageView');initialized=true;
   if(pendingView){fbq('track','ViewContent',pendingView);pendingView=null}
  }
- window.oyTrackMeta=(name,params={},opts)=>{if(!consent())return;if(!initialized)init();if(!initialized)return;if(name==="PageView")fbq('track','PageView');else if(opts&&opts.eventID)fbq('track',name,params,{eventID:String(opts.eventID)});else fbq('track',name,params)};
+ window.oyTrackMeta=(name,params={},opts)=>{if(!consent())return false;if(!initialized)init();if(!initialized)return false;if(name==="PageView")fbq('track','PageView');else if(opts&&opts.eventID)fbq('track',name,params,{eventID:String(opts.eventID)});else fbq('track',name,params);return true;};
  window.oySetPendingViewContent=p=>{pendingView=p||null;if(consent()){init();if(initialized&&pendingView){fbq('track','ViewContent',pendingView);pendingView=null}}};
  window.oySetMarketingConsent=accepted=>{try{localStorage.setItem(KEY,accepted?"accepted":"rejected")}catch{}document.getElementById("oy-cookie-consent")?.remove();if(accepted)init()};
  function banner(){
